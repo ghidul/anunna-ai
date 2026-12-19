@@ -1,69 +1,73 @@
 ---
 name: ai-replication-engine
-description: Analyse a public AI product or website and rebuild its observable behaviour with your own models. Use when the user asks to replicate, clone or rebuild a site or AI chat product, wants a spec of a page's design system, or wants to know which AI features a product exposes. Covers the pipeline in lib/engine plus the chat, memory and file subsystems in this repo.
+description: Analyse a public AI product or website and rebuild its observable behaviour with your own models. Use when the user asks to replicate, clone or rebuild a site or AI chat product, wants a spec of a page's design system, or wants to know which AI features a product exposes. Ships a Python engine (crawler, backend, agents) plus the Next.js workspace in this repository.
 ---
 
 # AI replication engine
 
-The engine reproduces **observable behaviour**: layout, design tokens, section
-structure, copy structure and interaction affordances. It never copies
-proprietary code, model weights, private endpoints or anything behind a login.
-State that boundary whenever a user asks to "clone" a product.
+Replicates **observable behaviour**: layout, design tokens, section structure,
+copy structure and interaction affordances. Never proprietary code, model
+weights, private endpoints, or anything behind a login. Say that boundary out
+loud whenever a user asks to "clone" a product.
+
+## Two entry points, same stages
+
+| | Next.js workspace | Python engine |
+| --- | --- | --- |
+| Start | `npm run dev` (port 12000) | `./install.sh && source .venv/bin/activate && uvicorn backend.main:app --port 12001` |
+| One run | `npm run replicate -- <url>` | `curl -X POST localhost:12001/replicate -d '{"url":"<url>"}'` |
+| Stages | `lib/engine/*` | `crawler/`, `agents/`, `backend/` |
+| Artifacts | `data/runs/<id>/` | `output/` |
 
 ## Pipeline
 
-Each stage is a module in `lib/engine/`; `run.ts` orchestrates them and persists
-every run to `data/runs/<id>/`.
-
-| Stage | Module | What it produces |
+| Stage | Python | TypeScript |
 | --- | --- | --- |
-| Crawl policy | `policy.ts` | URL validation, SSRF guard, robots.txt verdict |
-| Website Analyzer | `capture.ts` | Rendered DOM, computed styles, screenshots, headings, sections, CTAs |
-| Source Inspector | `capture.ts` (`tech`) | Framework fingerprints from markup, scripts and headers |
-| AI Architecture Analyzer | `spec.ts` (`analyseAi`) | Composer, message log, model picker, uploads, memory wording, agent/MCP signals |
-| LLM Reasoning | `enrich.ts` | Optional copy cleanup; skipped without a provider |
-| Replication Engine | `render.ts` | Self-contained `replica.html` generated from the spec |
-| Testing Engine | `test.ts` | Real-browser assertions on tokens, structure, chat flow, responsive layout |
+| Crawl policy (SSRF, robots) | `crawler/crawler.py` | `lib/engine/policy.ts` |
+| Website Analyzer | `crawler/crawler.py` | `lib/engine/capture.ts` |
+| Source Inspector | `crawler/source_analyzer.py` | `lib/engine/capture.ts` |
+| AI Architecture Analyzer | `agents/ai_analyzer.py` | `lib/engine/spec.ts` |
+| LLM Reasoning (optional) | `backend/llm_engine.py` | `lib/engine/enrich.ts` |
+| Replication Engine | `agents/replication_agent.py` | `lib/engine/render.ts` |
+| Testing Engine | `agents/testing_agent.py` | `lib/engine/test.ts` |
 
-Run it from the UI (`/replicate`), the API (`POST /api/replicate`) or the CLI:
-
-```bash
-npm run dev                     # in one shell
-npm run replicate -- https://example.com
-```
+Every run produces `spec.json` (tokens, sections, AI plan) plus a standalone
+`index.html`, and the testing agent asserts both in a real browser.
 
 ## Rules for the agent
 
-1. Resolve the URL first. Refuse `localhost`, private ranges, `file:` and
-   non-HTTP schemes — `policy.ts` already enforces this, do not work around it.
-2. Read `spec.json` before writing any code. Every claim about the target page
-   must trace back to a captured field.
-3. When the user asks for a feature the page does not expose, say so instead of
-   inventing it. "Not observable from the public page" is a valid answer.
-4. Replicas must carry the provenance banner and must not point at the original
+1. Resolve the URL first. Refuse `localhost`, private ranges, `file:` and other
+   schemes. Both engines enforce this; do not work around it.
+2. Read `spec.json` before writing code. Every claim about the target page must
+   trace back to a captured field.
+3. When a requested feature is not exposed by the page, say "not observable from
+   the public page" instead of inventing it.
+4. Replicas must carry the provenance banner and must not reference the source
    host's private APIs.
-5. Prefer extending the spec (new field + renderer + test) over hardcoding page
-   specific markup in `render.ts`.
+5. Extend the spec (new field + renderer + test) rather than hardcoding page
+   specific markup.
 
-## Related subsystems
+## Subsystems
 
-- Chat: `app/api/chat/route.ts` streams with the AI SDK; tools are `fetch_page`,
-  `remember_fact`, `crawl_site`, `start_replication`, `check_replication`.
-  `crawl_site` requires user approval because it reaches the public internet.
-- Memory: `lib/memory.ts` extracts facts deterministically and scores them by
-  keyword overlap for each turn.
-- Files: `lib/files.ts` extracts text from PDF (unpdf), DOCX (mammoth) and plain
-  text, then injects a summary into the system prompt.
+- Chat: `backend/chat_engine.py` (Python) and `app/api/chat/route.ts` (Next.js).
+  Tools: `fetch_page`, `remember_fact`, `crawl_site` (approval required),
+  `start_replication` (approval required), `check_replication`.
+- Memory: `backend/memory.py` / `lib/memory.ts`. Deterministic extraction,
+  keyword-overlap retrieval per turn.
+- Files: `backend/document_engine.py` / `lib/files.ts`. PDF (pypdf/unpdf),
+  DOCX (zip/xml or mammoth), HTML, plain text.
 
 ## Verification
 
-After changing a stage, run the pipeline against two different sites (one
-marketing page, one docs page) and confirm:
+After changing a stage:
 
 ```bash
-npm run typecheck
+python -m compileall crawler backend agents
+npx tsc --noEmit
 npm run replicate -- https://example.com
+curl -s -X POST localhost:12001/replicate -d '{"url":"https://example.com"}'
 ```
 
-Both runs must end with `status done` and zero failed browser checks, or the
-failure must be explainable by the source page itself.
+Both runs must end `done` with zero failed browser checks, or the failure must be
+explainable by the source page itself (for example, a page with no headings and
+no sections — example.com is one).

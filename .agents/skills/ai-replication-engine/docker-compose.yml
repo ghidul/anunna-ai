@@ -1,0 +1,33 @@
+# Two services: the Python engine and the Next.js workspace that drives it.
+# The Next.js app lives at the repository root (three levels up from this skill).
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "12001:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      AIRE_OUTPUT_DIR: /app/output
+    volumes:
+      - ./output:/app/output
+    restart: unless-stopped
+
+  frontend:
+    image: node:24-alpine
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -- -H 0.0.0.0 -p 12000"
+    environment:
+      AIRE_BACKEND_URL: http://backend:8000
+    ports:
+      - "12000:12000"
+    volumes:
+      - ../../..:/app
+      - /app/node_modules
+      - /app/.next
+    depends_on:
+      - backend
+    restart: unless-stopped

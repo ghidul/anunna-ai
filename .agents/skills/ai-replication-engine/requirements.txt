@@ -1,0 +1,8 @@
+fastapi>=0.115
+uvicorn[standard]>=0.34
+playwright>=1.49
+pypdf>=5.1
+beautifulsoup4>=4.12
+lxml>=5.3
+httpx>=0.28
+python-multipart>=0.0.12

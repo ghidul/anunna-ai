@@ -64,3 +64,24 @@ npm run replicate -- <url>  # CLI against a running server
 - Playwright uses `playwright-core` with `CHROMIUM_PATH` (default
   `/usr/bin/chromium`) and `--no-sandbox`.
 - `data/` is runtime state. Do not commit it.
+
+## Python engine (skill package)
+
+`.agents/skills/ai-replication-engine/` is a second, standalone implementation of
+the same pipeline: `crawler/` (policy + Playwright capture), `agents/` (website,
+AI surface, replication, testing), `backend/` (FastAPI, LLM connector, chat,
+memory, documents). It writes to `output/` and is the better fit for a VPS.
+
+```bash
+cd .agents/skills/ai-replication-engine
+./install.sh && source .venv/bin/activate
+uvicorn backend.main:app --port 12001        # runs on the work-2 host
+```
+
+- Dependencies live in `requirements.txt`; `install.sh` creates `.venv` and
+  reuses `/usr/bin/chromium` when present.
+- `output/`, `.env` and `.venv/` are ignored by git — never commit run artifacts.
+- `docker compose config` validates the compose file without a daemon; the
+  frontend service mounts the repository root.
+- Both engines must reject private targets. The Python API does it in the
+  endpoint (`check_target`) and again inside `crawl()`.
