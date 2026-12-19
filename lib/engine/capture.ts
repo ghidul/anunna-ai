@@ -104,7 +104,9 @@ export async function getBrowser(): Promise<Browser> {
           '--disable-background-networking',
           '--disable-features=Translate,BackForwardCache',
           '--renderer-process-limit=1',
-          '--js-flags=--max-old-space-size=256',
+          '--no-zygote',
+          '--disable-software-rasterizer',
+          '--js-flags=--max-old-space-size=192',
         );
       }
       return chromium.launch({ executablePath, args });
@@ -143,12 +145,20 @@ type RawCapture = {
 export async function captureSite(target: string, outDir: string): Promise<Capture> {
   await fs.mkdir(outDir, { recursive: true });
   const browser = await getBrowser();
+  const lowMem = process.env.ANUNNA_LOW_MEM === '1';
   const context = await browser.newContext({
-    viewport: { width: 1440, height: 900 },
+    viewport: lowMem ? { width: 1280, height: 800 } : { width: 1440, height: 900 },
     deviceScaleFactor: 1,
     userAgent: USER_AGENT,
     locale: 'en-US',
   });
+  if (lowMem) {
+    // Fonts and media blobs eat the renderer's memory budget without adding much to the spec.
+    await context.route('**/*', (route) => {
+      const type = route.request().resourceType();
+      return type === 'media' || type === 'font' ? route.abort() : route.continue();
+    });
+  }
   const page = await context.newPage();
   const consoleErrors: string[] = [];
   page.on('console', (msg) => {
@@ -170,13 +180,24 @@ export async function captureSite(target: string, outDir: string): Promise<Captu
   }
 
   await page.screenshot({ path: path.join(outDir, 'shot-viewport.png') }).catch(() => undefined);
-  await page
-    .screenshot({ path: path.join(outDir, 'shot-full.png'), fullPage: true })
-    .catch(async () => {
-      await fs
-        .copyFile(path.join(outDir, 'shot-viewport.png'), path.join(outDir, 'shot-full.png'))
-        .catch(() => undefined);
-    });
+  // A full-page shot of a very tall page can allocate hundreds of megabytes and kill a small instance.
+  const pageHeight = await page
+    .evaluate(() => document.documentElement.scrollHeight)
+    .catch(() => 0);
+  const heightCap = lowMem ? 4_000 : 12_000;
+  if (pageHeight && pageHeight > heightCap) {
+    await fs
+      .copyFile(path.join(outDir, 'shot-viewport.png'), path.join(outDir, 'shot-full.png'))
+      .catch(() => undefined);
+  } else {
+    await page
+      .screenshot({ path: path.join(outDir, 'shot-full.png'), fullPage: true })
+      .catch(async () => {
+        await fs
+          .copyFile(path.join(outDir, 'shot-viewport.png'), path.join(outDir, 'shot-full.png'))
+          .catch(() => undefined);
+      });
+  }
 
   const html = await page.content();
   await fs.writeFile(path.join(outDir, 'page.html'), html, 'utf8');
@@ -460,7 +481,6 @@ export async function captureSite(target: string, outDir: string): Promise<Captu
     ? await probeInteraction(page, outDir).catch(() => emptyProbe('probe crashed'))
     : emptyProbe('deep crawl disabled');
 
-  const lowMem = process.env.ANUNNA_LOW_MEM === '1';
   const wanted = Number(process.env.ANUNNA_MAX_PAGES || (looksLikeChat ? 2 : 3));
   const budget = lowMem ? Math.min(wanted, 1) : wanted;
   const seeds = pickLinks(raw.links, new URL(finalUrl).origin, budget);
