@@ -1,0 +1,121 @@
+import { createAnthropic } from '@ai-sdk/anthropic';
+import { createOpenAI } from '@ai-sdk/openai';
+import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
+import type { LanguageModel } from 'ai';
+import type { Settings } from './store';
+
+export type ProviderId = Settings['provider'];
+
+type ProviderMeta = {
+  label: string;
+  models: string[];
+  envKey: string;
+  defaultBaseURL?: string;
+  hint: string;
+};
+
+export const PROVIDERS: Record<Exclude<ProviderId, 'none'>, ProviderMeta> = {
+  openai: {
+    label: 'OpenAI',
+    models: ['gpt-4.1', 'gpt-4.1-mini', 'gpt-4o', 'gpt-4o-mini'],
+    envKey: 'OPENAI_API_KEY',
+    hint: 'Platform key from platform.openai.com',
+  },
+  anthropic: {
+    label: 'Anthropic',
+    models: ['claude-sonnet-4-5', 'claude-opus-4-1', 'claude-haiku-4-5'],
+    envKey: 'ANTHROPIC_API_KEY',
+    hint: 'Key from console.anthropic.com',
+  },
+  openrouter: {
+    label: 'OpenRouter',
+    models: ['anthropic/claude-sonnet-4.5', 'openai/gpt-4.1', 'google/gemini-2.5-pro'],
+    envKey: 'OPENROUTER_API_KEY',
+    defaultBaseURL: 'https://openrouter.ai/api/v1',
+    hint: 'One key for many models',
+  },
+  groq: {
+    label: 'Groq',
+    models: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'openai/gpt-oss-120b'],
+    envKey: 'GROQ_API_KEY',
+    defaultBaseURL: 'https://api.groq.com/openai/v1',
+    hint: 'Fast inference, OpenAI-compatible',
+  },
+  deepseek: {
+    label: 'DeepSeek',
+    models: ['deepseek-chat', 'deepseek-reasoner'],
+    envKey: 'DEEPSEEK_API_KEY',
+    defaultBaseURL: 'https://api.deepseek.com/v1',
+    hint: 'Low-cost reasoning models',
+  },
+  mistral: {
+    label: 'Mistral',
+    models: ['mistral-large-latest', 'mistral-small-latest'],
+    envKey: 'MISTRAL_API_KEY',
+    defaultBaseURL: 'https://api.mistral.ai/v1',
+    hint: 'EU-hosted models',
+  },
+  together: {
+    label: 'Together AI',
+    models: ['meta-llama/Llama-3.3-70B-Instruct-Turbo', 'Qwen/Qwen2.5-72B-Instruct-Turbo'],
+    envKey: 'TOGETHER_API_KEY',
+    defaultBaseURL: 'https://api.together.xyz/v1',
+    hint: 'Open-weight model hosting',
+  },
+  ollama: {
+    label: 'Ollama (local)',
+    models: ['llama3.2', 'qwen2.5', 'mistral'],
+    envKey: 'OLLAMA_API_KEY',
+    defaultBaseURL: 'http://localhost:11434/v1',
+    hint: 'No key needed for localhost',
+  },
+};
+
+export type ResolvedModel = { model: LanguageModel; label: string };
+
+export function resolveModel(settings: Settings): ResolvedModel | null {
+  const provider = settings.provider;
+  if (!provider || provider === 'none') return null;
+  const meta = PROVIDERS[provider];
+  if (!meta) return null;
+
+  const apiKey =
+    settings.apiKey || process.env[meta.envKey] || (provider === 'ollama' ? 'ollama' : '');
+  if (!apiKey) return null;
+
+  const baseURL = settings.baseURL || meta.defaultBaseURL;
+  const modelId = settings.model || meta.models[0];
+
+  try {
+    if (provider === 'openai') {
+      return { model: createOpenAI({ apiKey, baseURL }).chat(modelId), label: `openai/${modelId}` };
+    }
+    if (provider === 'anthropic') {
+      return {
+        model: createAnthropic({ apiKey, baseURL }).languageModel(modelId),
+        label: `anthropic/${modelId}`,
+      };
+    }
+    return {
+      model: createOpenAICompatible({ name: provider, apiKey, baseURL: baseURL ?? '' }).chatModel(
+        modelId,
+      ),
+      label: `${provider}/${modelId}`,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function publicSettings(settings: Settings) {
+  return {
+    provider: settings.provider,
+    model: settings.model,
+    baseURL: settings.baseURL,
+    hasKey: Boolean(settings.apiKey),
+    keyPreview: settings.apiKey
+      ? `${settings.apiKey.slice(0, 4)}…${settings.apiKey.slice(-4)}`
+      : '',
+    updatedAt: settings.updatedAt,
+  };
+}

@@ -1,0 +1,271 @@
+import { promises as fs } from 'node:fs';
+import path from 'node:path';
+import { randomUUID } from 'node:crypto';
+import type { LanguageModel } from 'ai';
+import { RUNS_DIR } from '../store';
+import { captureSite } from './capture';
+import { polishSpec } from './enrich';
+import { assertPublicTarget, checkRobots } from './policy';
+import { renderReplicaHtml } from './render';
+import { buildSpec, type SiteSpec } from './spec';
+import { testReplica, type TestReport } from './test';
+
+export type StageStatus = 'pending' | 'running' | 'done' | 'failed' | 'skipped';
+
+export type Stage = {
+  id: string;
+  label: string;
+  status: StageStatus;
+  detail: string;
+  ms: number;
+};
+
+export type RunRecord = {
+  id: string;
+  url: string;
+  slug: string;
+  createdAt: string;
+  updatedAt: string;
+  status: 'running' | 'done' | 'failed';
+  llm: boolean;
+  durationMs: number;
+  stages: Stage[];
+  spec: SiteSpec | null;
+  report: TestReport | null;
+  capture: {
+    title: string;
+    finalUrl: string;
+    htmlBytes: number;
+    screenshot: string;
+    fullScreenshot: string;
+    consoleErrors: string[];
+    aiSignals: string[];
+  } | null;
+  error: string;
+};
+
+const STAGE_LABELS: [string, string][] = [
+  ['policy', 'Crawl policy & robots.txt'],
+  ['capture', 'Website Analyzer (Playwright)'],
+  ['spec', 'Source + structure analyzer'],
+  ['ai', 'AI architecture analyzer'],
+  ['llm', 'LLM reasoning & copy pass'],
+  ['render', 'Replication engine (codegen)'],
+  ['test', 'Testing engine (browser checks)'],
+];
+
+const inflight = new Map<string, Promise<void>>();
+
+function runDir(id: string) {
+  return path.join(RUNS_DIR, id);
+}
+
+function runFile(id: string) {
+  return path.join(RUNS_DIR, `${id}.json`);
+}
+
+async function writeRun(record: RunRecord) {
+  record.updatedAt = new Date().toISOString();
+  await fs.mkdir(RUNS_DIR, { recursive: true });
+  await fs.writeFile(runFile(record.id), JSON.stringify(record, null, 2), 'utf8');
+}
+
+export async function getRun(id: string): Promise<RunRecord | null> {
+  try {
+    return JSON.parse(await fs.readFile(runFile(id), 'utf8')) as RunRecord;
+  } catch {
+    return null;
+  }
+}
+
+export async function listRuns(): Promise<
+  Pick<RunRecord, 'id' | 'url' | 'slug' | 'status' | 'createdAt' | 'durationMs'>[]
+> {
+  await fs.mkdir(RUNS_DIR, { recursive: true });
+  const files = (await fs.readdir(RUNS_DIR)).filter((f) => f.endsWith('.json'));
+  const runs = await Promise.all(
+    files.map(async (f) => {
+      try {
+        const r = JSON.parse(await fs.readFile(path.join(RUNS_DIR, f), 'utf8')) as RunRecord;
+        return {
+          id: r.id,
+          url: r.url,
+          slug: r.slug,
+          status: r.status,
+          createdAt: r.createdAt,
+          durationMs: r.durationMs,
+        };
+      } catch {
+        return null;
+      }
+    }),
+  );
+  return runs
+    .filter((r): r is NonNullable<typeof r> => Boolean(r))
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    .slice(0, 25);
+}
+
+export function assetPath(id: string, name: string) {
+  const safe = path.basename(name);
+  if (!/^[\w.-]+$/.test(safe)) return null;
+  return path.join(runDir(id), safe);
+}
+
+async function execute(record: RunRecord, model: LanguageModel | null) {
+  const started = Date.now();
+  const dir = runDir(record.id);
+  const stage = (id: string) => record.stages.find((s) => s.id === id)!;
+
+  const begin = (id: string) => {
+    const s = stage(id);
+    s.status = 'running';
+    s.detail = '';
+  };
+  const finish = (id: string, detail: string, status: StageStatus = 'done') => {
+    const s = stage(id);
+    s.status = status;
+    s.detail = detail;
+  };
+  const fail = (id: string, err: unknown) => {
+    const s = stage(id);
+    s.status = 'failed';
+    s.detail = err instanceof Error ? err.message : String(err);
+  };
+
+  try {
+    await fs.mkdir(dir, { recursive: true });
+
+    begin('policy');
+    const policyStart = Date.now();
+    const target = await assertPublicTarget(record.url);
+    const robots = await checkRobots(target.href);
+    if (!robots.allowed) {
+      fail('policy', robots.reason);
+      throw new Error(`Blocked by policy: ${robots.reason}`);
+    }
+    finish('policy', robots.reason);
+    stage('policy').ms = Date.now() - policyStart;
+    await writeRun(record);
+
+    begin('capture');
+    const captureStart = Date.now();
+    const capture = await captureSite(target.href, dir);
+    record.capture = {
+      title: capture.title,
+      finalUrl: capture.finalUrl,
+      htmlBytes: capture.htmlBytes,
+      screenshot: capture.screenshot,
+      fullScreenshot: capture.fullScreenshot,
+      consoleErrors: capture.consoleErrors,
+      aiSignals: capture.ai.signals,
+    };
+    finish(
+      'capture',
+      `${capture.sections.length} blocks · ${capture.headings.length} headings · ${capture.tech.length} tech fingerprints`,
+    );
+    stage('capture').ms = Date.now() - captureStart;
+    await writeRun(record);
+
+    begin('spec');
+    const specStart = Date.now();
+    const spec = buildSpec(capture);
+    record.spec = spec;
+    record.slug = spec.slug;
+    finish(
+      'spec',
+      `${spec.sections.length} sections classified · ${spec.theme.palette.length} design tokens`,
+    );
+    stage('spec').ms = Date.now() - specStart;
+    await writeRun(record);
+
+    begin('ai');
+    const aiStart = Date.now();
+    finish(
+      'ai',
+      spec.ai.detected
+        ? `AI surface detected: ${spec.ai.signals.slice(0, 4).join(', ') || 'chat composer'}`
+        : 'No conversational AI surface observed on this page',
+    );
+    stage('ai').ms = Date.now() - aiStart;
+
+    begin('llm');
+    if (model) {
+      const llmStart = Date.now();
+      try {
+        record.spec = await polishSpec(spec, model);
+        finish('llm', 'Copy and section titles refined by the configured model');
+      } catch (err) {
+        finish('llm', `Skipped: ${(err as Error).message.slice(0, 120)}`, 'skipped');
+      }
+      stage('llm').ms = Date.now() - llmStart;
+    } else {
+      finish('llm', 'No model configured — deterministic pipeline only', 'skipped');
+    }
+    await writeRun(record);
+
+    begin('render');
+    const renderStart = Date.now();
+    const html = renderReplicaHtml(record.spec!);
+    const htmlPath = path.join(dir, 'replica.html');
+    await fs.writeFile(htmlPath, html, 'utf8');
+    await fs.writeFile(path.join(dir, 'spec.json'), JSON.stringify(record.spec, null, 2), 'utf8');
+    finish('render', `${(Buffer.byteLength(html) / 1024).toFixed(1)} KB standalone HTML + spec.json`);
+    stage('render').ms = Date.now() - renderStart;
+    await writeRun(record);
+
+    begin('test');
+    const testStart = Date.now();
+    record.report = await testReplica(htmlPath, record.spec!, dir);
+    finish(
+      'test',
+      `${record.report.passed} passed · ${record.report.failed} failed`,
+      record.report.failed > 0 ? 'failed' : 'done',
+    );
+    stage('test').ms = Date.now() - testStart;
+
+    record.status = 'done';
+  } catch (err) {
+    record.status = 'failed';
+    record.error = err instanceof Error ? err.message : String(err);
+    const running = record.stages.find((s) => s.status === 'running');
+    if (running) fail(running.id, err);
+  } finally {
+    record.durationMs = Date.now() - started;
+    await writeRun(record);
+    inflight.delete(record.id);
+  }
+}
+
+export async function startReplication(
+  url: string,
+  opts: { model?: LanguageModel | null } = {},
+): Promise<RunRecord> {
+  const id = `run_${randomUUID().slice(0, 8)}`;
+  const record: RunRecord = {
+    id,
+    url,
+    slug: 'pending',
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    status: 'running',
+    llm: Boolean(opts.model),
+    durationMs: 0,
+    stages: STAGE_LABELS.map(([sid, label]) => ({ id: sid, label, status: 'pending', detail: '', ms: 0 })),
+    spec: null,
+    report: null,
+    capture: null,
+    error: '',
+  };
+
+  await writeRun(record);
+  const task = execute(record, opts.model ?? null);
+  inflight.set(id, task);
+  return record;
+}
+
+export async function runReplicationSync(url: string, opts: { model?: LanguageModel | null } = {}) {
+  const record = await startReplication(url, opts);
+  await inflight.get(record.id);
+  return (await getRun(record.id))!;
+}

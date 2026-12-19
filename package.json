@@ -1,0 +1,37 @@
+{
+  "name": "aire",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev -p 12000",
+    "build": "next build",
+    "start": "next start -p 12000",
+    "typecheck": "tsc --noEmit",
+    "replicate": "node scripts/replicate.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.125",
+    "@ai-sdk/openai": "^4.0.141",
+    "@ai-sdk/openai-compatible": "^3.0.109",
+    "@ai-sdk/react": "^4.0.211",
+    "ai": "^7.1.15",
+    "cheerio": "^1.2.0",
+    "mammoth": "^1.13.1",
+    "next": "^16.5.3",
+    "playwright-core": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "unpdf": "^3.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^5.9.3"
+  }
+}
