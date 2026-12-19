@@ -1,0 +1,105 @@
+# Deploy Anunna AI on a VPS
+
+Single-user setup: one machine, one instance, your data. No accounts, no billing.
+
+## What you need
+
+- A VPS with 2 GB RAM and 2 vCPU (Chromium needs headroom)
+- Node 24 or Docker
+- A domain pointed at the server (for HTTPS)
+
+## Option 1 — Docker
+
+```bash
+git clone <your-repo> anunna && cd anunna
+cp .env.example .env        # paste GEMINI_API_KEY or leave empty
+docker compose up -d --build
+```
+
+Open `http://SERVER_IP:12000`.
+
+Free local model instead of a key:
+
+```bash
+docker compose --profile local-model up -d
+docker compose exec ollama ollama pull qwen2.5:3b
+```
+
+Then in Settings pick **Ollama (local)** with base URL `http://ollama:11434/v1`.
+
+## Option 2 — Native with systemd
+
+```bash
+apt install -y nodejs npm chromium
+git clone <your-repo> /opt/anunna && cd /opt/anunna
+npm ci && npm run build
+```
+
+`/etc/systemd/system/anunna.service`:
+
+```ini
+[Unit]
+Description=Anunna AI
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/anunna
+Environment=NODE_ENV=production
+Environment=PORT=12000
+Environment=ANUNNA_DATA_DIR=/var/lib/anunna
+ExecStart=/usr/bin/npm start
+Restart=always
+User=www-data
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```bash
+mkdir -p /var/lib/anunna && chown www-data /var/lib/anunna
+systemctl enable --now anunna
+```
+
+## HTTPS with Caddy
+
+```
+anunna.example.com {
+    reverse_proxy 127.0.0.1:12000
+}
+```
+
+Caddy issues the certificate automatically.
+
+## Keep it private
+
+There is no login. Anyone who reaches the port can use the workspace and spend
+your model quota. Either put it behind Caddy basic auth:
+
+```
+anunna.example.com {
+    basic_auth {
+        you <bcrypt-hash>
+    }
+    reverse_proxy 127.0.0.1:12000
+}
+```
+
+or keep it on a VPN / SSH tunnel and never open the port.
+
+## Data and backups
+
+Everything lives in `ANUNNA_DATA_DIR`:
+
+- `db.json` — conversations, memory, settings, file records
+- `runs/` — each reverse engineering run: `spec.json`, `replica.html`, screenshots, test report
+- `uploads/` — your documents
+
+Back it up with `tar czf anunna-$(date +%F).tar.gz -C /var/lib anunna`.
+
+## Updating
+
+```bash
+cd /opt/anunna && git pull && npm ci && npm run build && systemctl restart anunna
+```
+
+With Docker: `git pull && docker compose up -d --build`.

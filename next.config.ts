@@ -1,6 +1,6 @@
 import type { NextConfig } from 'next';
 
-const extraOrigins = (process.env.AIRE_DEV_ORIGINS ?? '')
+const extraOrigins = (process.env.ANUNNA_DEV_ORIGINS ?? process.env.AIRE_DEV_ORIGINS ?? '')
   .split(',')
   .map((s) => s.trim())
   .filter(Boolean);

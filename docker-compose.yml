@@ -1,0 +1,26 @@
+services:
+  anunna:
+    build: .
+    ports:
+      - "12000:12000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      ANUNNA_DATA_DIR: /data
+    volumes:
+      - anunna-data:/data
+    restart: unless-stopped
+
+  # Free local model, no API key: docker compose --profile local-model up -d
+  # Then in Settings pick Ollama with base URL http://ollama:11434/v1
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["local-model"]
+    volumes:
+      - ollama:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  anunna-data:
+  ollama:
