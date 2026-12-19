@@ -75,6 +75,23 @@ export async function storeUpload(input: {
   return record;
 }
 
+export async function deleteFile(id: string) {
+  const removed = await updateDb((db) => {
+    const found = db.files.find((f) => f.id === id);
+    db.files = db.files.filter((f) => f.id !== id);
+    return found ?? null;
+  });
+  if (!removed) return false;
+
+  const entries = await fs.readdir(UPLOADS_DIR).catch(() => [] as string[]);
+  await Promise.all(
+    entries
+      .filter((name) => name.startsWith(`${id}-`))
+      .map((name) => fs.unlink(path.join(UPLOADS_DIR, name)).catch(() => undefined)),
+  );
+  return true;
+}
+
 export async function getFile(id: string) {
   const db = await readDb();
   return db.files.find((f) => f.id === id) ?? null;

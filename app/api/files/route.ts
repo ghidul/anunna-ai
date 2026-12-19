@@ -1,5 +1,5 @@
 import { readDb } from '@/lib/store';
-import { storeUpload } from '@/lib/files';
+import { deleteFile, storeUpload } from '@/lib/files';
 
 export const maxDuration = 60;
 
@@ -49,4 +49,10 @@ export async function POST(req: Request) {
       preview: record.text.slice(0, 400),
     },
   });
+}
+
+export async function DELETE(req: Request) {
+  const id = new URL(req.url).searchParams.get('id');
+  if (!id) return Response.json({ error: 'id required' }, { status: 400 });
+  return Response.json({ removed: await deleteFile(id) });
 }
