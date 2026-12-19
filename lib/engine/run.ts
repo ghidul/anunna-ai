@@ -42,6 +42,17 @@ export type RunRecord = {
     fullScreenshot: string;
     consoleErrors: string[];
     aiSignals: string[];
+    pages: { url: string; title: string; headings: string[]; note: string }[];
+    interaction: {
+      attempted: boolean;
+      submitted: boolean;
+      replyAppeared: boolean;
+      streaming: boolean;
+      confidence: 'high' | 'low';
+      latencyMs: number;
+      replyExcerpt: string;
+      note: string;
+    };
   } | null;
   error: string;
 };
@@ -152,10 +163,26 @@ async function execute(record: RunRecord, model: LanguageModel | null) {
       fullScreenshot: capture.fullScreenshot,
       consoleErrors: capture.consoleErrors,
       aiSignals: capture.ai.signals,
+      pages: capture.pages.map((p) => ({
+        url: p.url,
+        title: p.title,
+        headings: p.headings,
+        note: p.note,
+      })),
+      interaction: {
+        attempted: capture.interaction.attempted,
+        submitted: capture.interaction.submitted,
+        replyAppeared: capture.interaction.replyAppeared,
+        streaming: capture.interaction.streaming,
+        confidence: capture.interaction.confidence,
+        latencyMs: capture.interaction.latencyMs,
+        replyExcerpt: capture.interaction.replyExcerpt,
+        note: capture.interaction.note,
+      },
     };
     finish(
       'capture',
-      `${capture.sections.length} blocks · ${capture.headings.length} headings · ${capture.tech.length} tech fingerprints`,
+      `${capture.sections.length} blocks · ${capture.headings.length} headings · ${capture.tech.length} tech fingerprints · ${capture.pages.length} extra pages · probe: ${capture.interaction.note}`,
     );
     stage('capture').ms = Date.now() - captureStart;
     await writeRun(record);

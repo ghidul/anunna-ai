@@ -47,6 +47,17 @@ type Run = {
     fullScreenshot: string;
     consoleErrors: string[];
     aiSignals: string[];
+    pages?: { url: string; title: string; headings: string[]; note: string }[];
+    interaction?: {
+      attempted: boolean;
+      submitted: boolean;
+      replyAppeared: boolean;
+      streaming: boolean;
+      confidence: 'high' | 'low';
+      latencyMs: number;
+      replyExcerpt: string;
+      note: string;
+    };
   } | null;
 };
 
@@ -206,6 +217,10 @@ export function ReplicateConsole({ initialRun }: { initialRun: Run | null }) {
                   <dd>{run.spec.tech.join(', ') || 'no fingerprints matched'}</dd>
                   <dt>Console errors</dt>
                   <dd>{run.capture.consoleErrors.length}</dd>
+                  <dt>Pages crawled</dt>
+                  <dd>{run.capture.pages?.length ?? 0}</dd>
+                  <dt>Composer probe</dt>
+                  <dd>{run.capture.interaction?.note ?? 'not run'}</dd>
                 </dl>
               </div>
 
@@ -317,6 +332,42 @@ export function ReplicateConsole({ initialRun }: { initialRun: Run | null }) {
               <pre className="mono" style={{ maxHeight: 620, overflow: 'auto', fontSize: 11.5, margin: 0 }}>
                 {JSON.stringify(run.spec, null, 2)}
               </pre>
+            </div>
+          )}
+
+          {tab === 'Overview' && run.capture?.interaction && (
+            <div className="panel" style={{ marginTop: 14 }}>
+              <h3>What the site did when asked a question</h3>
+              <p className="dim small" style={{ marginTop: 0 }}>
+                One harmless message was typed into the site&apos;s own composer and the page was
+                watched for a reply.
+              </p>
+              <dl className="kv">
+                <dt>Composer</dt>
+                <dd>{run.capture.interaction.attempted ? 'found and used' : 'not found'}</dd>
+                <dt>Reply</dt>
+                <dd>
+                  {run.capture.interaction.replyAppeared
+                    ? `${(run.capture.interaction.latencyMs / 1000).toFixed(1)}s${
+                        run.capture.interaction.streaming ? ', streamed' : ''
+                      } (${run.capture.interaction.confidence} confidence)`
+                    : 'none observed'}
+                </dd>
+              </dl>
+              {run.capture.interaction.replyExcerpt && (
+                <blockquote className="small" style={{ margin: '10px 0 0', opacity: 0.8 }}>
+                  {run.capture.interaction.replyExcerpt}
+                </blockquote>
+              )}
+              {(run.capture.pages?.length ?? 0) > 0 && (
+                <ul className="small dim" style={{ margin: '12px 0 0', paddingLeft: 18 }}>
+                  {run.capture.pages!.map((page) => (
+                    <li key={page.url}>
+                      <span className="mono">{new URL(page.url).pathname}</span> — {page.title || page.note}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           )}
 

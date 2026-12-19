@@ -26,9 +26,19 @@ export type ReplicaSection = {
   columns: number;
 };
 
+export type PageNote = { url: string; title: string; headings: string[] };
+
 export type AiPlan = {
   detected: boolean;
   signals: string[];
+  observed: {
+    probed: boolean;
+    replied: boolean;
+    streaming: boolean;
+    confidence: 'high' | 'low';
+    latencyMs: number;
+    excerpt: string;
+  };
   composer: string;
   capabilities: {
     chat: boolean;
@@ -61,6 +71,7 @@ export type SiteSpec = {
   ai: AiPlan;
   tech: string[];
   notes: string[];
+  pages: PageNote[];
 };
 
 const KIND_RULES: { kind: SectionKind; re: RegExp }[] = [
@@ -191,13 +202,29 @@ export function buildSpec(capture: Capture): SiteSpec {
     capture.images[0]?.src ??
     '';
 
+  const probe = capture.interaction;
   const ai: AiPlan = {
-    detected: capture.ai.detected,
-    signals: capture.ai.signals,
+    detected: capture.ai.detected || probe.replyAppeared,
+    signals: probe.attempted
+      ? [
+          ...capture.ai.signals,
+          probe.replyAppeared
+            ? `live probe: answer in ${(probe.latencyMs / 1000).toFixed(1)}s${probe.streaming ? ', streamed' : ''}`
+            : 'live probe: no answer returned',
+        ]
+      : capture.ai.signals,
+    observed: {
+      probed: probe.attempted,
+      replied: probe.replyAppeared,
+      streaming: probe.streaming,
+      confidence: probe.confidence,
+      latencyMs: probe.latencyMs,
+      excerpt: probe.replyExcerpt,
+    },
     composer: capture.ai.composer,
     capabilities: {
       chat: capture.ai.detected,
-      streaming: capture.ai.streaming || capture.ai.detected,
+      streaming: probe.streaming || capture.ai.streaming || capture.ai.detected,
       modelPicker: capture.ai.modelPicker,
       fileUpload: capture.ai.fileUpload,
       memory: capture.ai.memory,
@@ -223,6 +250,22 @@ export function buildSpec(capture: Capture): SiteSpec {
   if (capture.consoleErrors.length) {
     notes.push(`${capture.consoleErrors.length} console error(s) observed on the source page.`);
   }
+  if (probe.attempted) {
+    notes.push(
+      probe.replyAppeared && probe.confidence === 'high'
+        ? `A single probe message was sent through the site's own composer; the answer took ${(probe.latencyMs / 1000).toFixed(1)}s${probe.streaming ? ' and streamed in' : ''}, and its shape is kept as a rendering reference.`
+        : probe.replyAppeared
+          ? 'A probe message was sent, but what changed afterwards looks like page chrome rather than a model answer, so no reply shape was recorded.'
+          : 'A probe message was sent through the site composer, but no answer was rendered in the observation window.',
+    );
+  }
+  if (capture.pages.length) {
+    notes.push(
+      `${capture.pages.length} additional page(s) were crawled for navigation and structure: ${capture.pages
+        .map((p) => new URL(p.url).pathname)
+        .join(', ')}.`,
+    );
+  }
 
   return {
     version: 1,
@@ -243,5 +286,6 @@ export function buildSpec(capture: Capture): SiteSpec {
     ai,
     tech: capture.tech,
     notes,
+    pages: capture.pages.map((p) => ({ url: p.url, title: p.title, headings: p.headings })),
   };
 }

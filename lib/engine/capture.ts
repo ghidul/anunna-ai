@@ -2,6 +2,8 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { chromium, type Browser } from 'playwright-core';
 import { USER_AGENT } from './policy';
+import { crawlPages, emptyProbe, pickLinks, probeInteraction } from './deep';
+import type { InteractionProbe, PageSummary } from './deep';
 
 export type Tokens = {
   bg: string;
@@ -65,6 +67,8 @@ export type Capture = {
   ai: AiSignals;
   links: { text: string; href: string }[];
   consoleErrors: string[];
+  pages: PageSummary[];
+  interaction: InteractionProbe;
 };
 
 const CHROME_CANDIDATES = [
@@ -315,7 +319,7 @@ export async function captureSite(target: string, outDir: string): Promise<Captu
     ).slice(0, 80);
 
     const messageNodes = document.querySelectorAll(
-      '[role=log], [class*="message"], [data-testid*="message"], [class*="chat-message"]',
+      '[role=log] > *, [class*="message"], [class*="msg"], [class*="bubble"], [data-testid*="message"], [class*="chat-message"]',
     ).length;
     const modelPicker = Array.from(
       document.querySelectorAll('select, button, [role=combobox]'),
@@ -414,7 +418,9 @@ export async function captureSite(target: string, outDir: string): Promise<Captu
       tech: Array.from(new Set(tech)),
       ai: {
         detected:
-          (Boolean(composerEl) && (messageNodes > 2 || /\bchat\b/.test(aiText))) || Boolean(aiEntry),
+          (Boolean(composerEl) &&
+            (messageNodes > 0 || /\b(chat|assistant|prompt|ask)\b/.test(aiText))) ||
+          Boolean(aiEntry),
         signals,
         composer,
         modelPicker,
@@ -445,6 +451,21 @@ export async function captureSite(target: string, outDir: string): Promise<Captu
   })) as RawCapture;
 
   const finalUrl = page.url();
+  const deep = process.env.ANUNNA_DEEP !== '0';
+  const looksLikeChat = /(chat|assistant|ask|message|prompt)/i.test(
+    `${raw.title} ${raw.ai.composer} ${raw.links.map((l) => l.text).join(' ').slice(0, 400)}`,
+  );
+
+  const interaction: InteractionProbe = deep
+    ? await probeInteraction(page, outDir).catch(() => emptyProbe('probe crashed'))
+    : emptyProbe('deep crawl disabled');
+
+  const budget = Number(process.env.ANUNNA_MAX_PAGES || (looksLikeChat ? 2 : 3));
+  const seeds = pickLinks(raw.links, new URL(finalUrl).origin, budget);
+  const pages = deep
+    ? await crawlPages(context, new URL(finalUrl).origin, seeds, outDir, budget).catch(() => [])
+    : [];
+
   await context.close();
 
   const tokens = normalizeTokens(raw.tokens);
@@ -473,6 +494,8 @@ export async function captureSite(target: string, outDir: string): Promise<Captu
     ai: raw.ai,
     links: raw.links,
     consoleErrors: unique(consoleErrors).slice(0, 10),
+    pages,
+    interaction,
   };
 }
 

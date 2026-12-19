@@ -1,0 +1,673 @@
+<!DOCTYPE html><html lang="en-US" class="react" data-version-tag="serp_20261218_182148_ET" data-version-sha="19ae6b52e441b393933a7ffd3047327a9a4c4996" data-theme="light" style="color-scheme: light; --sds-color-palette-black: #000000; --sds-color-palette-white: #FFFFFF; --sds-color-palette-transparent: transparent; --sds-color-palette-gray-100: #111111; --sds-color-palette-gray-95: #161616; --sds-color-palette-gray-90: #222222; --sds-color-palette-gray-85: #333333; --sds-color-palette-gray-80: #444444; --sds-color-palette-gray-70: #666666; --sds-color-palette-gray-60: #888888; --sds-color-palette-gray-50: #aaaaaa; --sds-color-palette-gray-40: #cccccc; --sds-color-palette-gray-30: #dddddd; --sds-color-palette-gray-25: #e8e8e8; --sds-color-palette-gray-20: #eeeeee; --sds-color-palette-gray-0: #fafafa; --sds-color-palette-red-80: #77230C; --sds-color-palette-red-70: #9A3216; --sds-color-palette-red-60: #BC4423; --sds-color-palette-red-50: #DE5833; --sds-color-palette-red-40: #E46F4F; --sds-color-palette-red-30: #EB876C; --sds-color-palette-red-20: #F2A18A; --sds-color-palette-red-10: #F8BBAA; --sds-color-palette-red-alert-70: #C10D25; --sds-color-palette-red-alert-60: #CF0E28; --sds-color-palette-red-alert-50: #EB102D; --sds-color-palette-red-alert-40: #D1454A; --sds-color-palette-red-alert-30: #E04A4F; --sds-color-palette-red-alert-20: #FF545A; --sds-color-palette-blue-80: #14307e; --sds-color-palette-blue-70: #1e42a4; --sds-color-palette-blue-60: #2b55ca; --sds-color-palette-blue-50: #3969ef; --sds-color-palette-blue-40: #557ff3; --sds-color-palette-blue-30: #7295f6; --sds-color-palette-blue-20: #8fabf9; --sds-color-palette-blue-10: #adc2fc; --sds-color-palette-blue-0: #ccdaff; --sds-color-palette-blue-0-transparency-01: rgba(204, 218, 255, 0.40); --sds-color-palette-blue-0-transparency-02: rgba(204, 218, 255, 0.80); --sds-color-palette-blue-30-transparency-01: rgba(114, 149, 246, 0.15); --sds-color-palette-blue-30-transparency-02: rgba(114, 149, 246, 0.30); --sds-color-palette-blue-30-transparency-04: rgba(114, 149, 246, 0.20); --sds-color-palette-blue-50-transparency-02: rgba(57, 105, 239, 0.20); --sds-color-palette-blue-hyperlink: #1a0dab; --sds-color-palette-purple-100: #070019; --sds-color-palette-purple-50: #5132A9; --sds-color-palette-purple-30: #876ECB; --sds-color-palette-purple-20: #A591DC; --sds-color-palette-purple-10: #C7B9EE; --sds-color-palette-purple-0: #ECE6FF; --sds-color-palette-purple-hyperlink: #6C00A2; --sds-color-palette-yellow-80: #c18010; --sds-color-palette-yellow-70: #e2a412; --sds-color-palette-yellow-60: #f9be1a; --sds-color-palette-yellow-50: #ffcc33; --sds-color-palette-yellow-20: #ffe8a3; --sds-color-palette-yellow-0: #fff7e0; --sds-color-palette-green-80: #1a690d; --sds-color-palette-green-70: #288419; --sds-color-palette-green-60: #399F29; --sds-color-palette-green-50: #4CBA3C; --sds-color-palette-green-30: #7BD66D; --sds-color-palette-green-alert-50: #21C000; --sds-color-palette-shade-01: rgba(0, 0, 0, 0.01); --sds-color-palette-shade-03: rgba(0, 0, 0, 0.03); --sds-color-palette-shade-06: rgba(0, 0, 0, 0.06); --sds-color-palette-shade-09: rgba(0, 0, 0, 0.09); --sds-color-palette-shade-12: rgba(0, 0, 0, 0.12); --sds-color-palette-shade-18: rgba(0, 0, 0, 0.18); --sds-color-palette-shade-24: rgba(0, 0, 0, 0.24); --sds-color-palette-shade-30: rgba(0, 0, 0, 0.30); --sds-color-palette-shade-36: rgba(0, 0, 0, 0.36); --sds-color-palette-shade-54: rgba(0, 0, 0, 0.54); --sds-color-palette-shade-60: rgba(0, 0, 0, 0.60); --sds-color-palette-shade-72: rgba(0, 0, 0, 0.72); --sds-color-palette-shade-78: rgba(0, 0, 0, 0.78); --sds-color-palette-shade-84: rgba(0, 0, 0, 0.84); --sds-color-palette-shade-90: rgba(0, 0, 0, 0.90); --sds-color-palette-shade-96: rgba(0, 0, 0, 0.96); --sds-color-palette-red-shade-10: rgba(235, 16, 45, 0.1); --sds-color-palette-red-shade-25: rgba(235, 16, 45, 0.25); --sds-color-palette-red-tint-15: rgba(255, 84, 90, 0.15); --sds-color-palette-red-tint-30: rgba(255, 84, 90, 0.30); --sds-color-palette-blue-shade-40: rgba(204, 218, 255, 0.4); --sds-color-palette-blue-shade-80: rgba(204, 218, 255, 0.8); --sds-color-palette-blue-tint-15: rgba(114, 149, 246, 0.15); --sds-color-palette-blue-tint-30: rgba(114, 149, 246, 0.3); --sds-color-palette-tint-03: rgba(255, 255, 255, 0.03); --sds-color-palette-tint-06: rgba(255, 255, 255, 0.06); --sds-color-palette-tint-09: rgba(255, 255, 255, 0.09); --sds-color-palette-tint-12: rgba(255, 255, 255, 0.12); --sds-color-palette-tint-18: rgba(255, 255, 255, 0.18); --sds-color-palette-tint-24: rgba(255, 255, 255, 0.24); --sds-color-palette-tint-30: rgba(255, 255, 255, 0.30); --sds-color-palette-tint-36: rgba(255, 255, 255, 0.36); --sds-color-palette-tint-72: rgba(255, 255, 255, 0.72); --sds-color-palette-tint-78: rgba(255, 255, 255, 0.78); --sds-color-palette-tint-84: rgba(255, 255, 255, 0.84); --sds-color-palette-tint-90: rgba(255, 255, 255, 0.90); --sds-color-palette-tint-96: rgba(255, 255, 255, 0.96); --sds-color-background-01: #FFFFFF; --sds-color-background-02: #fafafa; --sds-color-background-03: #FFFFFF; --sds-color-background-semi: rgba(0, 0, 0, 0.60); --sds-color-background-semi-state-01: rgba(0, 0, 0, 0.72); --sds-color-background-semi-state-02: rgba(0, 0, 0, 0.84); --sds-color-background-inverse: #222222; --sds-color-background-disabled: rgba(0, 0, 0, 0.06); --sds-color-background-accent-01: #3969ef; --sds-color-background-accent-01-state-01: #2b55ca; --sds-color-background-accent-01-state-02: #1e42a4; --sds-color-background-accent-01-transparency-01: rgba(204, 218, 255, 0.40); --sds-color-background-accent-01-transparency-02: rgba(204, 218, 255, 0.80); --sds-color-background-accent-02: rgba(0, 0, 0, 0.90); --sds-color-background-accent-01-alt: #ccdaff; --sds-color-background-accent-01-alt-state-01: #adc2fc; --sds-color-background-accent-01-alt-state-02: #8fabf9; --sds-color-background-positive: #21C000; --sds-color-background-destructive: #EB102D; --sds-color-background-destructive-state-01: #CF0E28; --sds-color-background-destructive-state-02: #C10D25; --sds-color-background-utility: rgba(0, 0, 0, 0.06); --sds-color-background-utility-state-01: rgba(0, 0, 0, 0.12); --sds-color-background-utility-state-02: rgba(0, 0, 0, 0.18); --sds-color-background-utility-alt: rgba(0, 0, 0, 0.09); --sds-color-background-utility-alt-state-01: rgba(0, 0, 0, 0.12); --sds-color-background-utility-alt-state-02: rgba(0, 0, 0, 0.18); --sds-color-background-container-01: #FFFFFF; --sds-color-background-container-02: #fafafa; --sds-color-background-container-pre: rgba(0, 0, 0, 0.03); --sds-color-background-backdrop: rgba(0, 0, 0, 0.30); --sds-color-background-light: #FFFFFF; --sds-color-background-dark: #222222; --sds-color-background-support-accent-state-01: rgba(204, 218, 255, 0.4); --sds-color-background-support-accent-state-02: rgba(204, 218, 255, 0.8); --sds-color-background-support-utility-state-01: rgba(0, 0, 0, 0.06); --sds-color-background-support-utility-state-02: rgba(0, 0, 0, 0.12); --sds-color-background-support-destructive-state-01: rgba(235, 16, 45, 0.1); --sds-color-background-support-destructive-state-02: rgba(235, 16, 45, 0.25); --sds-color-text-01: #222222; --sds-color-text-02: #444444; --sds-color-text-03: #666666; --sds-color-text-04: #888888; --sds-color-text-disabled: rgba(0, 0, 0, 0.36); --sds-color-text-on-color: #FFFFFF; --sds-color-text-on-dark-01: #FFFFFF; --sds-color-text-on-dark-02: #888888; --sds-color-text-link-01: #1a0dab; --sds-color-text-link-01-visited: #6C00A2; --sds-color-text-link-02: #666666; --sds-color-text-link-02-hover: #444444; --sds-color-text-accent-01: #3969ef; --sds-color-text-accent-01-state-01: #2b55ca; --sds-color-text-accent-01-state-02: #1e42a4; --sds-color-text-accent-02: #222222; --sds-color-text-accent-01-alt: #1e42a4; --sds-color-text-success: #1a690d; --sds-color-text-utility: rgba(0, 0, 0, 0.84); --sds-color-text-destructive: #EB102D; --sds-color-border-01: rgba(0, 0, 0, 0.12); --sds-color-border-02: rgba(0, 0, 0, 0.12); --sds-color-border-03: rgba(0, 0, 0, 0.09); --sds-color-border-disabled: rgba(0, 0, 0, 0.12); --sds-color-border-accent-01: #3969ef; --sds-color-border-accent-01-state-01: rgba(57, 105, 239, 0.20); --sds-color-border-inner-divider: rgba(0, 0, 0, 0.12); --sds-color-border-utility: rgba(0, 0, 0, 0.12); --sds-color-border-destructive: #EB102D; --sds-base-font-size-value: (0.9 * 16); --sds-base-font-size-in-px: 1px * var(--sds-base-font-size-value); --sds-base-px-in-rem: (1rem / var(--sds-base-font-size-value)); --sds-space-x_5: calc(2 * var(--sds-base-px-in-rem)); --sds-space-x01: calc(4 * var(--sds-base-px-in-rem)); --sds-space-x02: calc(8 * var(--sds-base-px-in-rem)); --sds-space-x03: calc(12 * var(--sds-base-px-in-rem)); --sds-space-x04: calc(16 * var(--sds-base-px-in-rem)); --sds-space-x05: calc(20 * var(--sds-base-px-in-rem)); --sds-space-x06: calc(24 * var(--sds-base-px-in-rem)); --sds-space-x07: calc(28 * var(--sds-base-px-in-rem)); --sds-space-x08: calc(32 * var(--sds-base-px-in-rem)); --sds-space-x09: calc(36 * var(--sds-base-px-in-rem)); --sds-space-x10: calc(40 * var(--sds-base-px-in-rem)); --sds-space-x11: calc(44 * var(--sds-base-px-in-rem)); --sds-space-x12: calc(48 * var(--sds-base-px-in-rem)); --sds-space-x13: calc(52 * var(--sds-base-px-in-rem)); --sds-space-x14: calc(56 * var(--sds-base-px-in-rem)); --sds-space-x16: calc(64 * var(--sds-base-px-in-rem)); --sds-space-x17: calc(68 * var(--sds-base-px-in-rem)); --sds-space-x18: calc(72 * var(--sds-base-px-in-rem)); --sds-space-x20: calc(80 * var(--sds-base-px-in-rem)); --sds-space-x24: calc(96 * var(--sds-base-px-in-rem)); --sds-space-x32: calc(128 * var(--sds-base-px-in-rem)); --sds-space-x40: calc(160 * var(--sds-base-px-in-rem)); --sds-space-x48: calc(192 * var(--sds-base-px-in-rem)); --sds-space-x56: calc(224 * var(--sds-base-px-in-rem)); --sds-space-x64: calc(256 * var(--sds-base-px-in-rem)); --sds-space-x72: calc(288 * var(--sds-base-px-in-rem)); --sds-space-x80: calc(320 * var(--sds-base-px-in-rem)); --sds-space-x96: calc(384 * var(--sds-base-px-in-rem)); --sds-radius-x01: calc(4 * var(--sds-base-px-in-rem)); --sds-radius-x02: calc(8 * var(--sds-base-px-in-rem)); --sds-radius-x03: calc(12 * var(--sds-base-px-in-rem)); --sds-radius-x04: calc(16 * var(--sds-base-px-in-rem)); --sds-radius-x05: calc(20 * var(--sds-base-px-in-rem)); --sds-radius-x06: calc(24 * var(--sds-base-px-in-rem)); --sds-radius-x07: calc(28 * var(--sds-base-px-in-rem)); --sds-radius-x08: calc(32 * var(--sds-base-px-in-rem)); --sds-radius-full: calc(999 * var(--sds-base-px-in-rem)); --sds-font-family-01: 'DuckSansProduct', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif; --sds-font-family-monospace: ui-monospace, Menlo, Monaco, 'Cascadia Mono', 'Segoe UI Mono', 'Roboto Mono', 'Oxygen Mono', 'Ubuntu Monospace', 'Source Code Pro','Fira Mono', 'Droid Sans Mono', 'Courier New', monospace; --sds-font-size-01: 1rem; --sds-font-size-title-01: calc(24 / 14 * 1rem); --sds-font-size-title-02: calc(19 / 14 * 1rem); --sds-font-size-body-large: calc(16 / 14 * 1rem); --sds-font-size-body: 1rem; --sds-font-size-caption: calc(13 / 14 * 1rem); --sds-font-size-label: calc(12 / 14 * 1rem); --sds-font-line-height-01: calc(18 / 14); --sds-font-line-height-title-01: calc(32 / 24); --sds-font-line-height-title-02: calc(24 / 19); --sds-font-line-height-body-large: calc(20 / 16); --sds-font-line-height-body: calc(18 / 14); --sds-font-line-height-caption: calc(16 / 13); --sds-font-line-height-label: 1; --sds-font-weight-normal: 400; --sds-font-weight-medium: 430; --sds-font-weight-bold: 700; --ds-color-black: #000000; --ds-color-black-at-1: rgba(0, 0, 0, 0.01); --ds-color-black-at-3: rgba(0, 0, 0, 0.03); --ds-color-black-at-6: rgba(0, 0, 0, 0.06); --ds-color-black-at-8: rgba(0, 0, 0, 0.08); --ds-color-black-at-9: rgba(0, 0, 0, 0.09); --ds-color-black-at-12: rgba(0, 0, 0, 0.12); --ds-color-black-at-16: rgba(0, 0, 0, 0.16); --ds-color-black-at-18: rgba(0, 0, 0, 0.18); --ds-color-black-at-24: rgba(0, 0, 0, 0.24); --ds-color-black-at-30: rgba(0, 0, 0, 0.30); --ds-color-black-at-32: rgba(0, 0, 0, 0.32); --ds-color-black-at-36: rgba(0, 0, 0, 0.36); --ds-color-black-at-48: rgba(0, 0, 0, 0.48); --ds-color-black-at-60: rgba(0, 0, 0, 0.60); --ds-color-black-at-66: rgba(0, 0, 0, 0.66); --ds-color-black-at-72: rgba(0, 0, 0, 0.72); --ds-color-black-at-84: rgba(0, 0, 0, 0.84); --ds-color-black-at-90: rgba(0, 0, 0, 0.90); --ds-color-black-at-96: rgba(0, 0, 0, 0.96); --ds-color-white: #ffffff; --ds-color-white-at-1: rgba(255, 255, 255, 0.01); --ds-color-white-at-3: rgba(255, 255, 255, 0.03); --ds-color-white-at-6: rgba(255, 255, 255, 0.06); --ds-color-white-at-9: rgba(255, 255, 255, 0.09); --ds-color-white-at-12: rgba(255, 255, 255, 0.12); --ds-color-white-at-18: rgba(255, 255, 255, 0.18); --ds-color-white-at-24: rgba(255, 255, 255, 0.24); --ds-color-white-at-36: rgba(255, 255, 255, 0.36); --ds-color-white-at-48: rgba(255, 255, 255, 0.48); --ds-color-white-at-60: rgba(255, 255, 255, 0.60); --ds-color-white-at-64: rgba(255, 255, 255, 0.64); --ds-color-white-at-66: rgba(255, 255, 255, 0.66); --ds-color-white-at-72: rgba(255, 255, 255, 0.72); --ds-color-white-at-80: rgba(255, 255, 255, 0.80); --ds-color-white-at-90: rgba(255, 255, 255, 0.90); --ds-color-white-at-96: rgba(255, 255, 255, 0.96); --ds-color-gray-0: #fafafa; --ds-color-gray-10: #f5f5f5; --ds-color-gray-20: #eeeeee; --ds-color-gray-30: #cccccc; --ds-color-gray-40: #aaaaaa; --ds-color-gray-50: #888888; --ds-color-gray-60: #686868; --ds-color-gray-70: #484848; --ds-color-gray-80: #333333; --ds-color-gray-90: #222222; --ds-color-gray-100: #181818; --ds-color-gray-111: #111111; --ds-color-eggshell-0: #FBFAF9; --ds-color-eggshell-10: #F7F5F2; --ds-color-eggshell-20: #ECEBE7; --ds-color-eggshell-30: #D1CECB; --ds-color-eggshell-40: #B2B0AD; --ds-color-eggshell-50: #8A8886; --ds-color-eggshell-60: #6B6968; --ds-color-eggshell-70: #454443; --ds-color-eggshell-80: #30302F; --ds-color-eggshell-90: #242323; --ds-color-eggshell-100: #181817; --ds-color-blossom-0: #FBF7FF; --ds-color-blossom-10: #F5EDFF; --ds-color-blossom-20: #EADAFD; --ds-color-blossom-30: #D3B9EB; --ds-color-blossom-40: #C19EDB; --ds-color-blossom-50: #9F6EB8; --ds-color-blossom-60: #7D4794; --ds-color-blossom-70: #682A7A; --ds-color-blossom-80: #521A61; --ds-color-blossom-90: #3E0E47; --ds-color-blossom-100: #230829; --ds-color-lilypad-0: #F8FCF9; --ds-color-lilypad-10: #E2F3E9; --ds-color-lilypad-20: #CFEBDA; --ds-color-lilypad-30: #AED5C2; --ds-color-lilypad-40: #84BBA8; --ds-color-lilypad-50: #589D88; --ds-color-lilypad-60: #247A64; --ds-color-lilypad-70: #11604D; --ds-color-lilypad-80: #0A4739; --ds-color-lilypad-90: #052F25; --ds-color-lilypad-100: #082119; --ds-color-mandarin-0: #FFF7F0; --ds-color-mandarin-10: #FFECDB; --ds-color-mandarin-20: #FFE4CC; --ds-color-mandarin-30: #FFB694; --ds-color-mandarin-40: #FF8D5C; --ds-color-mandarin-50: #F05F2B; --ds-color-mandarin-60: #CC3B0A; --ds-color-mandarin-70: #9E2B08; --ds-color-mandarin-80: #671907; --ds-color-mandarin-90: #47140B; --ds-color-mandarin-100: #290E0A; --ds-color-pollen-0: #FFFBF0; --ds-color-pollen-10: #FEF4DA; --ds-color-pollen-20: #FFEAB8; --ds-color-pollen-30: #FFD885; --ds-color-pollen-40: #FFC95C; --ds-color-pollen-50: #FAB341; --ds-color-pollen-60: #F5A031; --ds-color-pollen-70: #B66A1F; --ds-color-pollen-80: #783B13; --ds-color-pollen-90: #47210A; --ds-color-pollen-100: #240F04; --ds-color-pondwater-0: #F5FBFE; --ds-color-pondwater-10: #E6F6FF; --ds-color-pondwater-20: #CBEAFF; --ds-color-pondwater-30: #A1D0F7; --ds-color-pondwater-40: #75B6EB; --ds-color-pondwater-50: #4397E0; --ds-color-pondwater-60: #1074CC; --ds-color-pondwater-70: #045EB2; --ds-color-pondwater-80: #034180; --ds-color-pondwater-90: #02254D; --ds-color-pondwater-100: #01142D; --ds-color-red-0: #FCECF0; --ds-color-red-10: #FAD8DC; --ds-color-red-20: #F7AAAD; --ds-color-red-30: #F06565; --ds-color-red-40: #E44D55; --ds-color-red-50: #D83544; --ds-color-red-60: #CA2B3D; --ds-color-red-70: #A02231; --ds-color-red-80: #671421; --ds-color-red-90: #46111C; --ds-color-red-100: #2A0C14; --ds-color-green-30: #5EC987; --ds-color-green-40: #38B26A; --ds-color-green-50: #269B61; --ds-color-green-60: #138356; --ds-surface-backdrop: #ffffff; --ds-surface-canvas: #ffffff; --ds-surface-primary: #ffffff; --ds-surface-secondary: #ffffff; --ds-surface-tertiary: #ffffff; --ds-surface-contrast: #000000; --ds-surface-decoration-primary: rgba(0, 0, 0, 0.06); --ds-surface-decoration-secondary: rgba(0, 0, 0, 0.12); --ds-surface-decoration-tertiary: rgba(0, 0, 0, 0.16); --ds-container-primary-background-color: rgba(0, 0, 0, 0.01); --ds-container-secondary-background-color: rgba(0, 0, 0, 0.03); --ds-container-tertiary-background-color: rgba(0, 0, 0, 0.06); --ds-container-primary-border-color: rgba(0, 0, 0, 0.06); --ds-container-secondary-border-color: rgba(0, 0, 0, 0.09); --ds-container-tertiary-border-color: rgba(0, 0, 0, 0.12); --ds-text-primary: rgba(0, 0, 0, 0.96); --ds-text-secondary: rgba(0, 0, 0, 0.66); --ds-text-tertiary: rgba(0, 0, 0, 0.36); --ds-icons-primary: rgba(0, 0, 0, 0.96); --ds-icons-secondary: rgba(0, 0, 0, 0.60); --ds-icons-tertiary: rgba(0, 0, 0, 0.36); --ds-accent-primary: #1074CC; --ds-accent-secondary: #045EB2; --ds-accent-tertiary: #034180; --ds-accent-quaternary: #02254D; --ds-accent-glow-primary: rgba(16, 116, 204, 0.20); --ds-accent-glow-secondary: rgba(16, 116, 204, 0.12); --ds-accent-primary-text-color: #1074CC; --ds-accent-secondary-text-color: #045EB2; --ds-accent-tertiary-text-color: #034180; --ds-accent-primary-content-color: #ffffff; --ds-accent-secondary-content-color: rgba(255, 255, 255, 0.72); --ds-accent-tertiary-content-color: rgba(255, 255, 255, 0.48); --ds-accent-alt-primary: #E6F6FF; --ds-accent-alt-secondary: #CBEAFF; --ds-accent-alt-tertiary: #A1D0F7; --ds-accent-alt-glow-primary: rgba(117, 182, 235, 0.20); --ds-accent-alt-glow-secondary: rgba(117, 182, 235, 0.12); --ds-accent-alt-primary-text-color: #045EB2; --ds-accent-alt-secondary-text-color: #034180; --ds-accent-alt-tertiary-text-color: #02254D; --ds-accent-alt-primary-content-color: #02254D; --ds-accent-alt-secondary-content-color: rgba(2, 37, 77, 0.72); --ds-accent-alt-tertiary-content-color: rgba(2, 37, 77, 0.48); --ds-control-primary-background-color: rgba(0, 0, 0, 0.06); --ds-control-secondary-background-color: rgba(0, 0, 0, 0.09); --ds-control-tertiary-background-color: rgba(0, 0, 0, 0.12); --ds-control-primary-border-color: rgba(0, 0, 0, 0.30); --ds-control-secondary-border-color: rgba(0, 0, 0, 0.48); --ds-control-tertiary-border-color: rgba(0, 0, 0, 0.60); --ds-control-quaternary-border-color: rgba(0, 0, 0, 0.72); --ds-control-subtle-primary-border-color: rgba(0, 0, 0, 0.12); --ds-control-subtle-secondary-border-color: rgba(0, 0, 0, 0.18); --ds-control-subtle-tertiary-border-color: rgba(0, 0, 0, 0.36); --ds-control-raised-primary-background-color: #ffffff; --ds-control-raised-secondary-background-color: #f5f5f5; --ds-control-raised-tertiary-background-color: #eeeeee; --ds-control-raised-backdrop: rgba(0, 0, 0, 0.09); --ds-input-primary-background-color: #ffffff; --ds-highlight-primary: rgba(250, 250, 250, 0.24); --ds-tone-brighten-primary: rgba(250, 250, 250, 0.32); --ds-tone-brighten-secondary: rgba(250, 250, 250, 0.60); --ds-tone-darken-primary: rgba(0, 0, 0, 0.03); --ds-shadow-primary-color: rgba(0, 0, 0, 0.06); --ds-shadow-secondary-color: rgba(0, 0, 0, 0.08); --ds-shadow-tertiary-color: rgba(0, 0, 0, 0.16); --ds-destructive-primary: #D83544; --ds-destructive-secondary: #CA2B3D; --ds-destructive-tertiary: #A02231; --ds-destructive-glow-primary: rgba(228, 77, 85, 0.20); --ds-destructive-glow-secondary: rgba(228, 77, 85, 0.12); --ds-destructive-primary-text-color: #CA2B3D; --ds-destructive-secondary-text-color: #A02231; --ds-destructive-tertiary-text-color: #671421; --ds-destructive-primary-content-color: #ffffff; --ds-destructive-secondary-content-color: rgba(255, 255, 255, 0.90); --ds-destructive-tertiary-content-color: rgba(255, 255, 255, 0.60); --ds-status-green: #38B26A; --ds-status-green-text: #138356; --ds-status-yellow: #FAB341; --ds-status-red: #D83544; --ds-status-gray: #888888; --ds-link-primary: #1a0dab; --ds-link-primary-visited: #6C00A2; --ds-link-secondary: #666666; --ds-link-secondary-hover: #444444; --ds-link-header: #1635B6; --ds-color-overlay-backdrop: var(--ds-color-black-at-30); --ds-button-primary-branding-background-color: var(--ds-color-mandarin-50); --ds-button-primary-branding-hover-background-color: var(--ds-color-mandarin-60); --ds-button-primary-branding-active-background-color: var(--ds-color-mandarin-70); --ds-button-primary-branding-content-color: var(--ds-color-white); --ds-button-primary-branding-focus-ring-color: var(--ds-color-mandarin-50); --ds-button-primary-branding-force-dark-background-color: var(--ds-color-pollen-30); --ds-button-primary-branding-force-dark-hover-background-color: var(--ds-color-pollen-40); --ds-button-primary-branding-force-dark-active-background-color: var(--ds-color-pollen-50); --ds-button-primary-branding-force-dark-content-color: var(--ds-color-pollen-100); --ds-link-primary-inverse: #adc2fc; --ds-link-primary-visited-inverse: #A591DC; --ds-accent-primary-inverse: #75B6EB; --ds-accent-secondary-inverse: #4397E0; --ds-font-family-display: 'DuckSansDisplay', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif; --ds-font-family-product: 'DuckSansProduct', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif; --ds-font-family-monospace: ui-monospace, Menlo, Monaco, 'Cascadia Mono', 'Segoe UI Mono', 'Roboto Mono', 'Oxygen Mono', 'Ubuntu Monospace', 'Source Code Pro', 'Fira Mono', 'Droid Sans Mono', Consolas, 'Courier New', monospace; --ds-font-weight-normal: 400; --ds-font-weight-semibold: 500; --ds-font-weight-bold: 700; --ds-font-letter-spacing-narrow: -1px; --ds-font-letter-spacing-normal: 0; --ds-font-letter-spacing-wide: 2px; --ds-font-title-05-line-height: 32px; --ds-font-title-05-size: 24px; --ds-font-title-06-line-height: 28px; --ds-font-title-06-size: 20px; --ds-font-body-xxl-line-height: 32px; --ds-font-body-xxl-size: 24px; --ds-font-body-xl-line-height: 28px; --ds-font-body-xl-size: 20px; --ds-font-body-lg-line-height: 24px; --ds-font-body-lg-size: 16px; --ds-font-body-md-line-height: 20px; --ds-font-body-md-size: 14px; --ds-font-body-sm-line-height: 16px; --ds-font-body-sm-size: 12px; --ds-font-button-label-01-line-height: 20px; --ds-font-button-label-01-size: 18px; --ds-font-button-label-02-line-height: 16px; --ds-font-button-label-02-size: 16px; --ds-font-button-label-03-line-height: 16px; --ds-font-button-label-03-size: 14px; --ds-font-label-01-line-height: 12px; --ds-font-label-01-size: 12px; --ds-font-label-01-text-transform: uppercase; --ds-font-caption-01-line-height: 16px; --ds-font-caption-01-size: 13px; --ds-font-serp-organic-line-height: 26px; --ds-font-serp-organic-size: 21px; --ds-font-title-05-font-family: var(--ds-font-family-display); --ds-font-title-05-letter-spacing: var(--ds-font-letter-spacing-normal); --ds-font-title-05-weight: var(--ds-font-weight-normal); --ds-font-title-06-font-family: var(--ds-font-family-display); --ds-font-title-06-letter-spacing: var(--ds-font-letter-spacing-normal); --ds-font-title-06-weight: var(--ds-font-weight-normal); --ds-font-body-xxl-font-family: var(--ds-font-family-display); --ds-font-body-xxl-letter-spacing: var(--ds-font-letter-spacing-normal); --ds-font-body-xxl-weight: var(--ds-font-weight-normal); --ds-font-body-xl-font-family: var(--ds-font-family-display); --ds-font-body-xl-letter-spacing: var(--ds-font-letter-spacing-normal); --ds-font-body-xl-weight: var(--ds-font-weight-normal); --ds-font-body-lg-font-family: var(--ds-font-family-product); --ds-font-body-lg-letter-spacing: var(--ds-font-letter-spacing-normal); --ds-font-body-lg-weight: var(--ds-font-weight-normal); --ds-font-body-md-font-family: var(--ds-font-family-product); --ds-font-body-md-letter-spacing: var(--ds-font-letter-spacing-normal); --ds-font-body-md-weight: var(--ds-font-weight-normal); --ds-font-body-sm-font-family: var(--ds-font-family-product); --ds-font-body-sm-letter-spacing: var(--ds-font-letter-spacing-normal); --ds-font-body-sm-weight: var(--ds-font-weight-normal); --ds-font-button-label-01-font-family: var(--ds-font-family-product); --ds-font-button-label-01-letter-spacing: var(--ds-font-letter-spacing-normal); --ds-font-button-label-01-weight: var(--ds-font-weight-semibold); --ds-font-button-label-02-font-family: var(--ds-font-family-product); --ds-font-button-label-02-letter-spacing: var(--ds-font-letter-spacing-normal); --ds-font-button-label-02-weight: var(--ds-font-weight-bold); --ds-font-button-label-03-font-family: var(--ds-font-family-product); --ds-font-button-label-03-letter-spacing: var(--ds-font-letter-spacing-normal); --ds-font-button-label-03-weight: var(--ds-font-weight-bold); --ds-font-label-01-font-family: var(--ds-font-family-product); --ds-font-label-01-letter-spacing: var(--ds-font-letter-spacing-normal); --ds-font-label-01-weight: var(--ds-font-weight-bold); --ds-font-caption-01-font-family: var(--ds-font-family-product); --ds-font-caption-01-letter-spacing: var(--ds-font-letter-spacing-normal); --ds-font-caption-01-weight: var(--ds-font-weight-normal); --ds-font-serp-organic-font-family: var(--ds-font-family-display); --ds-font-serp-organic-letter-spacing: var(--ds-font-letter-spacing-normal); --ds-font-serp-organic-weight: var(--ds-font-weight-normal); --ds-space-x_5: 2px; --ds-space-x01: 4px; --ds-space-x1_5: 6px; --ds-space-x02: 8px; --ds-space-x02_5: 10px; --ds-space-x03: 12px; --ds-space-x03_5: 14px; --ds-space-x04: 16px; --ds-space-x04_5: 18px; --ds-space-x05: 20px; --ds-space-x06: 24px; --ds-space-x07: 28px; --ds-space-x08: 32px; --ds-space-x09: 36px; --ds-space-x10: 40px; --ds-space-x11: 44px; --ds-space-x12: 48px; --ds-space-x13: 52px; --ds-space-x14: 56px; --ds-space-x15: 60px; --ds-space-x16: 64px; --ds-space-x17: 68px; --ds-space-x18: 72px; --ds-space-x20: 80px; --ds-space-x22: 88px; --ds-space-x24: 96px; --ds-space-x32: 128px; --ds-space-x40: 160px; --ds-space-x48: 192px; --ds-space-x56: 224px; --ds-space-x64: 256px; --ds-space-x72: 288px; --ds-space-x80: 320px; --ds-space-x90: 360px; --ds-space-x96: 384px; --ds-space-x100: 400px; --ds-space-x110: 440px; --ds-space-x130: 520px; --ds-space-x175: 700px; --ds-px-in-rem: 1px; --ds-radius-full: 999px; --ds-radius-x01: 4px; --ds-radius-x02: 8px; --ds-radius-x03: 12px; --ds-radius-x04: 16px; --ds-radius-x05: 20px; --ds-radius-x06: 24px; --ds-radius-x07: 28px; --ds-radius-x08: 32px; --ds-radius-x09: 36px; --ds-radius-x10: 40px; --ds-radius-x11: 44px; --ds-radius-x12: 48px; --ds-z-index-hidden: -999; --ds-z-index-default: 1; --ds-z-index-middle-raised: 50; --ds-z-index-sticky: 55; --ds-z-index-popover: 100; --ds-z-index-side-menu: 200; --ds-z-index-modal-backdrop: 300; --ds-z-index-modal: 305; --ds-z-index-alert: 400; --duckai-color-blue-container: #F3F6FF; --duckai-color-zone-blue-light: #F0F4FF; --duckai-color-zone-blue-accent-light: rgba(57, 105, 239, 0.7); --duckai-color-zone-blue-dark: rgba(27, 45, 94, 0.97); --duckai-color-zone-blue-accent-dark: rgba(57, 105, 239, 0.7); --duckai-color-transparent: transparent; --duckai-color-limit-10: #FFF1B8; --duckai-color-limit-90: #554400; --duckai-box-shadow-scroll-top-light: 0px 1px 12px rgba(0, 0, 0, 0.08); --duckai-box-shadow-scroll-top-dark: 0px 1px 12px 0px var(--ds-color-gray-100), 0px 1px 12px 0px var(--ds-color-gray-100); --duckai-box-shadow-scroll-bottom-light: 0px -1px 12px rgba(0, 0, 0, 0.08); --duckai-box-shadow-scroll-bottom-dark: 0px -1px 12px 0px var(--ds-surface-backdrop), 0px -1px 12px 0px var(--ds-surface-backdrop); --duckai-color-anchor-sleep: var(--ds-color-black-at-36); --duckai-color-border-05: var(--ds-color-black-at-9); --duckai-color-layer4: var(--ds-color-black-at-6); --duckai-color-fill-neutral: var(--ds-color-black-at-6); --duckai-color-container-cream: var(--ds-color-eggshell-10); --duckai-color-drop-zone-bg: var(--duckai-color-zone-blue-light); --duckai-color-drop-zone-border: var(--duckai-color-zone-blue-accent-light); --duckai-color-image-generation-shimmer: var(--ds-color-black-at-9); --duckai-box-shadow-scroll-top: var(--duckai-box-shadow-scroll-top-light); --duckai-box-shadow-scroll-bottom: var(--duckai-box-shadow-scroll-bottom-light); --duckai-color-background-input-disabled-mobile: var(--ds-color-black-at-3); --duckai-color-model-icon: var(--ds-color-gray-70); --duckai-color-model-icon-active: var(--ds-color-black-at-84); --duckai-color-upsell-yellow: var(--duckai-color-limit-10); --duckai-color-promo-card-bg-mobile-active: var(--ds-color-black-at-9); --duckai-color-promo-card-border: var(--ds-color-black-at-9); --duckai-color-attachment-bg: var(--ds-color-white);"><head>
+    <meta charset="UTF-8">
+    <meta name="color-scheme" content="light dark">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Duck.ai by DuckDuckGo. Private AI chat. Free.</title>
+    <meta name="description" content="Use ChatGPT, Claude, and other AIs, privately. Protect chats from hackers, scammers, and companies. Keep info confidential. Free. No account required.">
+    <meta name="keywords" content="Duck.ai, DuckDuckGo AI, private AI chatbot, free AI chat, anonymous AI chat, AI chat no sign up, OpenAI, Anthropic, Llama, Mistral, open source AI models, privacy focused AI, no account AI chat">
+    <meta property="og:title" content="Duck.ai">
+    <meta property="og:image" content="/og-image-duckai.png">
+    
+    <meta property="og:description" content="Use ChatGPT, Claude, and other AIs, privately. Protect chats from hackers, scammers, and companies. Keep info confidential. Free. No account required.">
+    <meta property="og:url" content="https://duck.ai/">
+    <meta property="og:site_name" content="Duck.ai">
+    
+
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Duck.ai">
+    <link rel="manifest" href="/site.webmanifest" crossorigin="use-credentials">
+    <link rel="preload" href="/font/DuckSansProduct-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="/font/DuckSansProduct-Medium.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="/font/DuckSansProduct-Bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="/font/DuckSansDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+
+<script>
+try {
+    beforeBody();
+} catch (error) {
+    console.error(error);
+}
+
+function beforeBody() {
+    if (/^\/share\//.test(location.pathname)) {
+        var meta = document.createElement('meta');
+        meta.name = 'robots';
+        meta.content = 'noindex, nofollow';
+        document.head.appendChild(meta);
+    }
+
+    document.documentElement.classList.remove('no-js');
+    var osDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var native = window.__nativeStorageEntries;
+    var isDesktopElectron = !!window.navigator.duckduckgo && window.navigator.duckduckgo.platform === 'electron';
+    var stored = (native && native.setting_kae) || localStorage.setting_kae;
+    var isDark = stored === 'd' || (stored !== '-1' && osDark);
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+    document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+
+    if (isDesktopElectron) {
+        document.documentElement.dataset.desktopElectron = '';
+    }
+
+    // Expose the OS so CSS can target OS-specific quirks. Match desktop
+    // Windows while excluding Windows Phone / Mobile.
+    var ua = window.navigator.userAgent;
+    var isWindows = /Windows|Win32|Win64/i.test(ua) && !/windows phone|windows mobile/i.test(ua);
+    if (isWindows) {
+        document.documentElement.dataset.os = 'windows';
+    }
+
+    try {
+        var sidebarCollapsed =
+            (native && native.duckaiSidebarCollapsed) || localStorage.getItem('duckaiSidebarCollapsed');
+        if (sidebarCollapsed === 'true') {
+            document.documentElement.dataset.sidebarCollapsed = '';
+        }
+    } catch (e) {}
+
+    try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('native-input') === 'true') {
+            document.documentElement.dataset.hideChatInputPlaceholder = '';
+        }
+        // App onboarding locks the sidebar collapsed on desktop and mobile browsers.
+        // Match HandoffEntry and getHandoffFromSearch in duckai/src/handoff/handoff.ts.
+        var duckai = Number(params.get('duckai'));
+        var flow = params.get('flow');
+        var query = params.get('q');
+        var mode = params.get('mode');
+        var hasIntent = ['voice', 'voice-mode', 'image', 'image-generation'].indexOf(mode) !== -1;
+        var handoff;
+        try {
+            handoff = JSON.parse(params.get('handoff'));
+            // eslint-disable-next-line no-unused-vars -- ES5 requires a catch binding.
+        } catch (e) {}
+        var hasExplicitHandoff = handoff && typeof handoff.aiChatPrompt === 'string';
+        if (
+            !hasExplicitHandoff &&
+            query &&
+            query.trim() &&
+            !hasIntent &&
+            ((flow === 'desktop-app-onboarding' && (duckai === 2 || duckai === 3)) ||
+                (flow === 'mobile-app-onboarding' && (duckai === 4 || duckai === 5) && query !== 'DuckDuckGo AI Chat'))
+        ) {
+            document.documentElement.dataset.sidebarCollapsed = '';
+        }
+    } catch (e) {}
+}
+
+</script>
+<style>
+/* ===== Skeleton loader =====
+ * Mirrors the React app's final geometry so the page doesn't shift on mount.
+ * All values are hardcoded because --sds-* tokens are set by JS at runtime
+ * and are NOT available at first paint.
+ */
+
+@keyframes skeleton-breath {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.2;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@font-face {
+    font-family: 'DuckSansProduct';
+    src: url('/font/DuckSansProduct-Bold.woff2') format('woff2'),
+        url('/font/DuckSansProduct-Bold.woff') format('woff'),
+        url('/font/DuckSansProduct-Bold.ttf') format('truetype');
+    font-weight: 530 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'DuckSansProduct';
+    src: url('/font/DuckSansProduct-Medium.woff2') format('woff2'),
+        url('/font/DuckSansProduct-Medium.woff') format('woff'),
+        url('/font/DuckSansProduct-Medium.ttf') format('truetype');
+    font-weight: 430;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'DuckSansProduct';
+    src: url('/font/DuckSansProduct-Regular.woff2') format('woff2'),
+        url('/font/DuckSansProduct-Regular.woff') format('woff'),
+        url('/font/DuckSansProduct-Regular.ttf') format('truetype');
+    font-weight: 300 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Paint the root before the skeleton/bundles load; matches --sk-bg below. */
+html,
+body {
+    background-color: #ffffff;
+}
+
+html[data-theme='dark'],
+html[data-theme='dark'] body {
+    background-color: #161616;
+}
+
+.loader {
+    /* -- Sidebar geometry (from sidebar.module.css) -- */
+    --sk-sidebar-width: 300px;
+    --sk-sidebar-collapsed-width: 57px;
+
+    /* -- Colors: light defaults -- */
+    --sk-bg: #ffffff; /* --ds-surface-primary light */
+    --sk-input-bg: #fafafa; /* --ds-color-gray-0 */
+    --sk-sidebar-border: rgba(0, 0, 0, 0.09); /* border-05 light */
+    --sk-input-border: rgba(0, 0, 0, 0.12); /* --ds-container-tertiary-border-color light */
+    --sk-sidebar-text: rgba(0, 0, 0, 0.36); /* --ds-text-tertiary light */
+    --sk-sidebar-icon-bg: rgba(0, 0, 0, 0.09); /* --ds-container-secondary-border-color light */
+    --sk-action-bg: rgba(0, 0, 0, 0.06); /* button/level-1 light */
+
+    /* -- Layout -- */
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    padding-right: 4px; /* --ds-space-x01: matches .duckChatLayout padding-right */
+    box-sizing: border-box;
+    background-color: var(--sk-bg);
+    transition: opacity 0.3s ease-out;
+}
+
+.loader.loader-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Small desktop (sidebar.module.css @media --max-gutter-md) */
+@media (max-width: 1079px) {
+    .loader {
+        --sk-sidebar-width: 316px;
+    }
+}
+
+/* Dark theme (from theme-colors.ts dark mappings + color-palette.ts) */
+[data-theme='dark'] .loader {
+    --sk-bg: #161616;
+    --sk-input-bg: rgba(255, 255, 255, 0.09); /* --ds-color-white-at-9 */
+    --sk-sidebar-border: rgba(255, 255, 255, 0.12); /* border-05 dark */
+    --sk-input-border: transparent;
+    --sk-sidebar-text: rgba(255, 255, 255, 0.36); /* --ds-text-tertiary dark */
+    --sk-sidebar-icon-bg: rgba(255, 255, 255, 0.12); /* --ds-container-tertiary-border-color dark */
+    --sk-action-bg: rgba(255, 255, 255, 0.18); /* button/level-1 dark */
+}
+
+/* ===== Sidebar skeleton ===== */
+.sk-sidebar {
+    width: var(--sk-sidebar-width);
+    min-width: var(--sk-sidebar-width);
+    background-color: var(--sk-bg);
+    border-right: 1px solid var(--sk-sidebar-border);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 8px 6px 0 6px;
+}
+
+[data-sidebar-collapsed] .sk-sidebar {
+    width: var(--sk-sidebar-collapsed-width);
+    min-width: var(--sk-sidebar-collapsed-width);
+}
+ 
+/* If the search input's height changes, this value must follow it.
+ * Mirrored in sidebar.module.css → .contents .sidebarHeader + .headerSwap */
+.sk-sidebar-header {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    padding: 0 2px 4px 8px; /* --ds-space-x_5 right, --ds-space-x01 bottom, --ds-space-x02 left */
+    box-sizing: border-box;
+}
+
+.sk-sidebar-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--sk-sidebar-icon-bg);
+    flex-shrink: 0;
+}
+
+/* Mirrors DSText variant="body-emphasis" (--ds-font-body-md-*) plus the 2px
+ * margin-top from sidebar.module.css → .leftBlock .sidebarHeaderTitle. */
+.sk-sidebar-title {
+    font-family: 'DuckSansProduct', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 14px; /* --ds-font-body-md-size */
+    line-height: 20px; /* --ds-font-body-md-line-height */
+    font-weight: 700; /* --ds-font-weight-bold */
+    letter-spacing: normal; /* --ds-font-letter-spacing-normal */
+    color: var(--sk-sidebar-text);
+    margin-top: 2px;
+    margin-left: 8px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.sk-sidebar-footer {
+    height: 80px;
+    margin-left: -6px;
+    margin-right: -6px;
+    border-top: 1px solid var(--sk-sidebar-border);
+    box-sizing: border-box;
+}
+
+/* Hide sidebar content when collapsed */
+[data-sidebar-collapsed] .sk-sidebar-header,
+[data-sidebar-collapsed] .sk-sidebar-footer {
+    display: none;
+}
+
+/* No sidebar on mobile */
+@media (max-width: 900px) {
+    .sk-sidebar {
+        display: none;
+    }
+}
+
+/* ===== Main content area (matches .chatRoot) ===== */
+.sk-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* Top toolbar spacer (top-toolbar.module.css .root.newChat = 52px) */
+.sk-toolbar {
+    height: 52px;
+    flex-shrink: 0;
+}
+
+/* Chat content area (matches .chatStackContainer, flex: 1) */
+.sk-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* Empty state spacer — reserves vertical space so the input stays positioned correctly.
+ * Contains .sk-lockup which mirrors the real DuckAI logo + title lockup geometry. */
+.sk-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Logo placeholder — mirrors .logo + .lockupTitle space in chat-empty-state.module.css.
+ * height(120) + margin-top(-16) + margin-bottom(24) = 128px contribution to .sk-empty-state,
+ * which matches the real lockup height (logo 120 + title 32 + title margin-top -8 = 128).
+ * If --sds-font-line-height-title-01 changes, revisit the 24px margin-bottom below.
+ * Mirrored in chat-empty-state.module.css → .logo */
+.sk-lockup {
+    width: 120px;
+    height: 120px;
+    margin-top: -16px;
+    margin-bottom: 24px;
+    border-radius: 50%;
+    background-color: var(--sk-action-bg);
+    flex-shrink: 0;
+}
+
+/* ===== Input area — matches .emptyStateContainer positioning ===== */
+.sk-input-area {
+    width: 100%;
+    padding: 0 64px; /* --ds-space-x16 = 64px (--duckai-chat-left/right-padding desktop) */
+    box-sizing: border-box;
+}
+
+/* Desktop: spacer offsets input from top (matches emptyStateContainer layout) */
+@media (min-width: 901px) {
+    .sk-empty-state {
+        margin-top: calc(30vh - 96px); /* emptyStateContainer margin-top */
+        margin-bottom: 24px; /* --ds-space-x06 */
+        /* min-height removed — .sk-lockup now drives the intrinsic height */
+    }
+}
+
+/* Small desktop: titleContainer uses --ds-space-x09 at this breakpoint */
+@media (min-width: 901px) and (max-width: 1079px) {
+    .sk-empty-state {
+        margin-bottom: 36px;
+    }
+}
+
+/* Input container — matches .inputGroup outer box */
+.sk-input {
+    width: 100%;
+    max-width: 640px; /* --duckai-chat-max-width-empty-state */
+    margin: 0 auto;
+    height: 100px; /* --ds-space-x10(40) + --ds-space-x15(60) = 100px */
+    display: flex;
+    padding: 12px; /* --ds-space-x03 */
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: stretch;
+    gap: 12px; /* --ds-space-x03 */
+    background-color: var(--sk-input-bg);
+    border: 1px solid var(--sk-input-border);
+    border-radius: 24px; /* --ds-radius-x06 */
+    box-sizing: border-box;
+}
+
+/* Top row inside input — takes remaining height */
+.sk-input-top {
+    flex: 1;
+}
+
+.sk-input-pill {
+    width: 30%;
+    height: 100%;
+    margin-top: 4px;
+    border-radius: 9999px; /* --ds-radius-full */
+    background-color: var(--sk-action-bg);
+}
+
+/* Action buttons row inside input */
+.sk-input-actions {
+    height: 32px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    align-self: stretch;
+}
+
+.sk-input-actions-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sk-action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--sk-action-bg);
+    flex-shrink: 0;
+}
+
+/* Disclaimer spacer — reserves vertical space below the input.
+ * Matches .footerDisclaimer padding + approximate single-line text height. */
+.sk-disclaimer-spacer {
+    width: 100%;
+    max-width: 938px; /* --duckai-chat-max-width */
+    margin: auto;
+    margin-bottom: 0;
+    padding: 8px 56px; /* --ds-space-x02(8) --ds-space-x14(56) */
+    min-height: 13px; /* ≈ one line of label text (12.3px) */
+    box-sizing: border-box;
+}
+
+/* Mobile/tablet: input centered vertically (matches emptyStateContainer flex-grow:1 + justify-content:center) */
+@media (max-width: 900px) {
+    .loader {
+        padding-right: 0; /* no layout padding-right on mobile */
+    }
+    .sk-empty-state {
+        /* flex: 1 1 auto so the lockup's intrinsic height participates in
+         * free-space distribution; the default flex: 1 (= 1 1 0%) would treat
+         * .sk-lockup as zero-basis and leave the input position unchanged. */
+        flex: 1 1 auto;
+        justify-content: flex-end; /* keep lockup close to the input during first paint */
+    }
+    .sk-lockup {
+        width: 112px;
+        height: 112px;
+    }
+    .sk-input-area {
+        max-width: 700px; /* --duckai-chat-max-width-mobile (footer max-width) */
+        margin: 0 auto;
+        padding: 0 12px; /* --ds-space-x03 = 12px (--duckai-chat-left/right-padding mobile) */
+    }
+    .sk-input {
+        max-width: none; /* input fills the 700px footer area, not capped at 640px */
+        min-height: 98px; /* mobile: x10(40) + x14(56) + 2px border = 98px */
+    }
+    .sk-disclaimer-spacer {
+        flex: 1; /* bottom spacer: balances top spacer to center the input */
+        margin: 0;
+        padding: 0;
+        min-height: 0;
+        max-width: none;
+    }
+}
+
+/* ===== Breathing animation ===== */
+.sk-sidebar-icon,
+.sk-sidebar-title,
+.sk-lockup,
+.sk-input {
+    animation: skeleton-breath 2s ease-in-out infinite;
+}
+
+/* ===== Noscript message styles ===== */
+.noscript-container {
+    width: 100vw;
+    height: 100vh;
+    display: grid;
+    place-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.noscript-text {
+    font-size: 16px;
+    line-height: 1.4;
+    color: #111;
+}
+
+/* Electron: hide sidebar header (behind window controls / traffic lights) */
+[data-desktop-electron] .sk-sidebar-header {
+    visibility: hidden;
+}
+
+/* Electron: make skeleton sidebar draggable (visibility:hidden on header blocks drag, so target parent) */
+[data-desktop-electron] .sk-sidebar {
+    -webkit-app-region: drag;
+}
+
+/* Electron: make skeleton toolbar draggable (mirrors React's electronDragRegion on top-toolbar) */
+[data-desktop-electron] .sk-toolbar {
+    -webkit-app-region: drag;
+}
+
+/* Hide the chat input skeleton when the native app provides its own input
+ * (no web form will mount). Set pre-paint by inline.js so the input area
+ * is never laid out and there's no flash. Targets .sk-input-area so the
+ * input box AND the mobile entry-points strip collapse together; the
+ * surrounding flex spacers keep the layout centered. */
+[data-hide-chat-input-placeholder] .sk-input-area {
+    display: none;
+}
+
+/* Hide loader when JS is disabled */
+.no-js .loader {
+    display: none;
+}
+
+</style>
+<link rel="alternate" hreflang="af-ZA" href="https://duck.ai/?locale=af_ZA">
+<link rel="alternate" hreflang="ar-DZ" href="https://duck.ai/?locale=ar_DZ">
+<link rel="alternate" hreflang="ar-EG" href="https://duck.ai/?locale=ar_EG">
+<link rel="alternate" hreflang="ar-JO" href="https://duck.ai/?locale=ar_JO">
+<link rel="alternate" hreflang="ar-SA" href="https://duck.ai/?locale=ar_SA">
+<link rel="alternate" hreflang="ast-ES" href="https://duck.ai/?locale=ast_ES">
+<link rel="alternate" hreflang="az-AZ" href="https://duck.ai/?locale=az_AZ">
+<link rel="alternate" hreflang="be-BY" href="https://duck.ai/?locale=be_BY">
+<link rel="alternate" hreflang="bg-BG" href="https://duck.ai/?locale=bg_BG">
+<link rel="alternate" hreflang="bn-BD" href="https://duck.ai/?locale=bn_BD">
+<link rel="alternate" hreflang="bn-IN" href="https://duck.ai/?locale=bn_IN">
+<link rel="alternate" hreflang="bo-CN" href="https://duck.ai/?locale=bo_CN">
+<link rel="alternate" hreflang="br-FR" href="https://duck.ai/?locale=br_FR">
+<link rel="alternate" hreflang="bs-BA" href="https://duck.ai/?locale=bs_BA">
+<link rel="alternate" hreflang="ca-ES" href="https://duck.ai/?locale=ca_ES">
+<link rel="alternate" hreflang="cs-CZ" href="https://duck.ai/?locale=cs_CZ">
+<link rel="alternate" hreflang="cy-GB" href="https://duck.ai/?locale=cy_GB">
+<link rel="alternate" hreflang="da-DK" href="https://duck.ai/?locale=da_DK">
+<link rel="alternate" hreflang="de-CH" href="https://duck.ai/?locale=de_CH">
+<link rel="alternate" hreflang="de-DE" href="https://duck.ai/?locale=de_DE">
+<link rel="alternate" hreflang="el-GR" href="https://duck.ai/?locale=el_GR">
+<link rel="alternate" hreflang="en-AU" href="https://duck.ai/?locale=en_AU">
+<link rel="alternate" hreflang="en-CA" href="https://duck.ai/?locale=en_CA">
+<link rel="alternate" hreflang="en-GB" href="https://duck.ai/?locale=en_GB">
+<link rel="alternate" hreflang="en-US" href="https://duck.ai/">
+<link rel="alternate" hreflang="eo-XX" href="https://duck.ai/?locale=eo_XX">
+<link rel="alternate" hreflang="es-AR" href="https://duck.ai/?locale=es_AR">
+<link rel="alternate" hreflang="es-CL" href="https://duck.ai/?locale=es_CL">
+<link rel="alternate" hreflang="es-CO" href="https://duck.ai/?locale=es_CO">
+<link rel="alternate" hreflang="es-CR" href="https://duck.ai/?locale=es_CR">
+<link rel="alternate" hreflang="es-EC" href="https://duck.ai/?locale=es_EC">
+<link rel="alternate" hreflang="es-ES" href="https://duck.ai/?locale=es_ES">
+<link rel="alternate" hreflang="es-MX" href="https://duck.ai/?locale=es_MX">
+<link rel="alternate" hreflang="es-PE" href="https://duck.ai/?locale=es_PE">
+<link rel="alternate" hreflang="es-UY" href="https://duck.ai/?locale=es_UY">
+<link rel="alternate" hreflang="es-VE" href="https://duck.ai/?locale=es_VE">
+<link rel="alternate" hreflang="et-EE" href="https://duck.ai/?locale=et_EE">
+<link rel="alternate" hreflang="eu-ES" href="https://duck.ai/?locale=eu_ES">
+<link rel="alternate" hreflang="fa-IR" href="https://duck.ai/?locale=fa_IR">
+<link rel="alternate" hreflang="fi-FI" href="https://duck.ai/?locale=fi_FI">
+<link rel="alternate" hreflang="fr-BE" href="https://duck.ai/?locale=fr_BE">
+<link rel="alternate" hreflang="fr-CA" href="https://duck.ai/?locale=fr_CA">
+<link rel="alternate" hreflang="fr-CH" href="https://duck.ai/?locale=fr_CH">
+<link rel="alternate" hreflang="fr-FR" href="https://duck.ai/?locale=fr_FR">
+<link rel="alternate" hreflang="ga-IE" href="https://duck.ai/?locale=ga_IE">
+<link rel="alternate" hreflang="gd-GB" href="https://duck.ai/?locale=gd_GB">
+<link rel="alternate" hreflang="gl-ES" href="https://duck.ai/?locale=gl_ES">
+<link rel="alternate" hreflang="gu-IN" href="https://duck.ai/?locale=gu_IN">
+<link rel="alternate" hreflang="he-IL" href="https://duck.ai/?locale=he_IL">
+<link rel="alternate" hreflang="hi-IN" href="https://duck.ai/?locale=hi_IN">
+<link rel="alternate" hreflang="hr-HR" href="https://duck.ai/?locale=hr_HR">
+<link rel="alternate" hreflang="hu-HU" href="https://duck.ai/?locale=hu_HU">
+<link rel="alternate" hreflang="hy-AM" href="https://duck.ai/?locale=hy_AM">
+<link rel="alternate" hreflang="id-ID" href="https://duck.ai/?locale=id_ID">
+<link rel="alternate" hreflang="io-XX" href="https://duck.ai/?locale=io_XX">
+<link rel="alternate" hreflang="is-IS" href="https://duck.ai/?locale=is_IS">
+<link rel="alternate" hreflang="it-IT" href="https://duck.ai/?locale=it_IT">
+<link rel="alternate" hreflang="ja-JP" href="https://duck.ai/?locale=ja_JP">
+<link rel="alternate" hreflang="ka-GE" href="https://duck.ai/?locale=ka_GE">
+<link rel="alternate" hreflang="kab-DZ" href="https://duck.ai/?locale=kab_DZ">
+<link rel="alternate" hreflang="kn-IN" href="https://duck.ai/?locale=kn_IN">
+<link rel="alternate" hreflang="ko-KR" href="https://duck.ai/?locale=ko_KR">
+<link rel="alternate" hreflang="ku" href="https://duck.ai/?locale=ku">
+<link rel="alternate" hreflang="kw-GB" href="https://duck.ai/?locale=kw_GB">
+<link rel="alternate" hreflang="ky-KG" href="https://duck.ai/?locale=ky_KG">
+<link rel="alternate" hreflang="ln-CD" href="https://duck.ai/?locale=ln_CD">
+<link rel="alternate" hreflang="lt-LT" href="https://duck.ai/?locale=lt_LT">
+<link rel="alternate" hreflang="lv-LV" href="https://duck.ai/?locale=lv_LV">
+<link rel="alternate" hreflang="ml-IN" href="https://duck.ai/?locale=ml_IN">
+<link rel="alternate" hreflang="mn-MN" href="https://duck.ai/?locale=mn_MN">
+<link rel="alternate" hreflang="mr-IN" href="https://duck.ai/?locale=mr_IN">
+<link rel="alternate" hreflang="ms-MY" href="https://duck.ai/?locale=ms_MY">
+<link rel="alternate" hreflang="nb-NO" href="https://duck.ai/?locale=nb_NO">
+<link rel="alternate" hreflang="ne-NP" href="https://duck.ai/?locale=ne_NP">
+<link rel="alternate" hreflang="nl-BE" href="https://duck.ai/?locale=nl_BE">
+<link rel="alternate" hreflang="nl-NL" href="https://duck.ai/?locale=nl_NL">
+<link rel="alternate" hreflang="nn-NO" href="https://duck.ai/?locale=nn_NO">
+<link rel="alternate" hreflang="od-IN" href="https://duck.ai/?locale=od_IN">
+<link rel="alternate" hreflang="pl-PL" href="https://duck.ai/?locale=pl_PL">
+<link rel="alternate" hreflang="ps-AF" href="https://duck.ai/?locale=ps_AF">
+<link rel="alternate" hreflang="pt-BR" href="https://duck.ai/?locale=pt_BR">
+<link rel="alternate" hreflang="pt-PT" href="https://duck.ai/?locale=pt_PT">
+<link rel="alternate" hreflang="ro-RO" href="https://duck.ai/?locale=ro_RO">
+<link rel="alternate" hreflang="ru-RU" href="https://duck.ai/?locale=ru_RU">
+<link rel="alternate" hreflang="sc-IT" href="https://duck.ai/?locale=sc_IT">
+<link rel="alternate" hreflang="si-LK" href="https://duck.ai/?locale=si_LK">
+<link rel="alternate" hreflang="sk-SK" href="https://duck.ai/?locale=sk_SK">
+<link rel="alternate" hreflang="sl-SI" href="https://duck.ai/?locale=sl_SI">
+<link rel="alternate" hreflang="sq-AL" href="https://duck.ai/?locale=sq_AL">
+<link rel="alternate" hreflang="sr-RS" href="https://duck.ai/?locale=sr_RS">
+<link rel="alternate" hreflang="sv-SE" href="https://duck.ai/?locale=sv_SE">
+<link rel="alternate" hreflang="ta-IN" href="https://duck.ai/?locale=ta_IN">
+<link rel="alternate" hreflang="te-IN" href="https://duck.ai/?locale=te_IN">
+<link rel="alternate" hreflang="th-TH" href="https://duck.ai/?locale=th_TH">
+<link rel="alternate" hreflang="tl-PH" href="https://duck.ai/?locale=tl_PH">
+<link rel="alternate" hreflang="tokipona-XX" href="https://duck.ai/?locale=tokipona_XX">
+<link rel="alternate" hreflang="tpi-PG" href="https://duck.ai/?locale=tpi_PG">
+<link rel="alternate" hreflang="tr-TR" href="https://duck.ai/?locale=tr_TR">
+<link rel="alternate" hreflang="uk-UA" href="https://duck.ai/?locale=uk_UA">
+<link rel="alternate" hreflang="ur-PK" href="https://duck.ai/?locale=ur_PK">
+<link rel="alternate" hreflang="vi-VN" href="https://duck.ai/?locale=vi_VN">
+<link rel="alternate" hreflang="zh-CN" href="https://duck.ai/?locale=zh_CN">
+<link rel="alternate" hreflang="zh-TW" href="https://duck.ai/?locale=zh_TW">
+<link rel="alternate" hreflang="x-default" href="https://duck.ai/">
+<link rel="canonical" href="https://duck.ai/">
+    <link rel="stylesheet" href="/dist/duckai-dist/entry.duckai.4f32afe51f30c32a71cd.css">
+<style>@keyframes sd-fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sd-blurIn {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes sd-slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-sd-animate] {
+  animation: var(--sd-animation, sd-fadeIn) var(--sd-duration, 150ms)
+    var(--sd-easing, ease) both;
+}
+</style><link rel="stylesheet" type="text/css" href="/dist/duckai-dist/chunk.duckai-arrow-animation.233d1937f2ecd4f1fd81.css"><link rel="stylesheet" type="text/css" href="/dist/duckai-dist/chunk.dictation-privacy-modal.0420c4c9c2bf7607c87e.css"><link rel="stylesheet" type="text/css" href="/dist/duckai-dist/chunk.voice-chat-privacy-modal.fc721bd333fcae2ea39d.css"><link rel="stylesheet" type="text/css" href="/dist/duckai-dist/chunk.duckai-shield-animation.481b1653e940ba46c7e1.css"></head>
+<body>
+    <noscript>
+        <div class="noscript-container">
+            <p class="noscript-text">Duck.ai requires JavaScript to run</p>
+            <p class="noscript-text">Visit <a href="https://duckduckgo.com">duckduckgo.com</a></p>
+        </div>
+    </noscript>
+    
+    <div id="app"><div><main class="jMnSPjmwZ3stbNJPJU3A" style="--dc-layout-reserved-height: 0px; --dc-layout-margin-top: 0px;"><section data-testid="duckai-sidebar" class="WfFj_q6jmEfRH_ZbjXLk"><div class="k_quZr04F7_iM_E53pr4 m9WDCYOLjICiHAJ9cDRj"><div class="hgBYRudrh_PermAY6O5H"><div class="M9SBiaXSpZ57pE34fybZ BFCqWBPXlhbrPcQs0NZk Dyn5zh33wV2aMpTm7tpt" style="opacity: 1;"><div class="H0UJ9Pl4z9nYT7t4Eb14"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"><path d="M17.049 1.328c.442-1.77 2.959-1.77 3.402 0l.204.816a1.65 1.65 0 0 0 1.2 1.2l.816.205c1.771.443 1.771 2.96 0 3.402l-.816.205c-.246.061-.47.178-.658.336A11.2 11.2 0 0 1 22.5 12.75C22.5 18.963 17.463 24 11.25 24S0 18.963 0 12.75 5.037 1.5 11.25 1.5c1.9 0 3.689.471 5.258 1.303.158-.188.274-.412.336-.659l.205-.816Z" fill="#DE5833"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M12.832 21.144c0-.088.022-.108-.258-.665-.742-1.487-1.489-3.583-1.15-4.935.063-.246-.698-9.096-1.237-9.38-.598-.32-1.334-.825-2.007-.938-.341-.054-.79-.028-1.14.019-.061.008-.064.12-.005.14.23.078.51.213.674.417.03.04-.01.1-.06.102-.155.006-.437.07-.808.386-.043.036-.007.104.048.093.798-.158 1.612-.08 2.092.356.031.028.015.08-.026.09-4.165 1.132-3.34 4.755-2.232 9.201.988 3.96 1.36 5.237 1.477 5.626a.126.126 0 0 0 .074.082c1.434.571 4.558.596 4.558-.375v-.22Z" fill="#DDD"></path><path d="M13.403 21.979c-.505.197-1.494.285-2.065.285-.838 0-2.044-.132-2.483-.33a98.603 98.603 0 0 1-1.964-7.033L6.89 14.9c-.954-3.895-1.732-7.076 2.536-8.075.039-.01.058-.056.032-.087-.49-.58-1.407-.771-2.567-.371-.048.016-.089-.032-.06-.072.228-.314.673-.555.892-.66.045-.023.043-.089-.005-.104a4.899 4.899 0 0 0-.663-.158c-.065-.01-.071-.122-.006-.13 1.645-.222 3.362.272 4.224 1.357.008.01.02.018.033.02 3.155.678 3.381 5.667 3.018 5.894-.072.045-.302.019-.605-.015-1.228-.137-3.66-.41-1.652 3.33.02.038-.007.086-.048.093-1.132.176.318 3.722 1.384 6.058Z" fill="#fff"></path><path d="M11.25 3c.789 0 1.556.094 2.29.271.381.092.426.71.223 1.044-.02.033-.038.066-.056.1-.11.213-.346.356-.58.301a8.25 8.25 0 1 0 6.157 6.157c-.055-.234.088-.47.301-.58a1.7 1.7 0 0 0 .1-.056c.334-.204.95-.16 1.043.221.177.735.272 1.502.272 2.292 0 5.385-4.365 9.75-9.75 9.75S1.5 18.135 1.5 12.75 5.865 3 11.25 3Z" fill="#fff"></path><path d="M14.815 17.443c-.24-.111-1.164.551-1.777 1.06-.128-.182-.37-.314-.915-.219-.477.083-.74.198-.858.396-.753-.285-2.02-.725-2.325-.3-.335.465.083 2.665.528 2.95.232.15 1.341-.563 1.92-1.055.094.132.244.207.554.2.467-.011 1.226-.12 1.344-.338a.243.243 0 0 0 .019-.047c.595.223 1.643.459 1.877.423.61-.091-.085-2.94-.367-3.07Z" fill="#3CA82B"></path><path d="M13.094 18.568a.923.923 0 0 1 .063.14c.085.238.223.993.118 1.18-.104.186-.783.276-1.203.284-.418.007-.513-.146-.598-.384-.068-.19-.101-.636-.1-.892-.017-.38.121-.512.762-.616.474-.077.724.012.869.165.673-.502 1.795-1.21 1.905-1.081.546.645.615 2.183.497 2.802-.04.202-1.847-.2-1.847-.419 0-.905-.235-1.154-.466-1.18ZM9.134 18.285c.148-.234 1.349.057 2.008.35 0 0-.136.614.08 1.337.063.211-1.517 1.153-1.723.99-.238-.186-.677-2.184-.365-2.677Z" fill="#4CBA3C"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M9.715 13.525c.097-.423.55-1.219 2.166-1.2.817-.003 1.832 0 2.505-.076 1-.114 1.742-.356 2.237-.544.7-.267.947-.208 1.034-.048.096.175-.017.479-.261.757-.467.533-1.306.946-2.789 1.069-1.482.122-2.464-.276-2.887.372-.182.279-.041.937 1.392 1.144 1.938.28 3.528-.337 3.725.036.197.372-.936 1.13-2.876 1.145-1.94.016-3.152-.679-3.582-1.024-.546-.439-.79-1.078-.664-1.631Z" fill="#FC3"></path><g opacity="0.8" fill="#14307E"><path d="M12.186 8.905c.108-.177.348-.314.741-.314s.578.156.706.33c.026.036-.014.078-.054.06l-.03-.013a1.444 1.444 0 0 0-.622-.144 1.28 1.28 0 0 0-.655.146c-.043.024-.111-.023-.086-.065ZM7.764 9.132c.382-.16.681-.14.893-.089.045.01.076-.037.04-.066-.164-.133-.532-.298-1.012-.119-.429.16-.63.492-.632.71 0 .052.106.056.133.012.074-.117.197-.289.578-.448Z"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M13.26 11.33a.61.61 0 0 1-.61-.609.61.61 0 0 1 1.221 0 .61.61 0 0 1-.61.608Zm.431-.81a.158.158 0 0 0-.316 0 .158.158 0 0 0 .316 0ZM9.215 11.142a.711.711 0 0 1-1.424 0 .711.711 0 0 1 1.424 0Zm-.21-.235a.184.184 0 1 0-.368 0 .184.184 0 0 0 .368 0Z"></path></g><path d="M18.396 8.835c.092.368.616.368.708 0l.204-.816a3.039 3.039 0 0 1 2.21-2.211l.817-.204c.368-.092.368-.616 0-.708l-.816-.204a3.039 3.039 0 0 1-2.211-2.21l-.204-.817c-.092-.368-.616-.368-.708 0l-.204.816a3.039 3.039 0 0 1-2.211 2.211l-.816.204c-.368.092-.368.616 0 .708l.816.204a3.039 3.039 0 0 1 2.211 2.21l.204.817Z" fill="#fff"></path></svg><span class="wim0jgIAkxorkzuD3nCl Aeolw3y5LJCtkoIC_0Vc EN2MfnyX4Mno0cPyjY5Q Oec9Jf5K5xbP0j2fwMrg"><strong>Duck.ai</strong></span></div><button type="button" class="rvVmXYpjmQmEqpAeF_IM JBgENvtk0QkUctpfYfKL OIfHZOPafEMtTIjhXn8S hXnadeOC1AXrKREcJN_g J1xtb3wfmrQQjXDJ1pqO aWF4uKSBoounAYVL6M40" aria-label="Hide sidebar, CTRL + ⇧ + S" color="icon-secondary" tabindex="0"><span class="swbLaHV_tsxevE652h0x"><span class="WABM4TomXroTQrHmmMzz"><svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" width="16" height="16" color="currentColor"><path fill="currentColor" d="M12 1c2.21 0 4 1.79 4 4v6c0 2.21-1.79 4-4 4H4c-2.21 0-4-1.79-4-4V5c0-2.21 1.79-4 4-4zM6 13.75h6c1.519 0 2.75-1.231 2.75-2.75V5c0-1.519-1.231-2.75-2.75-2.75H6zM4 2.25C2.481 2.25 1.25 3.481 1.25 5v6c0 1.519 1.231 2.75 2.75 2.75h.75V2.25z"></path></svg></span></span></button></div><div class="RU6ei9QL8u6Ew_cuKv0R BFCqWBPXlhbrPcQs0NZk" style="opacity: 0;"><div class="veUxmsfO6TXOXqNdJm_t" role="search"><div class="QP9RJO6GImfTddsoRXIA"><svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" width="16" height="16" color="currentColor" class="rlAhOidb_yoY9FJdrDLU" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7 0C3.134 0 0 3.134 0 7s3.134 7 7 7c1.708 0 3.273-.612 4.488-1.628l3.445 3.445c.244.244.64.244.884 0s.244-.64 0-.884l-3.445-3.445C13.388 10.273 14 8.708 14 7c0-3.866-3.134-7-7-7M1.25 7c0-3.176 2.574-5.75 5.75-5.75S12.75 3.824 12.75 7 10.176 12.75 7 12.75 1.25 10.176 1.25 7" clip-rule="evenodd"></path></svg><input type="text" class="ruxIuYpI4OJTiYTWkhPy" placeholder="Search chats" aria-label="Search chats" autocomplete="off" value="" style=""></div><button type="button" class="rvVmXYpjmQmEqpAeF_IM JBgENvtk0QkUctpfYfKL OIfHZOPafEMtTIjhXn8S hXnadeOC1AXrKREcJN_g J1xtb3wfmrQQjXDJ1pqO aWF4uKSBoounAYVL6M40" aria-label="Close search"><svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" width="16" height="16" color="currentColor"><path fill="currentColor" d="M13.817 3.067c.244-.244.244-.64 0-.884s-.64-.244-.884 0L8 7.116 3.067 2.183c-.244-.244-.64-.244-.884 0s-.244.64 0 .884L7.116 8l-4.933 4.933c-.244.244-.244.64 0 .884s.64.244.884 0L8 8.884l4.933 4.933c.244.244.64.244.884 0s.244-.64 0-.884L8.884 8z"></path></svg></button></div></div></div><div class="APVgmIuRk1tuZqVhq5Bw" style="grid-template-rows: 1fr; transition: grid-template-rows 0.15s ease-in-out;"><div class="YJjDhGxC2FEsYf5Duqtv" style="overflow: visible; visibility: visible; transition: visibility linear;"><div style="opacity: 1; transform: none;"><div class="SxqnBr7r1AQ9Gih2hCNx"><button type="button" class="AZjLrfaWIMJeLRuScrre usLV47Mo8cZGnLt2mI62 v1SCGF88OIegbXnstjRM Vhgfelg4O9xNeAc1ncjQ OIfHZOPafEMtTIjhXn8S hXnadeOC1AXrKREcJN_g J1xtb3wfmrQQjXDJ1pqO"><div class="ciKSQ6KmPlVTJ4wAWk1_"><span class="swbLaHV_tsxevE652h0x WViCX9K3tw4iytm2J_7E"><span class="WABM4TomXroTQrHmmMzz"><svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" width="16" height="16" color="currentColor"><path fill="currentColor" d="M8.072 1c.345 0 .625.28.625.625s-.28.625-.625.625H4.044c-1.51 0-2.737 1.218-2.75 2.727l-.05 6c-.012 1.528 1.223 2.773 2.75 2.773h8c1.51 0 2.738-1.217 2.75-2.727l.025-3.028c.003-.345.285-.623.63-.62s.623.285.62.63l-.025 3.028c-.018 2.197-1.803 3.967-4 3.967h-8c-2.221 0-4.018-1.811-4-4.033l.05-6C.064 2.771 1.849 1 4.045 1zm4.091-.293c.879-.879 2.303-.879 3.18 0 .879.878.879 2.302 0 3.18l-6.55 6.55c-.252.252-.552.45-.883.581l-2.124.844c-1.006.4-2.01-.581-1.634-1.596l.714-1.926c.131-.352.337-.673.603-.939zm2.297.883c-.39-.39-1.023-.39-1.413 0L6.353 8.285c-.14.139-.246.306-.314.49L5.324 10.7l2.125-.844c.172-.069.329-.172.46-.303l6.55-6.551c.39-.39.39-1.023 0-1.413"></path></svg></span></span>New Chat</div><span class="x7Ed6zgwu9uuYQgyuDYf Aeolw3y5LJCtkoIC_0Vc jm63MnNby_NpPxC7KOZg Oec9Jf5K5xbP0j2fwMrg">CTRL + ⇧ + O</span></button></div></div></div></div><div class="WVr710OcxWokWvUcD1kQ kWiQVJ_1cSZBuT3QaVyO"><div class="Kx5eAmiTZiX4cgo5xwIK"></div><div class="Fjc3Vzh3qWw0fWnXkJF9"><div class="APVgmIuRk1tuZqVhq5Bw" style="grid-template-rows: 1fr; transition: grid-template-rows 0.15s ease-in-out;"><div class="YJjDhGxC2FEsYf5Duqtv" style="overflow: visible; visibility: visible; transition: visibility linear;"><div style="opacity: 1; transform: none;"><div class="GPE3ztQ3Bknzn5SwrJmA"><button type="button" class="AZjLrfaWIMJeLRuScrre v1SCGF88OIegbXnstjRM Vhgfelg4O9xNeAc1ncjQ OIfHZOPafEMtTIjhXn8S hXnadeOC1AXrKREcJN_g J1xtb3wfmrQQjXDJ1pqO"><div class="ciKSQ6KmPlVTJ4wAWk1_"><span class="swbLaHV_tsxevE652h0x"><span class="WABM4TomXroTQrHmmMzz"><svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" width="16" height="16" color="currentColor"><path fill="currentColor" d="M5.625 0c.345 0 .625.28.625.625v14.75c0 .345-.28.625-.625.625S5 15.72 5 15.375V.625C5 .28 5.28 0 5.625 0m-4 3c.345 0 .625.28.625.625v8.75c0 .345-.28.625-.625.625S1 12.72 1 12.375v-8.75C1 3.28 1.28 3 1.625 3m12 0c.345 0 .625.28.625.625v8.75c0 .345-.28.625-.625.625S13 12.72 13 12.375v-8.75c0-.345.28-.625.625-.625m-4 2c.345 0 .625.28.625.625v4.75c0 .345-.28.625-.625.625S9 10.72 9 10.375v-4.75C9 5.28 9.28 5 9.625 5"></path></svg></span></span>New Voice Chat</div></button><button type="button" class="AZjLrfaWIMJeLRuScrre usLV47Mo8cZGnLt2mI62 v1SCGF88OIegbXnstjRM Vhgfelg4O9xNeAc1ncjQ OIfHZOPafEMtTIjhXn8S hXnadeOC1AXrKREcJN_g J1xtb3wfmrQQjXDJ1pqO"><div class="ciKSQ6KmPlVTJ4wAWk1_"><span class="swbLaHV_tsxevE652h0x"><span class="WABM4TomXroTQrHmmMzz"><svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" width="16" height="16" color="currentColor"><path fill="currentColor" d="M14.25 4.63c1.328.777 2.03 2.37 1.613 3.929l-1.294 4.83c-.5 1.866-2.42 2.974-4.287 2.474l-4.83-1.294c-.448-.12-.853-.323-1.203-.587-.466-.352-.139-.982.445-.982h.083c.16 0 .314.055.453.135q.251.146.546.227l4.83 1.294c1.2.321 2.434-.391 2.756-1.591l1.294-4.83c.241-.901-.1-1.821-.793-2.36q-.195-.15-.413-.25c-.256-.12-.45-.36-.45-.642 0-.411.395-.723.779-.575q.24.09.471.223M8.5 0C10.433 0 12 1.567 12 3.5v5c0 1.933-1.567 3.5-3.5 3.5h-5C1.567 12 0 10.433 0 8.5v-5C0 1.567 1.567 0 3.5 0zM5.438 6.888c-.58-.335-1.295-.335-1.875 0L1.25 8.223V8.5c0 1.243 1.007 2.25 2.25 2.25h5c.784 0 1.475-.402 1.877-1.01zM3.5 1.25c-1.243 0-2.25 1.007-2.25 2.25v3.28l1.688-.975c.966-.558 2.158-.558 3.125 0l4.687 2.707V3.5c0-1.243-1.007-2.25-2.25-2.25zM7.938 3C8.524 3 9 3.476 9 4.063c0 .586-.476 1.062-1.062 1.062s-1.063-.476-1.063-1.062S7.351 3 7.938 3"></path></svg></span></span>New Image</div><span class="x7Ed6zgwu9uuYQgyuDYf Aeolw3y5LJCtkoIC_0Vc jm63MnNby_NpPxC7KOZg Oec9Jf5K5xbP0j2fwMrg">CTRL + ⇧ + I</span></button></div></div></div></div><div class="Myr3_GwMNVdrTOxgdUOt UNk4GNsTui_AtyBY_E7A"></div></div><div class="Kx5eAmiTZiX4cgo5xwIK"></div></div><div class="UrC0Xb9f1LXIJivFxIE0" style="opacity: 1; transform: none;"><button type="button" class="PbNIo71Ogp5_NuOsNOrJ OIfHZOPafEMtTIjhXn8S dayoyUO_F_CrfpDaiEqQ e5PYH8BqGMoKwI2BT1Ul" aria-label="Settings &amp; More" aria-haspopup="menu" aria-expanded="false"><span class="Cf6N9DwA7cW4KKLR4f1p"><div class="VQhNZpNn0ufsj5RuP5vd"><span class="swbLaHV_tsxevE652h0x upsoQGEceUz1HaAny2B7"><span class="WABM4TomXroTQrHmmMzz"><svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" width="16" height="16" color="currentColor"><path fill="currentColor" d="M4.547 7.442c-.243-.244-.244-.64 0-.884s.64-.244.885 0L7.73 8.856c.146.146.384.146.53 0l2.298-2.298.099-.08c.242-.16.571-.133.785.08.213.213.24.543.08.786l-.08.098-2.298 2.297c-.635.635-1.663.635-2.298 0z"></path><path fill="currentColor" d="M8 14.75c3.728 0 6.75-3.022 6.75-6.75S11.728 1.25 8 1.25 1.25 4.272 1.25 8 4.272 14.75 8 14.75M8 16c-4.418 0-8-3.582-8-8s3.582-8 8-8 8 3.582 8 8-3.582 8-8 8"></path></svg></span></span><span class="kwD6GsrMky1BJIDdeK7g"><span class="Aeolw3y5LJCtkoIC_0Vc jm63MnNby_NpPxC7KOZg Oec9Jf5K5xbP0j2fwMrg">Settings &amp; More</span></span></div><div class="Nlpvkvo2n04mS2ccH7bv"><span class="fAGthLNNnoAX7kLaO9gE Aeolw3y5LJCtkoIC_0Vc jm63MnNby_NpPxC7KOZg Oec9Jf5K5xbP0j2fwMrg">Free</span><svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" width="16" height="16" color="currentColor"><path fill="currentColor" d="M8 0c.865 0 1.756.288 2.51 1.017.48.465 1.288.952 2.415 1.312.732.234 1.49.472 2.05.99.6.554.898 1.344.983 2.486.121 1.636.06 3.642-1.326 5.878-.85 1.371-2.11 2.442-3.327 3.168-1.2.714-2.452 1.148-3.32 1.148-.87 0-2.115-.435-3.306-1.15-1.211-.726-2.461-1.796-3.311-3.165h-.001C-.019 9.448-.079 7.44.042 5.804c.084-1.14.383-1.93.983-2.486.56-.518 1.318-.755 2.05-.989C4.2 1.97 5.008 1.482 5.49 1.017 6.243.288 7.135 0 8 0m0 1.25c-.574 0-1.143.184-1.64.665-.655.633-1.649 1.203-2.905 1.605-.798.254-1.263.422-1.581.716-.278.258-.514.688-.586 1.66-.111 1.5-.05 3.206 1.142 5.128.72 1.16 1.805 2.102 2.891 2.753 1.105.663 2.12.972 2.663.972.545 0 1.568-.31 2.68-.973 1.095-.651 2.187-1.592 2.906-2.752l.21-.357c.99-1.777 1.036-3.363.932-4.77-.072-.974-.308-1.403-.586-1.66-.318-.295-.783-.463-1.581-.717-1.258-.402-2.25-.972-2.905-1.605C9.143 1.434 8.573 1.25 8 1.25m2.748 4.27c.24-.247.636-.253.884-.012.247.24.252.636.011.884L7.55 10.597c-.238.243-.627.252-.875.02L4.377 8.463c-.252-.236-.264-.631-.029-.883.237-.252.632-.265.884-.03l1.849 1.733z"></path></svg></div></span></button><div class="UYSu9cPtND0KnLpWl5_f"><span>by <a class="Aeolw3y5LJCtkoIC_0Vc jm63MnNby_NpPxC7KOZg riFKmd1rvb3OySpb_JvQ" href="https://duckduckgo.com/about" target="_blank" rel="noreferrer">DuckDuckGo</a></span><span class="O9vDbSASqro3YWbq17HG Aeolw3y5LJCtkoIC_0Vc jm63MnNby_NpPxC7KOZg Oec9Jf5K5xbP0j2fwMrg">|</span><a class="Aeolw3y5LJCtkoIC_0Vc jm63MnNby_NpPxC7KOZg riFKmd1rvb3OySpb_JvQ" href="https://duck.ai/browser" target="_blank" rel="noreferrer">Get the App</a></div></div></div></section><section class="mwSM2f8jOsrVYeBwtTuv CFJgRQNpnQMw_3HLCGO2 H82bVwKS3gw5hxm6gpoU"><div class="Xf74fgy957ZmVxLu5vwm" style="padding-bottom: 120px;"><div class="LkfqUb2F6ReNq0QXsWxy"><div class="afftp7MAONQ2gZBUOkmK"><svg width="139" height="96" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="90" y="11.751" width="56" height="56" rx="21" transform="rotate(30 90 11.751)" fill="#fff"></rect><path d="M124.641 31.751c7.653 4.418 10.275 14.204 5.856 21.857l-12 20.784c-4.418 7.653-14.203 10.275-21.856 5.857l-20.785-12C68.204 63.83 65.582 54.045 70 46.392l12-20.784c4.418-7.653 14.204-10.275 21.856-5.857l20.785 12Zm-22.285-9.402c-6.217-3.59-14.168-1.46-17.758 4.759l-9.974 17.274 18.397-4.79a2.1 2.1 0 0 1 2.546 1.47l5.268 19.118 10.714-2.79a2.1 2.1 0 0 1 2.546 1.47l3.2 11.614 10.604-18.366c3.59-6.218 1.46-14.169-4.758-17.759l-20.785-12Zm18.073 15.607c2.378 1.39 3.205 4.442 1.849 6.82-1.356 2.377-4.382 3.179-6.759 1.79-2.378-1.39-3.205-4.442-1.849-6.82s4.382-3.179 6.759-1.79Z" fill="#CCDAFF"></path><rect y="39.751" width="56" height="56" rx="21" transform="rotate(-30 0 39.751)" fill="#fff"></rect><path d="M34.641 19.751c7.653-4.418 17.438-1.796 21.856 5.857l12 20.784c4.419 7.653 1.797 17.438-5.856 21.857l-20.785 12C34.204 84.667 24.418 82.045 20 74.392L8 53.608C3.582 45.955 6.204 36.17 13.856 31.75l20.785-12ZM15.356 34.35c-6.217 3.59-8.348 11.54-4.758 17.759l9.974 17.274 5.05-18.327a2.1 2.1 0 0 1 2.546-1.47l19.19 4.998L50.3 43.909a2.1 2.1 0 0 1 2.546-1.47l11.658 3.035L53.9 27.108c-3.59-6.218-11.54-8.349-17.758-4.759l-20.785 12Zm22.553-7.848c2.392-1.364 5.449-.555 6.83 1.809 1.38 2.363.562 5.384-1.83 6.749-2.392 1.364-5.449.554-6.83-1.81-1.38-2.363-.562-5.383 1.83-6.748Z" fill="#CCDAFF"></path><g clip-path="url(#chat-image-upload_svg__a)"><path d="M40.535 40.814C40.535 33.33 47.107 27 54.662 27h24.774c15.817 0 17.1 9.51 17.1 16.992v23.902C96.535 75.376 90.122 83 82.567 83H58.917c-7.382 0-18.382-6-18.381-14.719V40.814Z" fill="#9A3216"></path><rect x="40.535" y="27" width="51" height="53" rx="12" fill="#DE5833"></rect><path d="M65.66 41a2.625 2.625 0 0 1 2.625 2.625V51.5h7.875a2.625 2.625 0 0 1 0 5.25h-7.875v7.875a2.625 2.625 0 0 1-5.25 0V56.75H55.16a2.625 2.625 0 1 1 0-5.25h7.875v-7.875A2.625 2.625 0 0 1 65.66 41Z" fill="#fff"></path></g><defs><clipPath id="chat-image-upload_svg__a"><path fill="#fff" transform="translate(40.535 27)" d="M0 0h56v56H0z"></path></clipPath></defs></svg><span class="RcMdhX2DnEz17acb9lKs h83pqRkhvHU85moWlcGl"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 848 832" width="848" height="832" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: 100%; transform: translate3d(0px, 0px, 0px); content-visibility: visible;"><defs><clipPath id="__lottie_element_10"><rect width="848" height="832" x="0" y="0"></rect></clipPath></defs><g clip-path="url(#__lottie_element_10)"><g transform="matrix(0.07511796057224274,-0.9971746802330017,0.9971746802330017,0.07511796057224274,424.489990234375,427.5679931640625)" opacity="1" style="display: block;"><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path stroke-linecap="round" stroke-linejoin="miter" fill-opacity="0" stroke-miterlimit="4" stroke="rgb(150,163,198)" stroke-opacity="1" stroke-width="19.759" d="M0 0"></path></g></g><g transform="matrix(1,0,0,1,152.01100158691406,154.83599853515625)" opacity="1" style="display: block;"><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(151,164,198)" stroke-opacity="1" stroke-width="19.759" d="M0 0"></path></g></g></g></svg></span></div><p class="c34tcq9Zq2KkFTHeP4Bn Aeolw3y5LJCtkoIC_0Vc OMb24tXSdyU60pvnKpKV Oec9Jf5K5xbP0j2fwMrg">Drop your photos or PDF files</p></div></div><div data-testid="duckai-top-toolbar" class="jQAyXFeUrdjR5nzDOolw ckwnGdFZPtILPBMTJlrY"><div class="bHWcj5DovjEbkjLdgLzj"></div></div><div class="QQDnLCLOCA50RWihpXKP unOO51EC8WWomV1i_QNV"><div aria-live="polite" style="border: 0px; clip: rect(0px, 0px, 0px, 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"></div><div class="NmssNU3UWIS0pdQizTZV" style="--duckai-scrollbar-gutter-width: 15px;"><div class="vmERxLdv6rGa3Ns6Zd4l"><div class="kFuf32nkO0n8szXAZ4ky"><h1 class="JQJWKW9JWVpTN5YR0gX2 Aeolw3y5LJCtkoIC_0Vc jAd9nGiXEEA4KCwqCfqW Oec9Jf5K5xbP0j2fwMrg" title="Hello! What can you help me with?"><span class="v_jdldQt_cRsDe2IvFv8" style="opacity: 1;">Hello! What can you help me with?</span></h1><div class="nbT1oGzsdMOPkJj9UaSA"><div class="rMzsayJFl9a7iv0deQn2"><div class="rIa0pv2tQnfpZIXCSQ8G"><span class="c3Thdp_S6Mh6M3Abp7It TpIMsR5O0Vf781OwBWaQ"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24" width="24" height="24" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: 100%; transform: translate3d(0px, 0px, 0px); content-visibility: visible;"><defs><clipPath id="__lottie_element_18"><rect width="24" height="24" x="0" y="0"></rect></clipPath><clipPath id="__lottie_element_20"><path d="M0,0 L192,0 L192,192 L0,192z"></path></clipPath></defs><g clip-path="url(#__lottie_element_18)"><g clip-path="url(#__lottie_element_20)" transform="matrix(0.125,0,0,0.125,0,0)" opacity="1" style="display: block;"><g transform="matrix(0.999809980392456,0,0,0.999809980392456,96,96)" opacity="1" style="display: block;"><path stroke-linecap="butt" stroke-linejoin="miter" fill-opacity="0" stroke-miterlimit="4" stroke="rgb(102,102,102)" stroke-opacity="1" stroke-width="10" d=" M-48.808998107910156,26.833999633789062 C-36.25199890136719,47.084999084472656 -11.187999725341797,58.99800109863281 0.125,58.99800109863281 C11.437999725341797,58.99800109863281 36.25299835205078,47.07699966430664 48.810001373291016,26.833999633789062 C59.12300109863281,10.199000358581543 59.60900115966797,-4.651000022888184 58.67900085449219,-17.19300079345703 C57.428001403808594,-34.11399841308594 50.11800003051758,-36.696998596191406 37.88199996948242,-40.60499954223633 C28.35099983215332,-43.650001525878906 21.142000198364258,-47.874000549316406 16.599000930786133,-52.268001556396484 C11.595000267028809,-57.10900115966797 5.755000114440918,-58.99800109863281 0,-58.99800109863281 C-5.755000114440918,-58.99800109863281 -11.595000267028809,-57.10900115966797 -16.599000930786133,-52.268001556396484 C-21.142000198364258,-47.874000549316406 -28.341999053955078,-43.650001525878906 -37.88100051879883,-40.60499954223633 C-50.117000579833984,-36.696998596191406 -57.426998138427734,-34.12099838256836 -58.678001403808594,-17.19300079345703 C-59.608001708984375,-4.64300012588501 -59.130001068115234,10.199000358581543 -48.808998107910156,26.833999633789062z"></path></g><g transform="matrix(1.128982424736023,0,0,1.128982424736023,96,96)" opacity="1" style="display: none;"><path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(102,102,102)" stroke-opacity="1" stroke-width="10" d=" M8.27299976348877,-19.496000289916992 C8.27299976348877,-19.496000289916992 -1.9299999475479126,16.17099952697754 -1.9299999475479126,16.17099952697754 C-1.9299999475479126,16.17099952697754 -6.263000011444092,-0.35100001096725464 -6.263000011444092,-0.35100001096725464"></path></g><g style="display: block;" transform="matrix(1,0,0,1,96,96)" opacity="1"><g opacity="1" transform="matrix(1,0,0,1,0,0)"><path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(102,102,102)" stroke-opacity="1" stroke-width="10" d=" M25.600000381469727,-16.799999237060547 C25.600000381469727,-16.799999237060547 -7.199999809265137,16.799999237060547 -7.199999809265137,16.799999237060547 C-7.199999809265137,16.799999237060547 -25.600000381469727,-0.4000000059604645 -25.600000381469727,-0.4000000059604645"></path></g></g></g></g></svg></span></div><span class="aY4lPTvE_Gwh06vDkB2R Aeolw3y5LJCtkoIC_0Vc jm63MnNby_NpPxC7KOZg Oec9Jf5K5xbP0j2fwMrg">Privacy protected and anonymized by DuckDuckGo. No AI training. <button type="button" class="EIghz7zuNoxi2TlXy2_A">Learn more</button></span></div></div></div><div class="ld0UlQ_Rgza45gAP3Yd3"><div class="ZvXycMJURk5QpKaIRn1O"><div class="egoD5AE8yDnsGUo4gr76"><p class="Aeolw3y5LJCtkoIC_0Vc i3UWqwTFiDhZSQusOW_h Oec9Jf5K5xbP0j2fwMrg">Hello! What can you help me with?</p></div><div class="zrEZakyvzQ4m0L3nUO9r"><svg width="12" height="21" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" d="M3.072 9.154C12 10.127 12 15.564 12 21l.001-21C7.219 0 3.707 2.859 1.465 6.297c-.79 1.213.169 2.7 1.607 2.857Z"></path></svg></div></div><div class="lgVnAK8rowvKYM83T8Vf"><div class="Eovlfx0OSmNgxvKZb5lv"><button type="button" class="mHGuZncenJaKdO2c8WrQ rvVmXYpjmQmEqpAeF_IM JBgENvtk0QkUctpfYfKL OIfHZOPafEMtTIjhXn8S hXnadeOC1AXrKREcJN_g J1xtb3wfmrQQjXDJ1pqO aWF4uKSBoounAYVL6M40" aria-label="Copy to clipboard" data-copyairesponse="false" tabindex="0"><i aria-hidden="true"><svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" width="16" height="16" color="currentColor"><g fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"><path d="M8.375 1.25c-.535 0-1.024.198-1.397.524-.152.132-.34.226-.541.226h-.085c-.498 0-.818-.515-.484-.885C6.486.43 7.38 0 8.375 0h2.745c.73 0 1.429.29 1.944.805l2.13 2.13c.516.516.806 1.216.806 1.945v4.745C16 11.489 14.489 13 12.625 13c-.345 0-.625-.28-.625-.625s.28-.625.625-.625c1.174 0 2.125-.951 2.125-2.125V6.25h-1.625c-1.864 0-3.375-1.511-3.375-3.375V1.25zm2.625 0v1.625C11 4.049 11.951 5 13.125 5h1.625v-.12c0-.398-.158-.78-.44-1.06l-2.13-2.13c-.28-.282-.662-.44-1.06-.44z"></path><path d="M0 6.375C0 4.511 1.511 3 3.375 3H6.12c.73 0 1.429.29 1.944.805l2.13 2.13c.516.516.806 1.216.806 1.945v4.745C11 14.489 9.489 16 7.625 16h-4.25C1.511 16 0 14.489 0 12.625zM3.375 4.25c-1.174 0-2.125.951-2.125 2.125v6.25c0 1.174.951 2.125 2.125 2.125h4.25c1.174 0 2.125-.951 2.125-2.125V9.25H8.125c-1.864 0-3.375-1.511-3.375-3.375V4.25zM6 4.25v1.625C6 7.049 6.951 8 8.125 8H9.75v-.12c0-.398-.158-.78-.44-1.06L7.18 4.69c-.28-.282-.662-.44-1.06-.44z"></path></g></svg></i></button><button type="button" class="mHGuZncenJaKdO2c8WrQ hAbHz7zIv5whyOW7uI28 rvVmXYpjmQmEqpAeF_IM JBgENvtk0QkUctpfYfKL OIfHZOPafEMtTIjhXn8S hXnadeOC1AXrKREcJN_g e5PYH8BqGMoKwI2BT1Ul aWF4uKSBoounAYVL6M40"><svg fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" fill-rule="evenodd" d="M20.618 4.214a1 1 0 0 1 .168 1.404l-11 14a1 1 0 0 1-1.554.022l-5-6a1 1 0 0 1 1.536-1.28l4.21 5.05L19.213 4.382a1 1 0 0 1 1.404-.168Z" clip-rule="evenodd"></path></svg></button></div><div class="Eovlfx0OSmNgxvKZb5lv"><button type="button" class="mHGuZncenJaKdO2c8WrQ rvVmXYpjmQmEqpAeF_IM JBgENvtk0QkUctpfYfKL OIfHZOPafEMtTIjhXn8S hXnadeOC1AXrKREcJN_g J1xtb3wfmrQQjXDJ1pqO aWF4uKSBoounAYVL6M40" aria-label="Edit" tabindex="0"><i aria-hidden="true"><svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path fill="currentColor" fill-rule="evenodd" d="M10.495 1.795a2.624 2.624 0 1 1 3.71 3.71l-7.618 7.619c-.3.3-.667.527-1.07.661l-3.53 1.177a.75.75 0 0 1-.948-.949l1.176-3.53c.135-.403.361-.77.661-1.07l7.619-7.618Zm2.65 1.06a1.124 1.124 0 0 0-1.59 0l-.403.404a2.65 2.65 0 0 0 1.59 1.59l.403-.404a1.124 1.124 0 0 0 0-1.59Zm-1.403 2.992a3.977 3.977 0 0 1-1.59-1.59l-6.215 6.217a1.237 1.237 0 0 0-.299.483l-.702 2.107 2.107-.702a1.22 1.22 0 0 0 .483-.299l6.216-6.216Z" clip-rule="evenodd"></path><path fill="currentColor" d="M14.25 10.75a.75.75 0 0 1 .75.75v.25A3.25 3.25 0 0 1 11.75 15h-3a.75.75 0 1 1 0-1.5h3a1.75 1.75 0 0 0 1.75-1.75v-.25a.75.75 0 0 1 .75-.75Z"></path></svg></i></button></div></div></div><div class="vskUJuW1cTklYd_phNBZ" role="region" aria-label="We don't track you. That's our Privacy Policy in a nutshell."><div class="wpzBOM65tDdlNkQX2qIr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="JkxMv8MWyDwKoliyS0mX" aria-hidden="true"><path d="M17.049 1.328c.442-1.77 2.959-1.77 3.402 0l.204.816a1.65 1.65 0 0 0 1.2 1.2l.816.205c1.771.443 1.771 2.96 0 3.402l-.816.205c-.246.061-.47.178-.658.336A11.2 11.2 0 0 1 22.5 12.75C22.5 18.963 17.463 24 11.25 24S0 18.963 0 12.75 5.037 1.5 11.25 1.5c1.9 0 3.689.471 5.258 1.303.158-.188.274-.412.336-.659l.205-.816Z" fill="#DE5833"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M12.832 21.144c0-.088.022-.108-.258-.665-.742-1.487-1.489-3.583-1.15-4.935.063-.246-.698-9.096-1.237-9.38-.598-.32-1.334-.825-2.007-.938-.341-.054-.79-.028-1.14.019-.061.008-.064.12-.005.14.23.078.51.213.674.417.03.04-.01.1-.06.102-.155.006-.437.07-.808.386-.043.036-.007.104.048.093.798-.158 1.612-.08 2.092.356.031.028.015.08-.026.09-4.165 1.132-3.34 4.755-2.232 9.201.988 3.96 1.36 5.237 1.477 5.626a.126.126 0 0 0 .074.082c1.434.571 4.558.596 4.558-.375v-.22Z" fill="#DDD"></path><path d="M13.403 21.979c-.505.197-1.494.285-2.065.285-.838 0-2.044-.132-2.483-.33a98.603 98.603 0 0 1-1.964-7.033L6.89 14.9c-.954-3.895-1.732-7.076 2.536-8.075.039-.01.058-.056.032-.087-.49-.58-1.407-.771-2.567-.371-.048.016-.089-.032-.06-.072.228-.314.673-.555.892-.66.045-.023.043-.089-.005-.104a4.899 4.899 0 0 0-.663-.158c-.065-.01-.071-.122-.006-.13 1.645-.222 3.362.272 4.224 1.357.008.01.02.018.033.02 3.155.678 3.381 5.667 3.018 5.894-.072.045-.302.019-.605-.015-1.228-.137-3.66-.41-1.652 3.33.02.038-.007.086-.048.093-1.132.176.318 3.722 1.384 6.058Z" fill="#fff"></path><path d="M11.25 3c.789 0 1.556.094 2.29.271.381.092.426.71.223 1.044-.02.033-.038.066-.056.1-.11.213-.346.356-.58.301a8.25 8.25 0 1 0 6.157 6.157c-.055-.234.088-.47.301-.58a1.7 1.7 0 0 0 .1-.056c.334-.204.95-.16 1.043.221.177.735.272 1.502.272 2.292 0 5.385-4.365 9.75-9.75 9.75S1.5 18.135 1.5 12.75 5.865 3 11.25 3Z" fill="#fff"></path><path d="M14.815 17.443c-.24-.111-1.164.551-1.777 1.06-.128-.182-.37-.314-.915-.219-.477.083-.74.198-.858.396-.753-.285-2.02-.725-2.325-.3-.335.465.083 2.665.528 2.95.232.15 1.341-.563 1.92-1.055.094.132.244.207.554.2.467-.011 1.226-.12 1.344-.338a.243.243 0 0 0 .019-.047c.595.223 1.643.459 1.877.423.61-.091-.085-2.94-.367-3.07Z" fill="#3CA82B"></path><path d="M13.094 18.568a.923.923 0 0 1 .063.14c.085.238.223.993.118 1.18-.104.186-.783.276-1.203.284-.418.007-.513-.146-.598-.384-.068-.19-.101-.636-.1-.892-.017-.38.121-.512.762-.616.474-.077.724.012.869.165.673-.502 1.795-1.21 1.905-1.081.546.645.615 2.183.497 2.802-.04.202-1.847-.2-1.847-.419 0-.905-.235-1.154-.466-1.18ZM9.134 18.285c.148-.234 1.349.057 2.008.35 0 0-.136.614.08 1.337.063.211-1.517 1.153-1.723.99-.238-.186-.677-2.184-.365-2.677Z" fill="#4CBA3C"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M9.715 13.525c.097-.423.55-1.219 2.166-1.2.817-.003 1.832 0 2.505-.076 1-.114 1.742-.356 2.237-.544.7-.267.947-.208 1.034-.048.096.175-.017.479-.261.757-.467.533-1.306.946-2.789 1.069-1.482.122-2.464-.276-2.887.372-.182.279-.041.937 1.392 1.144 1.938.28 3.528-.337 3.725.036.197.372-.936 1.13-2.876 1.145-1.94.016-3.152-.679-3.582-1.024-.546-.439-.79-1.078-.664-1.631Z" fill="#FC3"></path><g opacity="0.8" fill="#14307E"><path d="M12.186 8.905c.108-.177.348-.314.741-.314s.578.156.706.33c.026.036-.014.078-.054.06l-.03-.013a1.444 1.444 0 0 0-.622-.144 1.28 1.28 0 0 0-.655.146c-.043.024-.111-.023-.086-.065ZM7.764 9.132c.382-.16.681-.14.893-.089.045.01.076-.037.04-.066-.164-.133-.532-.298-1.012-.119-.429.16-.63.492-.632.71 0 .052.106.056.133.012.074-.117.197-.289.578-.448Z"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M13.26 11.33a.61.61 0 0 1-.61-.609.61.61 0 0 1 1.221 0 .61.61 0 0 1-.61.608Zm.431-.81a.158.158 0 0 0-.316 0 .158.158 0 0 0 .316 0ZM9.215 11.142a.711.711 0 0 1-1.424 0 .711.711 0 0 1 1.424 0Zm-.21-.235a.184.184 0 1 0-.368 0 .184.184 0 0 0 .368 0Z"></path></g><path d="M18.396 8.835c.092.368.616.368.708 0l.204-.816a3.039 3.039 0 0 1 2.21-2.211l.817-.204c.368-.092.368-.616 0-.708l-.816-.204a3.039 3.039 0 0 1-2.211-2.21l-.204-.817c-.092-.368-.616-.368-.708 0l-.204.816a3.039 3.039 0 0 1-2.211 2.211l-.816.204c-.368.092-.368.616 0 .708l.816.204a3.039 3.039 0 0 1 2.211 2.21l.204.817Z" fill="#fff"></path></svg><p class="wnG5QflxxQWpDBmrn2mh Aeolw3y5LJCtkoIC_0Vc jm63MnNby_NpPxC7KOZg Oec9Jf5K5xbP0j2fwMrg">We don't track you. That's our Privacy Policy in a nutshell.</p></div><div class="_QO2P9ZmRHK8a2gbkt5_"><p class="Aeolw3y5LJCtkoIC_0Vc i3UWqwTFiDhZSQusOW_h Oec9Jf5K5xbP0j2fwMrg">By clicking 'Continue' you agree to our <a href="https://duckduckgo.com/duckai/privacy-terms" target="_blank" rel="noreferrer noopener" class="fNWMSuFZVs9HWQLITtyd">Privacy&nbsp;Policy&nbsp;and&nbsp;Terms&nbsp;of&nbsp;Service</a>.</p><div class="ByjlqL3WkgijumIkhfyh" tabindex="-1"><button type="button" class="JaIJmbthiRg2dQynhviO OIfHZOPafEMtTIjhXn8S hXnadeOC1AXrKREcJN_g YkeQFaVmHMdi1BKk6ezH gWZaumq4JB4DcUMzXzh5" aria-label="Continue">Continue<svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" width="16" height="16" color="currentColor" aria-hidden="true"><path fill="currentColor" d="M6.813 1.536c.179-.715 1.195-.715 1.374 0l.396 1.586c.53 2.115 2.18 3.766 4.295 4.294l1.585.397c.716.179.716 1.195 0 1.374l-1.585.396-.099.026c-2.067.555-3.675 2.187-4.196 4.27l-.396 1.585-.009.032c-.198.672-1.158.672-1.356 0l-.01-.033-.396-1.585c-.52-2.082-2.128-3.714-4.195-4.269l-.1-.026-1.585-.396c-.715-.179-.715-1.195 0-1.374l1.586-.397c2.082-.52 3.714-2.128 4.269-4.195l.026-.1zM7.5 3.877C6.795 6.073 5.073 7.795 2.877 8.5c2.196.705 3.918 2.427 4.623 4.623.705-2.196 2.427-3.918 4.623-4.623C9.927 7.795 8.205 6.073 7.5 3.877M13.271.18c.06-.239.398-.239.458 0l.132.528c.176.705.727 1.256 1.432 1.432l.528.132c.239.06.239.398 0 .458l-.528.132-.066.018c-.673.193-1.195.73-1.366 1.414l-.102.406-.03.122-.006.022c-.072.21-.374.21-.446 0l-.006-.022-.03-.122-.102-.406c-.17-.683-.693-1.221-1.366-1.414l-.066-.018-.528-.132c-.239-.06-.239-.398 0-.458l.122-.03.406-.102c.683-.17 1.221-.693 1.414-1.366l.018-.066z"></path></svg></button></div></div></div></div></div><form data-chat-footer="true" class="euqptlGULXCjy40V7MUd ELJvlmEKYMQCRa7_QM_o" autocomplete="off" style=""><div class="CZiALypvslD2wVpZlqVr"></div><div class="fB2c6MHOseJd6q3WNabg"><span data-focus-scope-start="true" hidden=""></span><div data-testid="duckai-chat-input" class="X5ua0U0h3UWBu_hS05d4"><div class="FfQncQasTzgw8_Yos_ZO OlVNrPj1yduXCV2TpvqU pDOQN5BKsAW099e9L1e_"><button type="button" class="f4GkS4ABjfpORAnwhxWJ rvVmXYpjmQmEqpAeF_IM OIfHZOPafEMtTIjhXn8S dayoyUO_F_CrfpDaiEqQ JQQMINd0Mhl0LXr2AlpF aWF4uKSBoounAYVL6M40" tabindex="-1" aria-label="Delete chat" disabled=""><span class="swbLaHV_tsxevE652h0x"><span class="WABM4TomXroTQrHmmMzz"><svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" width="16" height="16" color="currentColor"><path fill="currentColor" d="M13.75 10c0-2.389-.983-4.131-1.696-5.08-.19.437-.74 1.33-2.054 1.33-.765 0-1.3-.334-1.643-.712-.306-.338-.455-.706-.513-.902l-.01-.037c-.097-.36-.176-.738-.253-1.079-.079-.35-.159-.676-.262-.98-.108-.318-.24-.6-.412-.844-.865 1.82-2.002 3.05-2.899 4.151C2.98 7.111 2.25 8.22 2.25 10c0 1.545.923 2.955 2.374 3.831-.074-.277-.115-.565-.123-.855l-.001-.104c0-.957.522-1.784 1.107-2.472.58-.685 1.352-1.371 1.952-1.968l.024-.022c.245-.22.622-.213.858.022.613.61 1.372 1.31 1.956 2.012.575.691 1.103 1.52 1.103 2.428l-.001.104c-.008.29-.049.578-.123.855 1.45-.876 2.374-2.286 2.374-3.831M15 10c0 2.817-2.241 5.046-5.036 5.756l-.133.032c-.297.07-.601-.085-.72-.366-.118-.28-.016-.607.242-.77l.053-.035c.528-.362.824-.967.843-1.674l.001-.07c0-.443-.271-.977-.814-1.63-.416-.5-.92-.99-1.438-1.494-.52.5-1.019.965-1.438 1.46-.533.627-.81 1.164-.81 1.663l.001.071c.02.73.335 1.353.896 1.71.258.163.36.488.241.77-.114.272-.403.425-.691.371l-.028-.006C3.313 15.116 1 12.862 1 10c0-2.22.957-3.611 2.039-4.941C4.119 3.73 5.305 2.473 6.104.4l.014-.033c.073-.16.21-.284.38-.338.181-.057.378-.03.536.076l.074.05c.756.533 1.148 1.26 1.394 1.983.126.37.218.75.299 1.107.083.368.152.703.24 1.03l.008.026c.025.074.096.245.235.398.142.157.356.301.716.301.34 0 .537-.111.66-.222.137-.123.216-.277.26-.385l.012-.036c.03-.094.063-.263.101-.478.018-.1.04-.221.063-.312.009-.035.03-.123.075-.208.013-.026.082-.165.242-.263.097-.06.24-.109.408-.088.142.017.248.078.319.135l.028.023.049.046C12.6 3.575 15 5.996 15 10"></path></svg></span></span></button></div><div class="AEYHk4pR3YMGGysZSnI2"><div data-tour-target="message-input" class="dNsIubhOUHiaAZjXgUmP"><div class="F7IK8RuPkDqfixw0b1Ry"><div class="Ol0pVhP6b2i8XmdP_nP0 scvuBwmfTnxasTtgHKBi"><div class="IxDAeD0WttvdIxneWdJg"><textarea name="user-prompt" aria-label="Ask anything privately" class="ZEK8y3qvEKqLY8EPRp0s" rows="1" inputmode="text" autocomplete="off" placeholder="Ask anything privately" disabled="" style="height: 56px;">Hello! What can you help me with?</textarea></div></div><div class="DSHg0EZfT3Y7mGFtIJvu"><div class="LE0vAKCPkelJmbfD8AKe BKY2weZ8XlM2Muxdi3ev"><div class="Z715rpvAd2gI6zeuvc4Q"><button type="button" class="AGt88c9LePNLpaWrThgt jp9pZr9ieSb0VOFGdTv9 OIfHZOPafEMtTIjhXn8S vXeLMh285WL80_0ABbsl JQQMINd0Mhl0LXr2AlpF gWZaumq4JB4DcUMzXzh5" aria-label="Cancel dictation" tabindex="0"><svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" width="16" height="16" color="currentColor"><path fill="currentColor" d="M11.933 3.183c.244-.244.64-.244.884 0s.244.64 0 .884L8.884 8l3.933 3.933c.244.244.244.64 0 .884s-.64.244-.884 0L8 8.884l-3.933 3.933c-.244.244-.64.244-.884 0s-.244-.64 0-.884L7.116 8 3.183 4.067c-.244-.244-.244-.64 0-.884s.64-.244.884 0L8 7.116z"></path></svg>Cancel</button><div class="Xyh9FDKls_1OATuFdqYT jp9pZr9ieSb0VOFGdTv9"><div class="iQGiVi6OOkgFDKg5FVK4" role="status" aria-live="polite"></div></div><div class="DGF31u_CoBpwIwz7Som1 jp9pZr9ieSb0VOFGdTv9"></div></div></div><div class="AhWr2wNGkPVOmRK_qxpq"><div class="j24jbanfIfMt0MFNWbxl"><div class="aAUCT1hQI6lbRBLN44r0"><button data-testid="duckai-attach-button" type="button" disabled="" aria-haspopup="true" aria-expanded="false" id="react-aria5843281044-:r1m:" aria-label="Add files or website content" class="b15PDcrxZqXhpzkS7LJs" data-rac="" data-disabled="true" style="touch-action: pan-x pan-y pinch-zoom;"><svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" width="16" height="16" color="currentColor" aria-hidden="true"><path fill="currentColor" d="M13.709 14.375c-2.085 2.085-5.466 2.085-7.551 0L1.225 9.442l-.022-.023c-.222-.246-.215-.624.022-.86.236-.237.615-.245.86-.023l.024.022 4.933 4.933c1.597 1.597 4.186 1.597 5.783 0s1.597-4.186 0-5.782l-5.6-5.6c-1.045-1.045-2.738-1.045-3.783 0s-1.045 2.738 0 3.782L7.44 9.89c.516.516 1.345.54 1.89.056.593-.527.62-1.445.059-2.006L7.891 6.442l-.022-.023c-.221-.246-.214-.625.022-.86.237-.237.616-.245.861-.023l.023.022 1.498 1.498c1.07 1.069 1.018 2.818-.112 3.823-1.04.924-2.621.878-3.605-.106L2.558 6.775c-1.533-1.532-1.533-4.017 0-5.55s4.018-1.533 5.55 0l5.6 5.6c2.086 2.085 2.086 5.465 0 7.55"></path></svg></button><input type="file" name="upload" accept="image/png,image/jpeg,image/webp,image/gif,application/pdf,.pdf" multiple="" hidden="" disabled="" style=""></div></div><div class="j24jbanfIfMt0MFNWbxl"><div class="SAeeYCmjxLLaSbckSwZn"><span tabindex="0"><button type="button" class="YjOvBq3wTN4Ie_UMPk0g oatjYlYRMOox4gNuxLaM Mm5AhSLqkGZFnCfqyx3E OIfHZOPafEMtTIjhXn8S dayoyUO_F_CrfpDaiEqQ R2f7RQbVxBwEgS9i5YZI" data-testid="duckai-tools-button" data-tour-target="image-button" aria-haspopup="menu" aria-expanded="false" disabled="" tabindex="-1"><svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" width="16" height="16" color="currentColor" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M11.5 8c1.933 0 3.5 1.567 3.5 3.5S13.433 15 11.5 15c-1.763 0-3.221-1.304-3.464-3H1.625C1.28 12 1 11.72 1 11.375s.28-.625.625-.625h6.457C8.425 9.178 9.825 8 11.5 8m0 1.25c-1.243 0-2.25 1.007-2.25 2.25s1.007 2.25 2.25 2.25 2.25-1.007 2.25-2.25-1.007-2.25-2.25-2.25M4.5 1c1.763 0 3.221 1.304 3.464 3h6.411c.345 0 .625.28.625.625s-.28.625-.625.625H7.918C7.575 6.822 6.175 8 4.5 8 2.567 8 1 6.433 1 4.5S2.567 1 4.5 1m0 1.25c-1.243 0-2.25 1.007-2.25 2.25S3.257 6.75 4.5 6.75 6.75 5.743 6.75 4.5 5.743 2.25 4.5 2.25" clip-rule="evenodd"></path></svg><span class="rz4L1bPBA8HdExJ4Oz3x"><span class="RO6rlfRSAAKzD89VkvcQ Aeolw3y5LJCtkoIC_0Vc EN2MfnyX4Mno0cPyjY5Q Oec9Jf5K5xbP0j2fwMrg"><strong>Tools</strong></span></span></button></span></div></div></div><div class="tBiVPn7Jmo7FMtIABXu5"><div class="j24jbanfIfMt0MFNWbxl Hyyptc3cPvOLonsovYAD"><span tabindex="0"><button type="button" class="tffQGBgHlXiLb2rcIdvC XAMSJMXj3tL0ZgWqLtOy OIfHZOPafEMtTIjhXn8S dayoyUO_F_CrfpDaiEqQ J1xtb3wfmrQQjXDJ1pqO" data-testid="duckai-reasoning-button" data-tour-target="reasoning-toggle" aria-label="Reasoning mode" aria-haspopup="menu" aria-expanded="false" disabled=""><span class="wYX8MJqEqyBHl2OTM1vB"><span class="UBjOtVU3iLzJbBMg3oQf"><svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" width="16" height="16" color="currentColor" aria-hidden="true"><path fill="currentColor" d="M10.792 0c1.153 0 1.875 1.248 1.3 2.249L10.075 5.75h2.42c1.337 0 2.005 1.621 1.055 2.564l-7.295 7.25c-.28.28-.66.436-1.057.436h-.05c-1.158 0-1.878-1.258-1.293-2.258l2.051-3.507H3.499c-1.338 0-2.006-1.622-1.055-2.565L9.736.435C10.017.156 10.397 0 10.792 0m0 1.25c-.066 0-.13.026-.176.072L3.324 8.558c-.159.157-.048.427.175.427h3.498c.224 0 .43.12.542.315.111.194.11.434-.003.627l-2.603 4.447c-.097.166.023.376.216.376h.05c.066 0 .13-.026.177-.072l7.295-7.25c.158-.157.047-.428-.176-.428h-3.5c-.222 0-.43-.12-.54-.312-.112-.194-.112-.431 0-.625l2.554-4.438c.095-.166-.024-.375-.217-.375"></path></svg></span><span class="Aeolw3y5LJCtkoIC_0Vc jm63MnNby_NpPxC7KOZg Oec9Jf5K5xbP0j2fwMrg">Fast</span></span></button></span></div><div class="j24jbanfIfMt0MFNWbxl YColiLZT8UOgf4oYNe_p"><button type="button" class="r3RmYSupR00V7hGJWSxW OIfHZOPafEMtTIjhXn8S dayoyUO_F_CrfpDaiEqQ Y2YgUvSWz0pwJDu7OJB3" aria-haspopup="menu" aria-expanded="false" data-testid="model-picker-button" data-tour-target="model-picker-button" disabled="" tabindex="-1"><span>6 Luna</span><svg width="12" height="12" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M.21 3.22a.7.7 0 0 1 1.02 0L6 8.19l4.77-4.97a.7.7 0 0 1 1.02 0 .772.772 0 0 1 0 1.06l-5.28 5.5a.7.7 0 0 1-1.02 0L.21 4.28a.772.772 0 0 1 0-1.06Z" fill="currentColor"></path></svg></button></div></div><div class="RocxKy17ltv2vVcfca6i Um6d78d2isn5ynrk1htd"><button type="submit" class="uWvzJWNGP48f0SWgCBow rvVmXYpjmQmEqpAeF_IM OIfHZOPafEMtTIjhXn8S dayoyUO_F_CrfpDaiEqQ YkeQFaVmHMdi1BKk6ezH aWF4uKSBoounAYVL6M40" aria-label="Send" tabindex="0"><svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#arrow-up-16_svg__a)"><path d="M2.441 7.813a.625.625 0 1 1-.883-.884l5.315-5.312a2.125 2.125 0 0 1 3.004 0l5.315 5.311a.625.625 0 0 1-.883.885L9 2.508v12.867a.625.625 0 1 1-1.25 0V2.508L2.441 7.813Z"></path></g><defs><clipPath id="arrow-up-16_svg__a"><path fill="#fff" d="M0 0h16v16H0z"></path></clipPath></defs></svg></button></div><div class="RocxKy17ltv2vVcfca6i QuNitcbIDr5oU0ilZOow BKY2weZ8XlM2Muxdi3ev"></div><div class="RocxKy17ltv2vVcfca6i CwcRt7cmvKhLGzq04OdJ BKY2weZ8XlM2Muxdi3ev"><button type="button" class="dGo9F_4veJfPwitfZfis rvVmXYpjmQmEqpAeF_IM OIfHZOPafEMtTIjhXn8S dayoyUO_F_CrfpDaiEqQ JQQMINd0Mhl0LXr2AlpF aWF4uKSBoounAYVL6M40" aria-label="Stop generating" disabled="" tabindex="-1"><svg fill="none" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" width="16" height="16" color="currentColor"><path fill="currentColor" d="M12.25 2c.966 0 1.75.784 1.75 1.75v8.5c0 .966-.784 1.75-1.75 1.75h-8.5C2.784 14 2 13.216 2 12.25v-8.5C2 2.784 2.784 2 3.75 2z"></path></svg></button></div></div></div></div><div class="igZ8rGPeALu8olYO9XEQ"><div class="eJiXCgRCfEyNMzwbZBic"></div></div></div></div><span data-focus-scope-end="true" hidden=""></span></div></form><div class="MQia3ACWPen6rnvdhniI"></div></div></section></main><div role="status" aria-atomic="true" style="border: 0px; clip: rect(0px, 0px, 0px, 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"></div></div></div>
+    <script src="/dist/duckai-dist/lib.8f27d921fbcd745e2d0fb8d6.js"></script>
+    <script src="/dist/locale/en_US.27089a451819db37606d2a57c72ac675.js"></script>
+    <script src="/dist/duckai-dist/entry.vendors.13e0bfb6b62fb4cea39d.js"></script>
+    <script src="/dist/duckai-dist/entry.duckai.b1caad7b09c6c20cb009.js"></script>
+
+<iframe id="jsa" sandbox="allow-scripts allow-same-origin" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src 'none'; script-src 'unsafe-inline';&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;&lt;/body&gt;
+&lt;/html&gt;" style="position: absolute; left: -9999px; top: -9999px;"></iframe><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div><div role="presentation" class="vSUK4rDF5TokrddWhGsq undefined Y1oYm33hMwABeMhFc5q_ Emml397dxnWP9PJj16zZ" data-type="modal-overlay" style="--modal-start-position: 100%;"><div class="Upav7B4z7R8y9teiNMvE utioJEGk0zpxnMY_gdwd undefined CuLHGrypGLrJhfv9ryUc v3eAnvRDfqcE3KQkk441" role="dialog" aria-modal="true" aria-labelledby=":r11:"><div style="border: 0px; clip: rect(0px, 0px, 0px, 0px); clip-path: inset(50%); height: 1px; margin: -1px; overflow: hidden; padding: 0px; position: absolute; width: 1px; white-space: nowrap;"><button type="button" aria-label="Dismiss">Dismiss</button></div><div class="sIFLH8NV504pP36xOid7 ZfynWv4MPE9aw3r9Dk72"><div class="k89gM_uYlL8HFPZMse8G mGgfMveOxxURcV4hEjfg"><i class="K_efWv8Z3IrGy6GTgD8O"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" fill="none"><path d="M95.16 27.643c1.205-4.817 7.875-4.967 9.421-.451l.133.451 1.527 6.107a6.026 6.026 0 0 0 4.384 4.384l6.107 1.527c4.972 1.243 4.972 8.31 0 9.553l-2.228.557A47.789 47.789 0 0 1 120 72.085c0 26.51-21.49 48-48 48s-48-21.49-48-48 21.49-48 48-48c8.185 0 15.89 2.05 22.633 5.663l.528-2.105Z" fill="#F05F2B"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M78.75 107.813c0-.375.092-.461-1.1-2.837-3.168-6.344-6.352-15.288-4.904-21.056.264-1.048-2.984-38.808-5.28-40.024-2.552-1.36-5.691-3.517-8.563-3.997-1.458-.233-3.368-.123-4.862.078-.265.036-.276.513-.023.599.981.332 2.172.909 2.873 1.781.133.165-.045.425-.257.433-.661.024-1.861.301-3.444 1.646-.183.156-.031.444.204.398 3.403-.673 6.877-.342 8.925 1.52.133.12.064.337-.11.384-17.77 4.83-14.253 20.288-9.522 39.258 4.37 17.525 5.974 22.853 6.414 24.297a.175.175 0 0 0 .104.115c6.04 2.499 19.545 2.522 19.545-1.658v-.937Z" fill="#DDD"></path><path d="M72 27.75a44.046 44.046 0 0 1 21.478 5.555c.128.071.19.218.156.36a5.995 5.995 0 0 1-.5 1.316c-.595 1.142-2.064 1.26-3.219.69A40.323 40.323 0 0 0 72 31.498c-22.018 0-39.932 17.57-40.487 39.454L31.5 72c0 18.79 12.795 34.589 30.148 39.164-1.391-4.385-4.74-15.614-7.912-28.614l-.336-1.371-.002-.011c-4.069-16.618-7.392-30.19 10.82-34.454.166-.039.248-.238.138-.368-2.09-2.48-6.004-3.292-10.954-1.584-.203.07-.38-.135-.253-.309.97-1.337 2.867-2.366 3.804-2.817.193-.093.181-.377-.024-.44a20.897 20.897 0 0 0-2.828-.675c-.277-.045-.303-.52-.024-.558 7.017-.944 14.344 1.162 18.021 5.794a.245.245 0 0 0 .14.086c13.464 2.892 14.428 24.176 12.877 25.145-.306.192-1.286.082-2.579-.062-5.239-.587-15.613-1.747-7.05 14.21.084.158-.028.366-.205.394-4.745.737 1.376 15.944 5.903 25.924 17.943-4.16 31.316-20.245 31.316-39.454a40.34 40.34 0 0 0-4.011-17.59c-.546-1.13-.44-2.554.655-3.167a6.023 6.023 0 0 1 1.481-.587.167.167 0 0 1 .187.08A44.057 44.057 0 0 1 116.25 72c0 24.439-19.811 44.25-44.25 44.25s-44.25-19.811-44.25-44.25c0-24.438 19.812-44.25 44.25-44.25Z" fill="#fff"></path><path d="M98.8 28.467c.296-1.185 1.979-1.185 2.276 0l1.526 6.106a9.778 9.778 0 0 0 7.114 7.114l6.106 1.526c1.185.297 1.185 1.98 0 2.277l-6.106 1.526a9.777 9.777 0 0 0-7.114 7.114l-1.526 6.106c-.297 1.185-1.98 1.185-2.277 0l-1.526-6.106a9.777 9.777 0 0 0-7.114-7.114l-6.106-1.526c-1.185-.297-1.185-1.98 0-2.277l6.106-1.526a9.777 9.777 0 0 0 7.114-7.114l1.526-6.106Z" fill="#fff"></path><path d="M87.21 92.023c-1.025-.474-4.966 2.352-7.582 4.522-.547-.774-1.578-1.336-3.903-.932-2.035.354-3.158.845-3.66 1.69-3.212-1.217-8.616-3.096-9.921-1.281-1.427 1.984.356 11.37 2.252 12.589.99.636 5.723-2.406 8.194-4.505.4.562 1.041.884 2.361.853 1.996-.046 5.234-.511 5.737-1.44a1.05 1.05 0 0 0 .079-.199c2.54.949 7.012 1.954 8.01 1.804 2.604-.391-.362-12.542-1.567-13.1Z" fill="#33A055"></path><path d="M79.869 96.823c.107.192.194.395.268.6.362 1.014.952 4.236.506 5.032-.446.796-3.345 1.18-5.133 1.211-1.788.031-2.19-.623-2.552-1.636-.29-.81-.433-2.715-.43-3.806-.073-1.618.519-2.187 3.251-2.63 2.022-.326 3.092.054 3.709.705 2.87-2.142 7.66-5.166 8.128-4.614 2.33 2.756 2.624 9.316 2.12 11.955-.165.863-7.88-.855-7.88-1.785 0-3.864-1.002-4.924-1.987-5.032ZM62.971 95.616c.632-1 5.755.244 8.568 1.495 0 0-.578 2.619.342 5.703.269.903-6.47 4.919-7.35 4.228-1.017-.799-2.888-9.324-1.56-11.426Z" fill="#39B25E"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M65.452 75.305c.414-1.803 2.345-5.2 9.24-5.117 3.487-.014 7.817-.002 10.688-.328a38.436 38.436 0 0 0 9.544-2.32c2.985-1.14 4.044-.886 4.416-.204.408.748-.073 2.041-1.116 3.231-1.992 2.273-5.574 4.035-11.899 4.558-6.325.522-10.515-1.174-12.32 1.588-.777 1.191-.176 4 5.941 4.884 8.266 1.193 15.054-1.438 15.893.15.839 1.59-3.993 4.821-12.272 4.89-8.279.067-13.45-2.9-15.284-4.374-2.327-1.87-3.368-4.6-2.831-6.958Z" fill="#FFC95C"></path><g opacity="0.8" fill="#034180"><path d="M75.995 55.596c.461-.756 1.485-1.34 3.161-1.34s2.464.667 3.01 1.41c.111.152-.057.33-.23.255a29.404 29.404 0 0 1-.125-.055c-.613-.267-1.366-.596-2.655-.614-1.379-.02-2.248.325-2.796.623-.184.1-.475-.1-.365-.28ZM57.127 56.563c1.628-.68 2.907-.592 3.81-.378.191.045.323-.16.171-.283-.702-.566-2.272-1.269-4.32-.505-1.828.682-2.69 2.097-2.694 3.028-.001.22.45.238.567.052.315-.501.84-1.234 2.466-1.914Z"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M80.58 65.94a2.602 2.602 0 0 1-2.606-2.596 2.602 2.602 0 0 1 2.606-2.596 2.602 2.602 0 0 1 2.605 2.596 2.602 2.602 0 0 1-2.605 2.596Zm1.835-3.456a.674.674 0 0 0-1.35 0 .674.674 0 0 0 1.35 0ZM63.317 65.14a3.032 3.032 0 0 1-3.037 3.028 3.034 3.034 0 0 1-3.037-3.027 3.034 3.034 0 0 1 3.037-3.028 3.034 3.034 0 0 1 3.037 3.028Zm-.895-1.003a.787.787 0 0 0-1.573 0c0 .432.351.783.786.783a.785.785 0 0 0 .787-.783Z"></path></g><path d="M23.999 71.722a.28.28 0 0 1 .281.278c.031 1.258.11 2.495.234 3.741 1.089 11.18 6.179 21.812 14.074 29.67 7.858 7.895 18.49 12.985 29.67 14.074 1.246.125 2.483.203 3.74.234a.282.282 0 0 1 .278.281.281.281 0 0 1-.278.281 47.166 47.166 0 0 1-3.797-.057c-11.393-.585-22.573-5.597-30.673-13.752-8.156-8.1-13.168-19.28-13.752-30.673A47.492 47.492 0 0 1 23.718 72a.28.28 0 0 1 .281-.278ZM114.367 49.756a.277.277 0 0 1 .211-.023c.071.021.132.069.168.133a47.51 47.51 0 0 1 1.875 3.61c2.711 5.749 4.006 12.159 4.04 18.524a47.367 47.367 0 0 1-3.098 17.371c-4.359 11.535-13.427 21.165-24.568 26.217a46.672 46.672 0 0 1-3.77 1.53.284.284 0 0 1-.36-.163.282.282 0 0 1 .159-.363 48.14 48.14 0 0 0 3.65-1.671c10.743-5.439 19.256-14.917 23.488-26.084A48.581 48.581 0 0 0 119.337 72c.088-6.22-.967-12.46-3.394-18.225a49.713 49.713 0 0 0-1.691-3.64.286.286 0 0 1-.02-.213.28.28 0 0 1 .135-.166ZM71.999 23.308c6.537.053 13.05 1.484 18.963 4.18 1.076.49 2.132 1.02 3.166 1.59a.286.286 0 0 1 .135.165.28.28 0 0 1-.393.334A49.141 49.141 0 0 0 72 24.692c-4.053.038-8.093.57-12.006 1.596-10.06 2.617-19.214 8.556-25.787 16.719A49.58 49.58 0 0 0 32.11 45.8a.28.28 0 0 1-.47-.31 46.78 46.78 0 0 1 1.981-2.935c6.262-8.606 15.605-15.026 25.994-17.719a47.155 47.155 0 0 1 12.385-1.53Z" fill="#671907"></path><path d="M43.632 25.244a.295.295 0 0 1 .212-.001.278.278 0 0 1 .161.353.295.295 0 0 1-.139.16 45.35 45.35 0 0 0-11.646 8.929 45.599 45.599 0 0 0-8.208 12.166.296.296 0 0 1-.151.148.278.278 0 0 1-.362-.14.295.295 0 0 1-.012-.21c.152-.481.314-.958.488-1.431a33.99 33.99 0 0 1 7.152-11.561 33.952 33.952 0 0 1 12.505-8.413Z" fill="#9E2B08"></path></svg></i><h4 class="jM_x9qO7eCgMt8ZGqaz_ mGgfMveOxxURcV4hEjfg Aeolw3y5LJCtkoIC_0Vc OMb24tXSdyU60pvnKpKV Oec9Jf5K5xbP0j2fwMrg" id=":r11:"><span class="rYjjfdb33oYATW3ScMes">Say hello to Duck.ai</span></h4></div></div><div class="ktipdyzqCBKieMUWPDvw"><ul class="qV5h6orxgwKyVKEDKZvd"><li class="wRdwxmzUnuiA8ElEhhWd GwXU8wi9CbNN83Nta8xR"><span class="Qrxs1V43wR_tu4sRefEY ZKASZHYEhLjbIWRQFue_"><svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M47.375 79.25c6.088 0 18.326-4.78 24.853-15.495 5.365-8.803 6.133-18.245 5.65-24.886-.65-8.957-4.45-10.319-10.811-12.387-4.959-1.611-8.702-3.846-11.064-6.171-2.6-2.562-5.637-3.561-8.628-3.561-2.992 0-6.028 1-8.629 3.56-2.361 2.326-6.108 4.561-11.063 6.172-6.36 2.068-10.16 3.434-10.81 12.388-.485 6.636.288 16.082 5.648 24.885C29.05 74.465 41.287 79.25 47.376 79.25Z" fill="#589D88"></path><path d="M24.13 22.894a.4.4 0 0 1 .28.029c.087.044.153.12.184.21a.371.371 0 0 1-.018.28.398.398 0 0 1-.204.193l-.888.375c-2.635 1.123-5.335 2.2-7.048 4.234-1.732 2.017-2.429 4.824-2.873 7.622-.049.31-.094.618-.136.943a.45.45 0 0 1-.153.283.422.422 0 0 1-.588-.041.45.45 0 0 1-.112-.301c.003-.335.01-.654.024-.978.133-2.896.665-6.047 2.728-8.477 2.084-2.434 5.123-3.352 7.868-4.123.314-.086.62-.166.935-.249Z" fill="#247A64"></path><path d="M47.939 21.002c.268-.017.531.073.73.248a.98.98 0 0 1 .329.689c.04.816.077 1.638.11 2.456.555 14.746.524 29.47-.477 44.2a43.333 43.333 0 0 1-.26 2.455.375.375 0 0 1-.743-.1c.091-.773.147-1.623.193-2.411.622-14.675.278-29.395-.647-44.04-.055-.812-.112-1.627-.172-2.438a.98.98 0 0 1 .243-.723c.175-.199.426-.32.694-.336ZM21.373 39.237c.07.005.136.037.184.09a.312.312 0 0 1 .079.193 184.89 184.89 0 0 0 .57 7.217c.514 5.216 1.946 10.347 4.453 14.98a28.657 28.657 0 0 0 3.299 4.843.29.29 0 0 1 .068.201.28.28 0 0 1-.483.179 26.568 26.568 0 0 1-3.75-4.718c-2.878-4.603-4.55-9.935-5.08-15.338a25.301 25.301 0 0 1 .362-7.404.312.312 0 0 1 .104-.18.275.275 0 0 1 .195-.063ZM65.13 30.51a.305.305 0 0 1 .208-.027c.603.131 1.205.273 1.8.428 1.645.505 3.459.742 4.919 2.37.561.705.835 1.481 1.043 2.23.31 1.17.445 2.335.526 3.494.509 7.52-.944 15.28-4.708 21.81-.308.535-.63 1.062-.968 1.58a.288.288 0 0 1-.174.124.28.28 0 0 1-.307-.414c.297-.532.578-1.07.846-1.612 3.267-6.618 4.376-14.106 3.83-21.382-.086-1.1-.222-2.193-.494-3.21-.175-.647-.407-1.28-.736-1.733-.783-1.069-2.56-1.697-4.073-2.407-.555-.246-1.118-.494-1.68-.744a.305.305 0 0 1-.151-.144.276.276 0 0 1-.015-.206.276.276 0 0 1 .134-.158Z" fill="#11604D"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M47.375 16c3.17 0 6.401 1.065 9.155 3.776 2.258 2.224 5.89 4.408 10.768 5.993l.584.19c2.894.947 5.397 1.848 7.245 3.587 2.017 1.898 3.166 4.693 3.499 9.269l.022.318c.436 6.612-.366 15.874-5.526 24.59l-.253.422c-3.346 5.492-8.146 9.45-12.872 12.034C55.283 78.754 50.577 80 47.375 80c-3.203 0-7.909-1.246-12.622-3.823-4.727-2.584-9.526-6.542-12.872-12.032-5.468-8.979-6.248-18.597-5.757-25.33.332-4.574 1.481-7.369 3.498-9.267 1.972-1.856 4.688-2.758 7.83-3.78 4.874-1.584 8.51-3.768 10.768-5.992C40.974 17.065 44.204 16 47.375 16Zm0 1.5c-2.769 0-5.565.905-7.987 3.233l-.116.112c-2.464 2.427-6.323 4.713-11.357 6.35-3.22 1.047-5.583 1.863-7.265 3.445-1.635 1.54-2.712 3.905-3.03 8.284-.477 6.54.288 15.815 5.542 24.44l.15.244c3.175 5.095 7.685 8.806 12.16 11.253 4.56 2.493 9.017 3.639 11.903 3.639 2.885 0 7.343-1.145 11.902-3.638 4.546-2.485 9.129-6.275 12.31-11.498 5.258-8.625 6.02-17.896 5.543-24.44-.318-4.38-1.395-6.746-3.03-8.285-1.577-1.483-3.753-2.292-6.672-3.25l-.593-.194c-4.881-1.586-8.651-3.781-11.123-6.123l-.235-.227c-2.448-2.411-5.29-3.345-8.102-3.345Z" fill="#11604D"></path></svg></span><div class="ps7rA_4i6aEpEn25Fniw"><span class="Aeolw3y5LJCtkoIC_0Vc i3UWqwTFiDhZSQusOW_h Oec9Jf5K5xbP0j2fwMrg">Free and private chats, anonymized by us. No account required.</span></div></li><li class="wRdwxmzUnuiA8ElEhhWd GwXU8wi9CbNN83Nta8xR"><span class="Qrxs1V43wR_tu4sRefEY ZKASZHYEhLjbIWRQFue_"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none"><path d="m21.357 49.517.136-.3a10.5 10.5 0 0 1 7.11-5.87l29.2-7.014a11.5 11.5 0 0 1 13.363 6.91l3.227 8.068a17.25 17.25 0 0 1-.032 12.893l-.142.349a15.75 15.75 0 0 1-10.853 9.377L44.32 78.587c-7.971 1.949-16.145-2.35-19.054-10.023L21.1 57.58a10.5 10.5 0 0 1 .257-8.063Z" fill="#FAB341"></path><path d="m27.376 63.735-4.39-11.295a7.495 7.495 0 0 1-.247-4.683 5.621 5.621 0 0 1 4.111-3.99l30.952-7.434a11.5 11.5 0 0 1 13.363 6.91l3.01 7.525a13.991 13.991 0 0 1-1.503 13.183 12.775 12.775 0 0 1-7.48 5.123L46.349 73.64a16.25 16.25 0 0 1-18.973-9.905Z" fill="#FFD885"></path><path d="M46.44 45.502c5.195-1.088 8.156 4.531 6.102 7.854a230.84 230.84 0 0 0 3.317 4.632c1.057 1.446.31 3.51-1.43 3.932l-1.905.462a2.583 2.583 0 0 0-.11-.162 292.407 292.407 0 0 1-2.663-3.696c-.4-.567-.387-1.311-.19-1.977.974-3.286-1.817-7.69-6.405-6.844-.147-1.871.805-3.682 3.284-4.201ZM35.153 17.966c9.707-2.313 19.657 2.76 23.489 11.974l2.49 5.99-5.632.84-1.958-4.71a14.812 14.812 0 0 0-17.11-8.721l-1.066.254c-6.3 1.5-9.805 8.241-7.414 14.261l2.065 5.2-5.21 1.842-1.988-5.003c-3.634-9.148 1.692-19.392 11.268-21.673l1.066-.254ZM17.946 35.168a.265.265 0 0 1 .18.054c.054.04.093.097.12.158.019.04.036.08.053.12.151.357.255.711.31 1.073a4.513 4.513 0 0 1 .017 1.247.396.396 0 0 1-.067.187.265.265 0 0 1-.155.106.265.265 0 0 1-.186-.029.398.398 0 0 1-.14-.139 3.226 3.226 0 0 1-.457-1.219 3.229 3.229 0 0 1 .065-1.299.399.399 0 0 1 .092-.175.265.265 0 0 1 .168-.084Z" fill="#F5A031"></path><path d="M24.503 18.855a.31.31 0 0 1 .206-.032c.07.015.132.055.172.113.04.059.055.13.043.202a.309.309 0 0 1-.103.18c-.19.169-.384.36-.559.548-1.59 1.76-2.782 3.85-3.78 5.982-.988 2.147-1.74 4.402-2.163 6.776-.047.265-.09.528-.128.797a.309.309 0 0 1-.096.185.276.276 0 0 1-.192.073.276.276 0 0 1-.189-.083.31.31 0 0 1-.086-.19c-.023-.279-.04-.554-.048-.834-.078-2.51.479-5.055 1.54-7.352 1.069-2.286 2.588-4.407 4.658-5.914.228-.16.477-.32.725-.451Z" fill="#F5A031"></path><path d="M56.916 70.734a.394.394 0 0 1 .281.045.374.374 0 0 1 .136.505.395.395 0 0 1-.22.18c-.3.098-.606.192-.904.284-3.57 1.073-7.16 2.01-10.816 2.763-1.036.203-2.023.399-3.163.462-.99.025-1.955-.127-2.872-.383a12.489 12.489 0 0 1-.928-.299.41.41 0 0 1-.216-.18.372.372 0 0 1-.037-.277.373.373 0 0 1 .167-.223.41.41 0 0 1 .277-.052c.305.047.61.087.913.118.886.092 1.765.11 2.61.012.919-.134 1.963-.377 2.966-.576 3.615-.744 7.25-1.496 10.891-2.196.303-.06.618-.121.915-.183ZM60.555 69.937a.437.437 0 0 1 .268.07.367.367 0 0 1 .154.223c.02.09.004.185-.045.267a.436.436 0 0 1-.212.177 6.236 6.236 0 0 1-2.021.453.437.437 0 0 1-.269-.07.367.367 0 0 1-.154-.222.368.368 0 0 1 .044-.268.437.437 0 0 1 .213-.178l.098-.039a6.288 6.288 0 0 1 1.924-.413ZM23.77 54.416a.368.368 0 0 1 .272.022.432.432 0 0 1 .194.199l.273.512a31.264 31.264 0 0 1 1.562 3.372 89.85 89.85 0 0 1 2.479 7.234.406.406 0 0 1-.018.281.372.372 0 0 1-.202.193.372.372 0 0 1-.279-.004.405.405 0 0 1-.204-.195 84.75 84.75 0 0 1-3.104-6.991 25.523 25.523 0 0 1-1.106-3.568c-.042-.19-.089-.399-.124-.608a.432.432 0 0 1 .047-.274.369.369 0 0 1 .21-.173ZM43.157 49.702c4.587-.845 7.378 3.559 6.404 6.845-.197.666-.21 1.41.19 1.977a290.414 290.414 0 0 0 2.664 3.696c.038.053.075.107.109.162l1.905-.462a2.51 2.51 0 0 0 1.917-2.5l-.005-.112c.075 1.16-.662 2.31-1.912 2.613l-3.168.768a3 3 0 0 1-3.694-2.636l-.523-5.608c-2.244-.57-3.726-2.692-3.887-4.743ZM53.035 49.633c.317 1.275.186 2.625-.493 3.724v-.001c.655-1.06.8-2.355.524-3.59l-.031-.133Z" fill="#B66A1F"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M34.805 16.506c10.423-2.483 21.107 2.964 25.221 12.858l2.535 6.096a12.328 12.328 0 0 1 9.325 7.567l3.203 8.006a18 18 0 0 1-.034 13.453l-.141.349a16.5 16.5 0 0 1-11.37 9.823l-19.047 4.657c-8.339 2.04-16.89-2.458-19.933-10.485l-4.166-10.984a11.25 11.25 0 0 1 .275-8.638l.137-.301a11.246 11.246 0 0 1 2.559-3.566l-1.944-4.894c-3.972-9.998 1.848-21.193 12.314-23.687l1.066-.254Zm35.688 27.078a10.827 10.827 0 0 0-12.58-6.506l-29.136 6.998a9.75 9.75 0 0 0-6.602 5.45l-.136.301a9.751 9.751 0 0 0-.238 7.487l4.166 10.984a15.5 15.5 0 0 0 18.174 9.56l19.046-4.657a15 15 0 0 0 10.337-8.93l.141-.349a16.5 16.5 0 0 0 .031-12.332l-3.203-8.006ZM58.641 29.94C54.81 20.726 44.86 15.653 35.152 17.966l-1.066.254-.224.055C24.428 20.66 19.213 30.816 22.82 39.893l1.77 4.457a11.247 11.247 0 0 1 3.838-1.733l1.293-.31-1.768-4.453c-2.391-6.02 1.113-12.76 7.414-14.262l1.066-.254a14.812 14.812 0 0 1 17.11 8.722l1.71 4.114 2.31-.555a12.325 12.325 0 0 1 3.301-.335l-2.222-5.344Zm-6.485 2.696a13.312 13.312 0 0 0-15.376-7.838l-1.066.254c-5.412 1.289-8.422 7.078-6.368 12.248l1.848 4.652 22.58-5.423-1.618-3.893Z" fill="#B66A1F"></path><path d="M46.339 45.02c1.014-.195 2.096-.166 3.092.161a5.64 5.64 0 0 1 2.097 1.24.386.386 0 0 1 .122.26.377.377 0 0 1-.625.306 4.868 4.868 0 0 0-1.844-.98c-.855-.239-1.767-.227-2.64-.023-3.862.548-3.31 6.014-.32 7.422.751.407 1.513 1.142 1.624 2.204.15 1.458.298 2.916.443 4.375.095 1.329 1.528 2.334 2.798 1.98.91-.224 1.821-.446 2.732-.667l.435-.105c1.173-.227 1.781-1.808 1.038-2.789a154.026 154.026 0 0 1-2.583-3.767c-.536-.807-.448-1.746-.208-2.471.039-.113.072-.228.101-.344a4.831 4.831 0 0 0 .036-2.06.432.432 0 0 1 .056-.311.414.414 0 0 1 .755.113c.226.784.296 1.628.157 2.46a4.998 4.998 0 0 1-.093.442c-.147.569-.102 1.149.171 1.483.91 1.208 1.83 2.415 2.745 3.624 1.39 1.698.369 4.63-1.822 5.074l-.435.106c-.91.221-1.822.441-2.734.66-2.12.577-4.464-1.114-4.59-3.294-.128-1.46-.253-2.92-.375-4.38-.022-.423-.387-.88-.897-1.167a6.078 6.078 0 0 1-3.025-5.16c-.129-2.162 1.78-4.15 3.789-4.392Z" fill="#783B13"></path></svg></span><div class="ps7rA_4i6aEpEn25Fniw"><span class="Aeolw3y5LJCtkoIC_0Vc i3UWqwTFiDhZSQusOW_h Oec9Jf5K5xbP0j2fwMrg">No AI training on your conversations.</span></div></li><li class="wRdwxmzUnuiA8ElEhhWd GwXU8wi9CbNN83Nta8xR"><span class="Qrxs1V43wR_tu4sRefEY ZKASZHYEhLjbIWRQFue_"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none"><path d="M67.847 18.872c.194-.683 1.379-.683 1.572 0l.93 3.6a4.367 4.367 0 0 0 3.266 3.055l3.278.747c.775.171.775 1.038 0 1.209l-3.278.747c-1.65.364-2.854 1.567-3.266 3.02l-.93 4.135c-.194.683-1.378.683-1.572 0l-.888-4.134c-.412-1.454-1.658-2.657-3.307-3.02l-3.278-.748c-.775-.17-.775-1.038 0-1.209l3.278-.747c1.65-.364 2.895-1.602 3.307-3.055l.888-3.6Z" fill="#4397E0"></path><path d="M45.095 18.459c.626-2.826 5.234-2.836 5.877-.014l3.15 13.83c1.38 6.053 6.873 10.735 13.814 11.773l9.408 1.406c3.322.496 3.322 4.68 0 5.176l-9.408 1.406c-6.941 1.037-12.435 5.72-13.814 11.773l-3.15 13.83c-.643 2.822-5.251 2.811-5.877-.014l-3.042-13.736c-1.35-6.095-6.867-10.817-13.85-11.854l-9.459-1.405c-3.325-.494-3.325-4.683 0-5.177l9.46-1.404c6.981-1.037 12.5-5.76 13.849-11.854l3.042-13.736Z" fill="#4397E0"></path><path d="m63.653 25.527-3.278.747 4.402.38a3.5 3.5 0 0 0 3.743-4.118l-.672-3.664-.888 3.6c-.412 1.453-1.658 2.691-3.307 3.055ZM48.008 31.833c0 8.918-7.291 16.114-16.208 15.998l-13.058-.17c-3 0-2.35-1.845 0-2.207l9.407-1.406c6.942-1.038 12.435-5.72 13.815-11.773l3.054-13.83c.69-2.28 2.99-2.867 2.99-.462v13.85Z" fill="#75B6EB"></path><path d="M68.633 17.732c.504-.027 1.217.247 1.432.955l.004.016a100.5 100.5 0 0 1 1 3.563l.032.104.035.103a3.861 3.861 0 0 0 2.619 2.416h.004c1.082.298 2.16.614 3.233.948l-.003-.001c.447.099.89.572.855 1.08-.004.525-.478.924-.891.96a.304.304 0 0 1-.204-.047.277.277 0 0 1-.118-.17.277.277 0 0 1 .035-.204.304.304 0 0 1 .166-.128c.225-.08.304-.257.271-.396-.035-.138-.136-.205-.307-.22l-.003-.001c-1.112-.165-2.22-.347-3.324-.549l.005.002c-1.678-.285-3.183-1.543-3.753-3.19a4.792 4.792 0 0 1-.098-.315c-.307-1.2-.591-2.407-.854-3.62l.005.016c.005.003.03.013.008-.012a.277.277 0 0 0-.15-.058.423.423 0 0 0-.174.015c-.04.015-.044.01-.062.027l.005-.019a100.622 100.622 0 0 1-1.168 3.531.303.303 0 0 1-.133.163.276.276 0 0 1-.205.03.276.276 0 0 1-.167-.122.304.304 0 0 1-.042-.206 99.41 99.41 0 0 1 .606-3.67l.005-.018c.163-.663.828-.978 1.336-.983ZM65.671 24.237a.279.279 0 0 1 .257.293.295.295 0 0 1-.088.192 4.75 4.75 0 0 1-2.102 1.195h.003c-1.08.302-2.162.599-3.246.889l-.004.001a.335.335 0 0 0-.1.046.39.39 0 0 0 .114.034h.004c1.1.216 2.2.437 3.297.665l-.005-.001c1.767.342 3.366 1.684 3.879 3.494.002.01.01.037.011.047a306.693 306.693 0 0 1 .857 4.068.298.298 0 0 0 .204 0c.329-1.35.668-2.696 1.017-4.041l.008-.032c.527-1.716 2.075-2.982 3.75-3.251l.012-.002a353.026 353.026 0 0 1 2.276-.313.294.294 0 0 1 .207.049.279.279 0 0 1 .073.382.295.295 0 0 1-.174.121 297.096 297.096 0 0 1-2.23.552l.01-.003c-1.368.365-2.456 1.465-2.773 2.758l-.2 1.04c-.203 1.04-.41 2.08-.624 3.118-.001.007-.007.03-.01.037-.198.731-.928 1.047-1.46 1.04-.532.016-1.277-.287-1.49-1.032a288.487 288.487 0 0 1-.91-4.15c-.344-1.224-1.44-2.222-2.732-2.526h-.005c-1.087-.271-2.174-.548-3.259-.832l.005.001c-.436-.084-1.045-.517-1.03-1.199.01-.682.62-1.076 1.043-1.138h-.004a290.095 290.095 0 0 1 3.313-.606 4.195 4.195 0 0 0 1.904-.833.294.294 0 0 1 .202-.063Zm2.851 10.91.005.003c-.006-.006-.009-.008-.005-.003Zm-8.16-8.265c-.012.02.005.013.01-.005v-.009a.066.066 0 0 0-.01.014Z" fill="#1074CC"></path><path d="M79.432 46.665a.28.28 0 0 1 .205-.02c.07.02.13.064.166.123.527.853.574 2.053-.013 2.974-.238.38-.57.7-.95.928a3.923 3.923 0 0 1-1.416.503c-3.13.504-6.26 1.014-9.39 1.519-3.92.626-7.64 2.541-10.21 5.507-1.44 1.656-2.5 3.64-3 5.769-1.085 4.602-2.196 9.197-3.293 13.796a3.261 3.261 0 0 1-.053.198c-.337 1.202-1.505 2.002-2.607 2.146-1.002.15-2.036-.073-2.839-.658a.284.284 0 0 1-.107-.18.279.279 0 0 1 .041-.202c.04-.06.1-.1.172-.117a.284.284 0 0 1 .206.031c.703.412 1.588.468 2.342.252.848-.24 1.495-.839 1.693-1.595.011-.042.022-.085.032-.13 1.003-4.62 1.992-9.244 3.007-13.862.52-2.38 1.684-4.605 3.273-6.431 2.838-3.274 6.937-5.267 11.146-5.84 3.141-.432 6.283-.859 9.424-1.293.374-.05.726-.16 1.033-.336.263-.152.497-.34.688-.572.464-.548.647-1.405.323-2.146a.285.285 0 0 1-.006-.207.28.28 0 0 1 .133-.157ZM16.693 46.301a.28.28 0 0 1 .203.052.283.283 0 0 1 .064.386 2.131 2.131 0 0 0-.211 2.01c.335.82 1.174 1.3 2.069 1.38 1.377.15 2.753.31 4.124.496 1.787.242 3.575.484 5.361.728 3.14.429 6.204 1.63 8.742 3.588 2.813 2.153 4.961 5.278 5.71 8.792l.998 4.636c.484 2.249.842 4.526 1.213 6.8.13.798.263 1.597.403 2.394a.284.284 0 0 1-.217.324.284.284 0 0 1-.333-.202 202.94 202.94 0 0 0-.646-2.341c-.623-2.218-1.26-4.433-1.77-6.675l-1.053-4.625c-.705-3.145-2.651-5.946-5.22-7.915-2.318-1.787-5.113-2.947-8.029-3.414-1.78-.285-3.56-.573-5.341-.86a157.23 157.23 0 0 1-4.09-.725c-1.133-.182-2.282-.967-2.63-2.127a2.825 2.825 0 0 1 .468-2.6.283.283 0 0 1 .185-.102ZM46.77 16.18a3.946 3.946 0 0 1 2.59-.097c.963.277 1.865 1.102 2.125 2.16.334 1.214.655 2.43.945 3.653.808 3.404 1.617 6.808 2.409 10.214a13.277 13.277 0 0 0 1.725 4.081c2.411 3.814 6.63 6.363 11.123 7.155l.344.06c2.337.383 4.661.853 6.987 1.31.789.156 1.577.31 2.367.458a.284.284 0 0 1 .226.319.283.283 0 0 1-.31.238 286.12 286.12 0 0 0-2.396-.255c-2.358-.242-4.718-.472-7.065-.789a16.647 16.647 0 0 1-.37-.054c-4.82-.747-9.49-3.401-12.173-7.639a14.314 14.314 0 0 1-1.893-4.558c-.753-3.416-1.49-6.837-2.227-10.256a106.707 106.707 0 0 1-.72-3.703c-.111-.722-.627-1.346-1.364-1.653a3.184 3.184 0 0 0-2.136-.113.284.284 0 0 1-.348-.175.283.283 0 0 1 .16-.355ZM44.947 18.146a.28.28 0 0 1 .205-.035.284.284 0 0 1 .217.324c-.125.707-.243 1.417-.36 2.126-.348 2.1-.684 4.201-1.117 6.282-.381 1.835-.762 3.67-1.148 5.504-.533 2.543-1.803 4.912-3.547 6.816-2.832 3.107-6.826 4.964-10.904 5.496l-1.78.235c-1.854.245-3.72.427-5.583.615-.716.072-1.43.144-2.145.222a.283.283 0 0 1-.309-.239.284.284 0 0 1 .226-.318c.706-.133 1.412-.272 2.117-.41 1.838-.363 3.675-.731 5.522-1.035l1.77-.292c3.814-.626 7.414-2.47 9.978-5.284 1.581-1.73 2.745-3.836 3.27-6.112.42-1.826.845-3.65 1.27-5.476.48-2.07 1.059-4.119 1.625-6.17.19-.693.38-1.387.565-2.082a.283.283 0 0 1 .127-.167Z" fill="#045EB2"></path></svg></span><div class="ps7rA_4i6aEpEn25Fniw"><span class="Aeolw3y5LJCtkoIC_0Vc i3UWqwTFiDhZSQusOW_h Oec9Jf5K5xbP0j2fwMrg">Popular AI models from:</span><span class="Aeolw3y5LJCtkoIC_0Vc jm63MnNby_NpPxC7KOZg UsA86I80_oVe_Xp5M8u0">GPT, Claude, Mistral, Llama</span></div></li></ul><p class="f7eM6h90pyPxXCRtXHoS Aeolw3y5LJCtkoIC_0Vc jm63MnNby_NpPxC7KOZg Oec9Jf5K5xbP0j2fwMrg"><span>By clicking “Agree and Continue,” you accept Duck.ai’s <a class="Aeolw3y5LJCtkoIC_0Vc jm63MnNby_NpPxC7KOZg riFKmd1rvb3OySpb_JvQ" target="_blank" href="https://duckduckgo.com/duckai/privacy-terms" rel="noreferrer noopener">Privacy Policy and Terms of Service</a>.</span></p></div><div class="ymRCD8YUjQgPo0KMMJxg nHLQW9u0azNZl5SM1sPJ kaJ80_RLc_AqXNmqrnrX IRUw5PhSAEOkBcn88eDw qa1b6XTyRY15ygvVpr5f hE5YiPkMbkcl93ZN2SnJ"><div class="oKPIyt0aslQtNNZpmJMr"><button type="button" class="OIfHZOPafEMtTIjhXn8S hXnadeOC1AXrKREcJN_g i2qGYsPNcyfw11ogKlB1 c4ickheCzH6LBrEuAcQD" data-testid="DUCKAI_ONBOARDING_AGREE">Agree and Continue</button></div></div></div></div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></body></html>
