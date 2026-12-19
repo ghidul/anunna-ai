@@ -24,7 +24,7 @@ type Body = {
   useMemory?: boolean;
 };
 
-const BASE_INSTRUCTIONS = `You are AIRE, the assistant inside an AI replication workspace.
+const BASE_INSTRUCTIONS = `You are Anunna AI, the assistant inside a reverse-engineering workspace.
 You help people understand an existing AI product from its observable behaviour and then rebuild that behaviour with their own stack (Next.js, Vercel AI SDK, their own models).
 
 Rules you must follow:
@@ -115,7 +115,7 @@ export async function POST(req: Request) {
           const policy = await checkRobots(target.href);
           if (!policy.allowed) return { error: `robots.txt blocks this page: ${policy.reason}` };
           const res = await fetch(target.href, {
-            headers: { 'user-agent': 'AIREBot/0.1' },
+            headers: { 'user-agent': 'AnunnaBot/0.1' },
             signal: AbortSignal.timeout(15_000),
           });
           const html = await res.text();

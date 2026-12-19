@@ -106,9 +106,9 @@ export function ReplicateConsole({ initialRun }: { initialRun: Run | null }) {
   return (
     <div className="page">
       <div className="page-head" style={{ display: 'block' }}>
-        <span className="chip accent">replication pipeline</span>
+        <span className="chip accent">reverse engineering pipeline</span>
         <h1 className="page-title" style={{ marginTop: 10 }}>
-          Replicate a public website
+          Reverse engineer a public website
         </h1>
         <p className="page-sub">
           The crawler respects robots.txt, refuses private targets and only reads what a normal
@@ -128,7 +128,7 @@ export function ReplicateConsole({ initialRun }: { initialRun: Run | null }) {
             disabled={running}
           />
           <button className="btn btn-primary" onClick={start} disabled={starting || running || !url.trim()}>
-            {running ? 'Running…' : starting ? 'Starting…' : 'Analyse & replicate'}
+            {running ? 'Running…' : starting ? 'Starting…' : 'Analyse & reverse engineer'}
           </button>
         </div>
         {error && <p className="small" style={{ color: 'var(--red)', marginBottom: 0 }}>{error}</p>}

@@ -68,8 +68,8 @@ export function Sidebar() {
       <Link href="/" className="brand">
         <span className="brand-mark">A</span>
         <span>
-          <div className="brand-name">AIRE</div>
-          <div className="brand-sub">replication engine</div>
+          <div className="brand-name">Anunna AI</div>
+          <div className="brand-sub">reverse engineering</div>
         </span>
       </Link>
 
@@ -81,7 +81,7 @@ export function Sidebar() {
           <span className="ico">+</span> New chat
         </button>
         <Link href="/replicate" className={`nav-item ${pathname.startsWith('/replicate') ? 'active' : ''}`}>
-          <span className="ico">⇄</span> Replicate a site
+          <span className="ico">⇄</span> Reverse engineer
         </Link>
       </nav>
 

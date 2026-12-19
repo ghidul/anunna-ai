@@ -61,7 +61,8 @@ export type DB = {
   settings: Settings;
 };
 
-export const DATA_DIR = process.env.AIRE_DATA_DIR || path.join(process.cwd(), 'data');
+export const DATA_DIR =
+  process.env.ANUNNA_DATA_DIR || process.env.AIRE_DATA_DIR || path.join(process.cwd(), 'data');
 export const RUNS_DIR = path.join(DATA_DIR, 'runs');
 export const UPLOADS_DIR = path.join(DATA_DIR, 'uploads');
 

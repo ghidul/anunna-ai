@@ -6,7 +6,7 @@ from pathlib import Path
 from playwright.sync_api import Browser, Page, Playwright
 
 CHROMIUM_PATH = os.environ.get("CHROMIUM_PATH", "/usr/bin/chromium")
-USER_AGENT = os.environ.get("AIRE_USER_AGENT", "AIREBot/0.1 (+replication-engine)")
+USER_AGENT = os.environ.get("AIRE_USER_AGENT", "AnunnaBot/0.1 (+reverse-engineering)")
 VIEWPORT = {"width": 1440, "height": 900}
 MOBILE = {"width": 390, "height": 844}
 

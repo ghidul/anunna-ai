@@ -1,6 +1,6 @@
-# AIRE — AI Replication Engine
+# Anunna AI — reverse engineering engine
 
-Give AIRE a public URL. It loads the page in a real browser, extracts the design
+Give Anunna AI a public URL. It loads the page in a real browser, extracts the design
 system, the section structure and the AI surface, generates a self-contained
 replica, then tests that replica in a browser. The same workspace holds a chat
 client with tools, long-term memory and document upload, so the replica can be
@@ -99,7 +99,7 @@ into the system prompt.
 | --- | --- | --- |
 | `PORT` | `12000` | dev/start port |
 | `CHROMIUM_PATH` | `/usr/bin/chromium` | browser used by capture and tests |
-| `AIRE_DEV_ORIGINS` | – | extra comma-separated hosts allowed in dev |
+| `Anunna AI_DEV_ORIGINS` | – | extra comma-separated hosts allowed in dev |
 | `OPENAI_API_KEY` / `ANTHROPIC_API_KEY` / `OPENROUTER_API_KEY` / `OLLAMA_BASE_URL` | – | fallback credentials when none are stored in the UI |
 
 ## Data

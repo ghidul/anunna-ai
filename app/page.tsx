@@ -26,23 +26,30 @@ export default async function Overview() {
   return (
     <div className="page">
       <div className="page-head" style={{ display: 'block', marginBottom: 26 }}>
-        <span className="chip accent">AI replication engine</span>
+        <span className="chip accent">Anunna AI · reverse engineering</span>
         <h1 className="page-title" style={{ fontSize: 30, marginTop: 12 }}>
-          Understand a public AI product, rebuild the behaviour.
+          Reverse engineering for AI products.
         </h1>
         <p className="page-sub">
-          Give the engine a URL. It crawls the page, extracts design tokens and section structure,
-          maps the AI surface, generates a working replica with your own model wiring, and verifies
+          Give Anunna AI a URL. It crawls the page, extracts design tokens and section structure,
+          maps the AI surface, generates a working replica under your own brand, and verifies
           the result in a browser. It replicates observable behaviour — not proprietary code,
           weights or private endpoints.
         </p>
         <div className="row" style={{ marginTop: 18 }}>
           <Link className="btn btn-primary" href="/replicate">
-            Replicate a website
+            Reverse engineer a website
           </Link>
           <Link className="btn" href="/chat">
             Open chat workspace
           </Link>
+        </div>
+        <div className="row" style={{ marginTop: 14, gap: 8, flexWrap: 'wrap' }}>
+          {['design tokens', 'section spec', 'AI surface map', 'replica.html', 'browser test report'].map((item) => (
+            <span key={item} className="chip">
+              {item}
+            </span>
+          ))}
         </div>
       </div>
 

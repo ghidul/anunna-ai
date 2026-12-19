@@ -1,4 +1,4 @@
-# AI-REPLICATION-ENGINE
+# Anunna AI — reverse engineering engine
 
 Analyse a public AI product or website, describe what is observable, then rebuild
 that behaviour with your own models. The package ships a Python engine (crawler,

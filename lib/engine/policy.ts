@@ -1,7 +1,7 @@
 import dns from 'node:dns/promises';
 import net from 'node:net';
 
-export const USER_AGENT = 'AIREBot/0.1 (+replication-engine; respects robots.txt)';
+export const USER_AGENT = 'AnunnaBot/0.1 (+reverse-engineering; respects robots.txt)';
 
 export type PolicyResult = { allowed: boolean; reason: string; crawlDelayMs: number };
 

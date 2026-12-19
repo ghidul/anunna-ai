@@ -3,9 +3,9 @@ import './globals.css';
 import { Sidebar } from '@/components/Sidebar';
 
 export const metadata: Metadata = {
-  title: 'AIRE — AI Replication Engine',
+  title: 'Anunna AI — Reverse engineering for AI products',
   description:
-    'Analyse a public AI product, extract its observable behaviour, rebuild it with your own models and test the result.',
+    'Anunna AI analyses a public AI product, extracts its observable behaviour, rebuilds it under your own brand and tests the result in a real browser.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
