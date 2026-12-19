@@ -24,7 +24,14 @@ export function SettingsDialog({
   onClose: () => void;
   onSaved: () => void;
 }) {
-  const [provider, setProvider] = useState(settings.provider === 'none' ? 'openai' : settings.provider);
+  const activeId = activeLabel?.split('/')[0];
+  const initial =
+    settings.provider !== 'none'
+      ? settings.provider
+      : activeId && providers.some((p) => p.id === activeId)
+        ? activeId
+        : 'openai';
+  const [provider, setProvider] = useState(initial);
   const [model, setModel] = useState(settings.model);
   const [apiKey, setApiKey] = useState('');
   const [baseURL, setBaseURL] = useState(settings.baseURL);
@@ -78,7 +85,7 @@ export function SettingsDialog({
               {providers.map((p) => (
                 <option key={p.id} value={p.id}>
                   {p.label}
-                  {p.keyless ? ' · fără cheie' : p.ready ? ' · gata' : ' · cere cheie'}
+                  {p.keyless ? ' · keyless' : p.ready ? ' · ready' : ' · needs key'}
                 </option>
               ))}
             </select>
