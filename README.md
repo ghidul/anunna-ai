@@ -1,5 +1,11 @@
 # Anunna AI — reverse engineering engine
 
+**Live:** https://anunna-ai.onrender.com · **Android:** https://anunna-ai.onrender.com/api/apk
+
+The Render free instance sleeps after ~15 minutes idle, so the first request
+can take ~30 seconds. It has no persistent disk: conversations and runs reset
+on every deploy.
+
 Give Anunna AI a public URL. It loads the page in a real browser, extracts the design
 system, the section structure and the AI surface, generates a self-contained
 replica, then tests that replica in a browser. The same workspace holds a chat
