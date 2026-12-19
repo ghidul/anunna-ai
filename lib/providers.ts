@@ -17,7 +17,7 @@ type ProviderMeta = {
 export const PROVIDERS: Record<Exclude<ProviderId, 'none'>, ProviderMeta> = {
   openai: {
     label: 'OpenAI',
-    models: ['gpt-4.1', 'gpt-4.1-mini', 'gpt-4o', 'gpt-4o-mini'],
+    models: ['gpt-6.3-astra', 'gpt-6.2-astra', 'gpt-4.1', 'gpt-4.1-mini', 'gpt-4o'],
     envKey: 'OPENAI_API_KEY',
     hint: 'Platform key from platform.openai.com',
   },
