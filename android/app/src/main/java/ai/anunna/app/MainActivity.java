@@ -52,7 +52,7 @@ public class MainActivity extends Activity {
         header.setPadding(dp(12), dp(4), dp(4), dp(4));
 
         TextView title = new TextView(this);
-        title.setText("Anunna AI  ·  1.1");
+        title.setText("Anunna AI  ·  1.2");
         title.setTextColor(Color.parseColor("#f2f2f7"));
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         title.setTypeface(Typeface.DEFAULT_BOLD);
@@ -100,7 +100,7 @@ public class MainActivity extends Activity {
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
         s.setMediaPlaybackRequiresUserGesture(false);
-        s.setUserAgentString(s.getUserAgentString() + " AnunnaApp/1.1");
+        s.setUserAgentString(s.getUserAgentString() + " AnunnaApp/1.2");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -151,11 +151,30 @@ public class MainActivity extends Activity {
             }
         });
 
-        if (prefs().getString(KEY_URL, "").isEmpty()) {
-            askServer();
-        } else {
-            open(serverUrl());
+        open(serverUrl());
+        handleIncoming(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleIncoming(intent);
+    }
+
+    private void handleIncoming(Intent intent) {
+        Uri data = intent != null ? intent.getData() : null;
+        String raw = data != null ? data.toString() : null;
+        if (raw == null && intent != null) raw = intent.getStringExtra(Intent.EXTRA_TEXT);
+        if (raw == null) return;
+        String candidate = raw.trim();
+        if (!candidate.startsWith("http")) {
+            int start = candidate.indexOf("http");
+            if (start < 0) return;
+            candidate = candidate.substring(start).trim();
         }
+        prefs().edit().putString(KEY_URL, candidate).apply();
+        open(candidate);
     }
 
     private int dp(int value) {
