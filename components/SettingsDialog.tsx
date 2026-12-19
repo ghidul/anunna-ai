@@ -2,15 +2,24 @@
 
 import { useState } from 'react';
 
-type ProviderInfo = { id: string; label: string; models: string[]; hint: string };
+type ProviderInfo = {
+  id: string;
+  label: string;
+  models: string[];
+  hint: string;
+  ready?: boolean;
+  keyless?: boolean;
+};
 
 export function SettingsDialog({
   providers,
   settings,
+  activeLabel,
   onClose,
   onSaved,
 }: {
   providers: ProviderInfo[];
+  activeLabel?: string;
   settings: { provider: string; model: string; baseURL: string; hasKey: boolean; keyPreview: string };
   onClose: () => void;
   onSaved: () => void;
@@ -44,6 +53,10 @@ export function SettingsDialog({
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal" onClick={(e) => e.stopPropagation()}>
         <h2>Model provider</h2>
+        <p className="modal-sub" style={{ color: 'var(--ok, #6ee7a8)' }}>
+          Active now: <strong>{activeLabel || 'no model'}</strong>
+          {settings.provider === 'none' ? ' — chosen automatically' : ''}
+        </p>
         <p className="modal-sub">
           Keys are stored server-side in <span className="mono">data/db.json</span> and never sent to
           the browser again. Environment variables win when no key is stored.
@@ -65,6 +78,7 @@ export function SettingsDialog({
               {providers.map((p) => (
                 <option key={p.id} value={p.id}>
                   {p.label}
+                  {p.keyless ? ' · fără cheie' : p.ready ? ' · gata' : ' · cere cheie'}
                 </option>
               ))}
             </select>

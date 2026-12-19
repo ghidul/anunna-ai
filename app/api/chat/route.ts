@@ -10,7 +10,7 @@ import {
 } from 'ai';
 import { z } from 'zod';
 import { getSettings } from '@/lib/store';
-import { resolveModel } from '@/lib/providers';
+import { pickModel, resolveModelChain } from '@/lib/providers';
 import { memoryBlock, searchMemory, addFact, ingestExchange } from '@/lib/memory';
 import { getFile, summarizeFiles } from '@/lib/files';
 import { startReplication } from '@/lib/engine/run';
@@ -106,7 +106,7 @@ export async function POST(req: Request) {
   const useMemory = body.useMemory !== false;
 
   const settings = await getSettings();
-  const resolved = resolveModel(settings);
+  const resolved = await pickModel(resolveModelChain(settings));
 
   const lastUser = [...messages].reverse().find((m) => m.role === 'user');
   const query =

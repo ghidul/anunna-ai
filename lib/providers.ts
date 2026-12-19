@@ -1,7 +1,7 @@
 import { createAnthropic } from '@ai-sdk/anthropic';
 import { createOpenAI } from '@ai-sdk/openai';
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible';
-import type { LanguageModel } from 'ai';
+import { generateText, type LanguageModel } from 'ai';
 import type { Settings } from './store';
 
 export type ProviderId = Settings['provider'];
@@ -30,14 +30,19 @@ export const PROVIDERS: Record<Exclude<ProviderId, 'none'>, ProviderMeta> = {
   },
   openrouter: {
     label: 'OpenRouter',
-    models: ['anthropic/claude-sonnet-4.5', 'openai/gpt-4.1', 'google/gemini-2.5-pro'],
+    models: [
+      'google/gemma-4-31b-it:free',
+      'nvidia/nemotron-3.5-lightning:free',
+      'z-ai/glm-5.3:free',
+      'anthropic/claude-sonnet-4.5',
+    ],
     envKey: 'OPENROUTER_API_KEY',
     defaultBaseURL: 'https://openrouter.ai/api/v1',
     hint: 'One key for many models',
   },
   groq: {
     label: 'Groq',
-    models: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant', 'openai/gpt-oss-120b'],
+    models: ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'],
     envKey: 'GROQ_API_KEY',
     defaultBaseURL: 'https://api.groq.com/openai/v1',
     hint: 'Fast inference, OpenAI-compatible',
@@ -75,7 +80,7 @@ export const PROVIDERS: Record<Exclude<ProviderId, 'none'>, ProviderMeta> = {
     models: ['openai/gpt-4o-mini', 'openai/gpt-4o', 'meta/Llama-3.3-70B-Instruct', 'deepseek/DeepSeek-V3-0324'],
     envKey: 'GITHUB_TOKEN',
     defaultBaseURL: 'https://models.github.ai/inference',
-    hint: 'Free with a GitHub account — uses your GITHUB_TOKEN, no new key',
+    hint: 'Free with a GitHub token that has models:read — no new signup',
   },
   kilo: {
     label: 'Kilo AI Gateway (keyless)',
@@ -149,6 +154,68 @@ export function resolveModel(settings: Settings): ResolvedModel | null {
   } catch {
     return null;
   }
+}
+
+export function resolveModelChain(settings: Settings): ResolvedModel[] {
+  const configured = settings.provider;
+  const order: RealProvider[] = [];
+
+  if (configured && configured !== 'none') order.push(configured);
+  for (const provider of ENV_ORDER) {
+    if (!order.includes(provider) && process.env[PROVIDERS[provider].envKey]) {
+      order.push(provider);
+    }
+  }
+  for (const provider of KEYLESS) {
+    if (!order.includes(provider)) order.push(provider);
+  }
+
+  const chain: ResolvedModel[] = [];
+  for (const provider of order) {
+    const own = provider === configured;
+    const resolved = resolveModel({
+      ...settings,
+      provider,
+      model: own ? settings.model : '',
+      baseURL: own ? settings.baseURL : '',
+      apiKey: own ? settings.apiKey : '',
+    });
+    if (resolved && !chain.some((c) => c.label === resolved.label)) chain.push(resolved);
+  }
+  return chain;
+}
+
+const health = new Map<string, { ok: boolean; at: number }>();
+const HEALTH_TTL = 5 * 60_000;
+let lastGood: ResolvedModel | null = null;
+
+export async function pickModel(chain: ResolvedModel[]): Promise<ResolvedModel | null> {
+  if (!chain.length) return null;
+  const now = Date.now();
+  const fresh = chain.filter((c) => {
+    const entry = health.get(c.label);
+    return !entry || entry.ok || now - entry.at > HEALTH_TTL;
+  });
+  const candidates = fresh.length ? fresh : chain;
+
+  for (const candidate of candidates) {
+    const entry = health.get(candidate.label);
+    if (entry?.ok && now - entry.at < HEALTH_TTL) return candidate;
+    try {
+      await generateText({
+        model: candidate.model,
+        prompt: 'ping',
+        maxOutputTokens: 1,
+        abortSignal: AbortSignal.timeout(20_000),
+      });
+      health.set(candidate.label, { ok: true, at: Date.now() });
+      lastGood = candidate;
+      return candidate;
+    } catch {
+      health.set(candidate.label, { ok: false, at: Date.now() });
+    }
+  }
+  return lastGood ?? candidates[0];
 }
 
 export function publicSettings(settings: Settings) {

@@ -27,6 +27,8 @@ export default async function ChatPage({ params }: { params: Promise<{ id: strin
         label: meta.label,
         models: meta.models,
         hint: meta.hint,
+        ready: Boolean(process.env[meta.envKey]),
+        keyless: meta.envKey === 'KILO_API_KEY' || key === 'ollama',
       }))}
       settings={publicSettings(settings)}
       memoryFacts={facts.map((f) => ({ id: f.id, text: f.text, tags: f.tags, createdAt: f.createdAt }))}

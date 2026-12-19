@@ -10,7 +10,14 @@ import { MemoryPanel } from './MemoryPanel';
 type AnyPart = { type: string } & Record<string, any>;
 type LooseMessage = { id: string; role: string; parts: AnyPart[] };
 
-type ProviderInfo = { id: string; label: string; models: string[]; hint: string };
+type ProviderInfo = {
+  id: string;
+  label: string;
+  models: string[];
+  hint: string;
+  ready?: boolean;
+  keyless?: boolean;
+};
 
 type Props = {
   conversation: { id: string; title: string; messages: { id: string; role: string; parts: unknown[]; createdAt: string }[] };
@@ -303,6 +310,7 @@ export function ChatWorkspace({ conversation, modelLabel, providers, settings, m
         <SettingsDialog
           providers={providers}
           settings={settings}
+          activeLabel={modelLabel}
           onClose={() => setShowSettings(false)}
           onSaved={() => {
             setToast('Provider saved');
