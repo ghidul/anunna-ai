@@ -15,6 +15,7 @@ import { memoryBlock, searchMemory, addFact, ingestExchange } from '@/lib/memory
 import { getFile, summarizeFiles } from '@/lib/files';
 import { startReplication } from '@/lib/engine/run';
 import { assertPublicTarget, checkRobots } from '@/lib/engine/policy';
+import { clientKey, rateLimit, tooMany } from '@/lib/ratelimit';
 
 export const maxDuration = 120;
 
@@ -100,6 +101,9 @@ function describeModelError(error: unknown, label: string): string {
 }
 
 export async function POST(req: Request) {
+  const limit = rateLimit(clientKey(req, 'chat'), 30, 60_000);
+  if (!limit.ok) return tooMany(limit.retryAfter);
+
   const body = (await req.json()) as Body;
   const messages = body.messages ?? [];
   const fileIds = body.fileIds ?? [];

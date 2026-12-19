@@ -3,6 +3,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import type { LanguageModel } from 'ai';
 import { RUNS_DIR } from '../store';
+import { listKeys, readJson, writeJson } from '../durable';
 import { captureSite, closeBrowser } from './capture';
 import { polishSpec } from './enrich';
 import { assertPublicTarget, checkRobots } from './policy';
@@ -32,6 +33,7 @@ export type RunRecord = {
   stages: Stage[];
   spec: SiteSpec | null;
   report: TestReport | null;
+  replicaHtml?: string;
   capture: {
     title: string;
     finalUrl: string;
@@ -55,6 +57,11 @@ const STAGE_LABELS: [string, string][] = [
 ];
 
 const inflight = new Map<string, Promise<void>>();
+const MAX_CONCURRENT = Number(process.env.ANUNNA_MAX_RUNS || 2);
+
+export function busy(): boolean {
+  return inflight.size >= MAX_CONCURRENT;
+}
 
 function runDir(id: string) {
   return path.join(RUNS_DIR, id);
@@ -66,42 +73,28 @@ function runFile(id: string) {
 
 async function writeRun(record: RunRecord) {
   record.updatedAt = new Date().toISOString();
-  await fs.mkdir(RUNS_DIR, { recursive: true });
-  await fs.writeFile(runFile(record.id), JSON.stringify(record, null, 2), 'utf8');
+  await writeJson(`run/${record.id}`, record);
 }
 
 export async function getRun(id: string): Promise<RunRecord | null> {
-  try {
-    return JSON.parse(await fs.readFile(runFile(id), 'utf8')) as RunRecord;
-  } catch {
-    return null;
-  }
+  return readJson<RunRecord>(`run/${id}`);
 }
 
 export async function listRuns(): Promise<
   Pick<RunRecord, 'id' | 'url' | 'slug' | 'status' | 'createdAt' | 'durationMs'>[]
 > {
-  await fs.mkdir(RUNS_DIR, { recursive: true });
-  const files = (await fs.readdir(RUNS_DIR)).filter((f) => f.endsWith('.json'));
-  const runs = await Promise.all(
-    files.map(async (f) => {
-      try {
-        const r = JSON.parse(await fs.readFile(path.join(RUNS_DIR, f), 'utf8')) as RunRecord;
-        return {
-          id: r.id,
-          url: r.url,
-          slug: r.slug,
-          status: r.status,
-          createdAt: r.createdAt,
-          durationMs: r.durationMs,
-        };
-      } catch {
-        return null;
-      }
-    }),
-  );
-  return runs
-    .filter((r): r is NonNullable<typeof r> => Boolean(r))
+  const keys = await listKeys('run/');
+  const records = await Promise.all(keys.map((k) => readJson<RunRecord>(k)));
+  return records
+    .filter((r): r is RunRecord => Boolean(r))
+    .map((r) => ({
+      id: r.id,
+      url: r.url,
+      slug: r.slug,
+      status: r.status,
+      createdAt: r.createdAt,
+      durationMs: r.durationMs,
+    }))
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     .slice(0, 25);
 }
@@ -208,6 +201,7 @@ async function execute(record: RunRecord, model: LanguageModel | null) {
     const renderStart = Date.now();
     const html = renderReplicaHtml(record.spec!);
     const htmlPath = path.join(dir, 'replica.html');
+    record.replicaHtml = html;
     await fs.writeFile(htmlPath, html, 'utf8');
     await fs.writeFile(path.join(dir, 'spec.json'), JSON.stringify(record.spec, null, 2), 'utf8');
     finish('render', `${(Buffer.byteLength(html) / 1024).toFixed(1)} KB standalone HTML + spec.json`);
@@ -243,6 +237,11 @@ export async function startReplication(
   url: string,
   opts: { model?: LanguageModel | null } = {},
 ): Promise<RunRecord> {
+  if (busy()) {
+    throw new Error(
+      `The crawler is busy with ${inflight.size} runs. Try again in a minute.`,
+    );
+  }
   const id = `run_${randomUUID().slice(0, 8)}`;
   const record: RunRecord = {
     id,
