@@ -85,3 +85,10 @@ uvicorn backend.main:app --port 12001        # runs on the work-2 host
   frontend service mounts the repository root.
 - Both engines must reject private targets. The Python API does it in the
   endpoint (`check_target`) and again inside `crawl()`.
+
+## Runtime (local instance)
+
+- `./serve.sh` brings up everything: Ollama on 11434, python engine on 12001, web app (production build) on 12000.
+- Local model lives at `~/ollama/bin/ollama` with `qwen2.5:1.5b`; the app is configured with provider `ollama`, base URL `http://127.0.0.1:11434/v1`.
+- The web app must be built (`npm run build`) before `next start`; `serve.sh` assumes the build exists.
+- Data: `data/db.json`, `data/runs/<id>/`, `data/uploads/`.
