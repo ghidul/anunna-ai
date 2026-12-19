@@ -76,6 +76,13 @@ export const PROVIDERS: Record<Exclude<ProviderId, 'none'>, ProviderMeta> = {
     defaultBaseURL: 'https://models.github.ai/inference',
     hint: 'Free with a GitHub account — uses your GITHUB_TOKEN, no new key',
   },
+  pollinations: {
+    label: 'Pollinations (keyless)',
+    models: ['openai-fast'],
+    envKey: 'POLLINATIONS_API_KEY',
+    defaultBaseURL: 'https://text.pollinations.ai/openai',
+    hint: 'No signup, no key — free tier allows one reply every 45 seconds',
+  },
   ollama: {
     label: 'Ollama (local)',
     models: ['llama3.2', 'qwen2.5', 'mistral'],
@@ -87,14 +94,19 @@ export const PROVIDERS: Record<Exclude<ProviderId, 'none'>, ProviderMeta> = {
 
 export type ResolvedModel = { model: LanguageModel; label: string };
 
+const KEYLESS: ProviderId[] = ['ollama', 'pollinations'];
+
 export function resolveModel(settings: Settings): ResolvedModel | null {
-  const provider = settings.provider;
-  if (!provider || provider === 'none') return null;
+  const configured = settings.provider;
+  const provider: ProviderId =
+    !configured || configured === 'none' ? 'pollinations' : configured;
   const meta = PROVIDERS[provider];
   if (!meta) return null;
 
   const apiKey =
-    settings.apiKey || process.env[meta.envKey] || (provider === 'ollama' ? 'ollama' : '');
+    (provider === configured ? settings.apiKey : '') ||
+    process.env[meta.envKey] ||
+    (KEYLESS.includes(provider) ? 'keyless' : '');
   if (!apiKey) return null;
 
   const baseURL = settings.baseURL || meta.defaultBaseURL;

@@ -4,46 +4,92 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
-import android.view.Menu;
-import android.view.MenuItem;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Button;
 import android.widget.EditText;
-import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import android.widget.TextView;
 
 public class MainActivity extends Activity {
 
     private static final String PREFS = "anunna";
     private static final String KEY_URL = "server_url";
-    private static final String DEFAULT_URL =
-            "https://work-1-yzlfcytcsdhrxdad.prod-runtime.all-hands.dev";
+    private static final String DEFAULT_URL = "https://anunna-ai.onrender.com";
     private static final int FILE_REQUEST = 41;
 
     private WebView web;
     private ProgressBar bar;
+    private TextView status;
     private ValueCallback<Uri[]> pendingFiles;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
 
-        FrameLayout root = new FrameLayout(this);
-        web = new WebView(this);
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(Color.parseColor("#0b0b12"));
+
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.HORIZONTAL);
+        header.setGravity(Gravity.CENTER_VERTICAL);
+        header.setBackgroundColor(Color.parseColor("#15151f"));
+        header.setPadding(dp(12), dp(4), dp(4), dp(4));
+
+        TextView title = new TextView(this);
+        title.setText("Anunna AI  ·  1.1");
+        title.setTextColor(Color.parseColor("#f2f2f7"));
+        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        title.setTypeface(Typeface.DEFAULT_BOLD);
+        header.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        Button server = new Button(this);
+        server.setText("Server");
+        server.setAllCaps(false);
+        server.setOnClickListener(v -> askServer());
+        header.addView(server);
+
         bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         bar.setMax(100);
 
-        root.addView(web, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        root.addView(bar, new FrameLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, 8));
+        status = new TextView(this);
+        status.setTextColor(Color.parseColor("#9aa0b4"));
+        status.setPadding(dp(14), dp(14), dp(14), dp(14));
+        status.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        status.setText("Se conectează… dacă serverul dormea, pornirea durează până la 30 de secunde.");
+        status.setOnClickListener(v -> {
+            status.setVisibility(View.GONE);
+            web.setVisibility(View.VISIBLE);
+            bar.setVisibility(View.VISIBLE);
+            web.reload();
+        });
+
+        web = new WebView(this);
+        web.setBackgroundColor(Color.parseColor("#0b0b12"));
+
+        root.addView(header, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        root.addView(bar, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(3)));
+        root.addView(status, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        root.addView(web, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
         setContentView(root);
 
         WebSettings s = web.getSettings();
@@ -51,8 +97,10 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
         s.setAllowFileAccess(false);
+        s.setLoadWithOverviewMode(true);
+        s.setUseWideViewPort(true);
         s.setMediaPlaybackRequiresUserGesture(false);
-        s.setUserAgentString(s.getUserAgentString() + " AnunnaApp/1.0");
+        s.setUserAgentString(s.getUserAgentString() + " AnunnaApp/1.1");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -66,15 +114,23 @@ public class MainActivity extends Activity {
 
             @Override
             public void onPageFinished(WebView view, String url) {
-                bar.setVisibility(ProgressBar.GONE);
+                bar.setVisibility(View.GONE);
+                status.setVisibility(View.GONE);
+                web.setVisibility(View.VISIBLE);
+            }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                if (request != null && !request.isForMainFrame()) return;
+                showFailure(error != null ? String.valueOf(error.getDescription()) : "eroare de rețea");
             }
         });
 
         web.setWebChromeClient(new WebChromeClient() {
             @Override
             public void onProgressChanged(WebView view, int progress) {
-                bar.setVisibility(progress < 100 ? ProgressBar.VISIBLE : ProgressBar.GONE);
                 bar.setProgress(progress);
+                if (progress >= 100) bar.setVisibility(View.GONE);
             }
 
             @Override
@@ -95,11 +151,15 @@ public class MainActivity extends Activity {
             }
         });
 
-        if (serverUrl().isEmpty()) {
+        if (prefs().getString(KEY_URL, "").isEmpty()) {
             askServer();
         } else {
-            web.loadUrl(serverUrl());
+            open(serverUrl());
         }
+    }
+
+    private int dp(int value) {
+        return Math.round(value * getResources().getDisplayMetrics().density);
     }
 
     private SharedPreferences prefs() {
@@ -111,45 +171,45 @@ public class MainActivity extends Activity {
         return saved.isEmpty() ? DEFAULT_URL : saved;
     }
 
+    private void open(String url) {
+        status.setVisibility(View.VISIBLE);
+        bar.setVisibility(View.VISIBLE);
+        web.setVisibility(View.GONE);
+        web.loadUrl(url);
+    }
+
+    private void showFailure(String reason) {
+        bar.setVisibility(View.GONE);
+        web.setVisibility(View.GONE);
+        status.setVisibility(View.VISIBLE);
+        status.setText("Pagina nu s-a încărcat.\n\n" + reason
+                + "\n\nServer: " + serverUrl()
+                + "\n\nAtinge aici pentru reîncercare, sau butonul Server pentru altă adresă.");
+    }
+
     private void askServer() {
         EditText input = new EditText(this);
         input.setSingleLine(true);
         input.setText(serverUrl());
 
-        new AlertDialog.Builder(this)
+        AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle("Server URL")
-                .setMessage("Address of your Anunna AI instance")
+                .setMessage("Adresa instanței Anunna AI")
                 .setView(input)
-                .setPositiveButton("Connect", (dialog, which) -> {
+                .setPositiveButton("Conectează", null)
+                .setNegativeButton("Anulează", null)
+                .create();
+
+        dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+                .setOnClickListener(v -> {
                     String value = input.getText().toString().trim();
                     if (value.isEmpty()) return;
                     if (!value.startsWith("http")) value = "https://" + value;
                     prefs().edit().putString(KEY_URL, value).apply();
-                    bar.setVisibility(ProgressBar.VISIBLE);
-                    web.loadUrl(value);
-                })
-                .setNegativeButton("Cancel", null)
-                .show();
-    }
-
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        menu.add(0, 1, 0, "Server URL");
-        menu.add(0, 2, 1, "Reload");
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == 1) {
-            askServer();
-            return true;
-        }
-        if (item.getItemId() == 2) {
-            web.reload();
-            return true;
-        }
-        return super.onOptionsItemSelected(item);
+                    dialog.dismiss();
+                    open(value);
+                }));
+        dialog.show();
     }
 
     @Override
@@ -176,7 +236,7 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (web != null && web.canGoBack()) {
+        if (web != null && web.getVisibility() == View.VISIBLE && web.canGoBack()) {
             web.goBack();
             return;
         }

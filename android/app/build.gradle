@@ -6,16 +6,25 @@ android {
 
     defaultConfig {
         applicationId 'ai.anunna.app'
-        minSdk 24
+        minSdk 21
         targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        versionCode 2
+        versionName '1.1'
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('../keystore/anunna.jks')
+            storePassword 'anunna2026'
+            keyAlias 'anunna'
+            keyPassword 'anunna2026'
+        }
     }
 
     buildTypes {
         release {
             minifyEnabled false
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.release
         }
     }
 

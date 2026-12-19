@@ -49,6 +49,7 @@ export type Settings = {
     | 'github'
     | 'google'
     | 'ollama'
+    | 'pollinations'
     | 'none';
   model: string;
   apiKey: string;
