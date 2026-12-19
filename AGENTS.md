@@ -92,3 +92,12 @@ uvicorn backend.main:app --port 12001        # runs on the work-2 host
 - Local model lives at `~/ollama/bin/ollama` with `qwen2.5:1.5b`; the app is configured with provider `ollama`, base URL `http://127.0.0.1:11434/v1`.
 - The web app must be built (`npm run build`) before `next start`; `serve.sh` assumes the build exists.
 - Data: `data/db.json`, `data/runs/<id>/`, `data/uploads/`.
+
+## Android app (APK)
+
+- Source: `android/` (plain `Activity` + `WebView`, no AndroidX, no external deps).
+- Toolchain lives outside the repo: `~/jdk` (Temurin 17), `~/android-sdk`, `~/gradle/gradle-8.7`.
+- Build: `cd android && JAVA_HOME=~/jdk ANDROID_HOME=~/android-sdk ~/gradle/gradle-8.7/bin/gradle assembleRelease --no-daemon`
+- The release variant is signed with the debug keystore, which is fine for sideloading but not for Play.
+- Published artifact: `public/anunna-ai-1.0.apk`, served by `app/api/apk/route.ts` (`next start` did not serve it from `public/`).
+- The app asks for a server URL on first launch (default: the current sandbox URL) and remembers it; menu has "Server URL" and "Reload".

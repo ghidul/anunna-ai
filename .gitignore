@@ -8,3 +8,9 @@ data/
 .env.local
 next-env.d.ts
 tsconfig.tsbuildinfo
+
+# Android
+android/app/build
+android/.gradle
+android/local.properties
+android/build

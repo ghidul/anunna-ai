@@ -43,6 +43,9 @@ export default async function Overview() {
           <Link className="btn" href="/chat">
             Open chat workspace
           </Link>
+          <a className="btn" href="/api/apk">
+            Android app
+          </a>
         </div>
         <div className="row" style={{ marginTop: 14, gap: 8, flexWrap: 'wrap' }}>
           {['design tokens', 'section spec', 'AI surface map', 'replica.html', 'browser test report'].map((item) => (
