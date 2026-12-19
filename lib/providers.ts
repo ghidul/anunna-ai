@@ -5,6 +5,7 @@ import type { LanguageModel } from 'ai';
 import type { Settings } from './store';
 
 export type ProviderId = Settings['provider'];
+type RealProvider = Exclude<ProviderId, 'none'>;
 
 type ProviderMeta = {
   label: string;
@@ -64,7 +65,7 @@ export const PROVIDERS: Record<Exclude<ProviderId, 'none'>, ProviderMeta> = {
   },
   google: {
     label: 'Google Gemini (free tier)',
-    models: ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash'],
+    models: ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.1-flash-lite', 'gemini-2.5-pro'],
     envKey: 'GEMINI_API_KEY',
     defaultBaseURL: 'https://generativelanguage.googleapis.com/v1beta/openai/',
     hint: 'Free key from aistudio.google.com — generous free tier',
@@ -94,12 +95,28 @@ export const PROVIDERS: Record<Exclude<ProviderId, 'none'>, ProviderMeta> = {
 
 export type ResolvedModel = { model: LanguageModel; label: string };
 
-const KEYLESS: ProviderId[] = ['ollama', 'kilo'];
+const KEYLESS: RealProvider[] = ['ollama', 'kilo'];
+
+const ENV_ORDER: RealProvider[] = [
+  'google',
+  'openai',
+  'anthropic',
+  'groq',
+  'openrouter',
+  'github',
+  'deepseek',
+  'mistral',
+  'together',
+];
+
+function defaultProvider(): RealProvider {
+  return ENV_ORDER.find((p) => process.env[PROVIDERS[p].envKey]) ?? 'kilo';
+}
 
 export function resolveModel(settings: Settings): ResolvedModel | null {
   const configured = settings.provider;
-  const provider: ProviderId =
-    !configured || configured === 'none' ? 'kilo' : configured;
+  const provider: RealProvider =
+    !configured || configured === 'none' ? defaultProvider() : configured;
   const meta = PROVIDERS[provider];
   if (!meta) return null;
 
