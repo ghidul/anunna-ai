@@ -76,12 +76,12 @@ export const PROVIDERS: Record<Exclude<ProviderId, 'none'>, ProviderMeta> = {
     defaultBaseURL: 'https://models.github.ai/inference',
     hint: 'Free with a GitHub account — uses your GITHUB_TOKEN, no new key',
   },
-  pollinations: {
-    label: 'Pollinations (keyless)',
-    models: ['openai-fast'],
-    envKey: 'POLLINATIONS_API_KEY',
-    defaultBaseURL: 'https://text.pollinations.ai/openai',
-    hint: 'No signup, no key — free tier allows one reply every 45 seconds',
+  kilo: {
+    label: 'Kilo AI Gateway (keyless)',
+    models: ['kilo-auto/free', 'z-ai/glm-5.3:free', 'openrouter/free'],
+    envKey: 'KILO_API_KEY',
+    defaultBaseURL: 'https://ai-gateway.kilo.ai/api/v1',
+    hint: 'No signup and no key — free models with tool support',
   },
   ollama: {
     label: 'Ollama (local)',
@@ -94,23 +94,24 @@ export const PROVIDERS: Record<Exclude<ProviderId, 'none'>, ProviderMeta> = {
 
 export type ResolvedModel = { model: LanguageModel; label: string };
 
-const KEYLESS: ProviderId[] = ['ollama', 'pollinations'];
+const KEYLESS: ProviderId[] = ['ollama', 'kilo'];
 
 export function resolveModel(settings: Settings): ResolvedModel | null {
   const configured = settings.provider;
   const provider: ProviderId =
-    !configured || configured === 'none' ? 'pollinations' : configured;
+    !configured || configured === 'none' ? 'kilo' : configured;
   const meta = PROVIDERS[provider];
   if (!meta) return null;
 
   const apiKey =
     (provider === configured ? settings.apiKey : '') ||
     process.env[meta.envKey] ||
-    (KEYLESS.includes(provider) ? 'keyless' : '');
+    (provider === 'ollama' ? 'ollama' : KEYLESS.includes(provider) ? 'anonymous' : '');
   if (!apiKey) return null;
 
-  const baseURL = settings.baseURL || meta.defaultBaseURL;
-  const modelId = settings.model || meta.models[0];
+  const own = provider === configured;
+  const baseURL = (own ? settings.baseURL : '') || meta.defaultBaseURL;
+  const modelId = (own ? settings.model : '') || meta.models[0];
 
   try {
     if (provider === 'openai') {
