@@ -62,6 +62,20 @@ export const PROVIDERS: Record<Exclude<ProviderId, 'none'>, ProviderMeta> = {
     defaultBaseURL: 'https://api.together.xyz/v1',
     hint: 'Open-weight model hosting',
   },
+  google: {
+    label: 'Google Gemini (free tier)',
+    models: ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash'],
+    envKey: 'GEMINI_API_KEY',
+    defaultBaseURL: 'https://generativelanguage.googleapis.com/v1beta/openai/',
+    hint: 'Free key from aistudio.google.com — generous free tier',
+  },
+  github: {
+    label: 'GitHub Models (free)',
+    models: ['openai/gpt-4o-mini', 'openai/gpt-4o', 'meta/Llama-3.3-70B-Instruct', 'deepseek/DeepSeek-V3-0324'],
+    envKey: 'GITHUB_TOKEN',
+    defaultBaseURL: 'https://models.github.ai/inference',
+    hint: 'Free with a GitHub account — uses your GITHUB_TOKEN, no new key',
+  },
   ollama: {
     label: 'Ollama (local)',
     models: ['llama3.2', 'qwen2.5', 'mistral'],

@@ -46,6 +46,8 @@ export type Settings = {
     | 'deepseek'
     | 'mistral'
     | 'together'
+    | 'github'
+    | 'google'
     | 'ollama'
     | 'none';
   model: string;

@@ -82,6 +82,23 @@ Try the Replicate tab, or \`npm run replicate -- https://example.com\` from a sh
   });
 }
 
+function describeModelError(error: unknown, label: string): string {
+  const message = error instanceof Error ? error.message : String(error);
+  if (/401|unauthori[sz]ed|invalid.*(api )?key|incorrect api key/i.test(message)) {
+    return `**${label} rejected the key.** Open Settings, check the key and the model id, then send the message again.`;
+  }
+  if (/429|rate.?limit|quota/i.test(message)) {
+    return `**${label} is rate limited right now.** Wait a moment or switch model in Settings.`;
+  }
+  if (/bad request|400/i.test(message)) {
+    return `**${label} rejected the request (400).** In practice that is a wrong key or a model id this provider does not serve — check both in Settings.`;
+  }
+  if (/404|does not exist|not found/i.test(message)) {
+    return `**That model id is not available on ${label}.** Pick another model in Settings.`;
+  }
+  return `**${label} failed:** ${message}`;
+}
+
 export async function POST(req: Request) {
   const body = (await req.json()) as Body;
   const messages = body.messages ?? [];
@@ -178,6 +195,9 @@ export async function POST(req: Request) {
   });
 
   return createUIMessageStreamResponse({
-    stream: toUIMessageStream({ stream: result.stream }),
+    stream: toUIMessageStream({
+      stream: result.stream,
+      onError: (error) => describeModelError(error, resolved.label),
+    }),
   });
 }
