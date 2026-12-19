@@ -93,10 +93,17 @@ export async function getBrowser(): Promise<Browser> {
   if (!browserPromise) {
     browserPromise = (async () => {
       const executablePath = await resolveChrome();
-      return chromium.launch({
-        executablePath,
-        args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu'],
-      });
+      const args = ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu'];
+      if (process.env.ANUNNA_LOW_MEM === '1') {
+        args.push(
+          '--disable-extensions',
+          '--disable-background-networking',
+          '--disable-features=Translate,BackForwardCache',
+          '--renderer-process-limit=1',
+          '--js-flags=--max-old-space-size=256',
+        );
+      }
+      return chromium.launch({ executablePath, args });
     })();
   }
   return browserPromise;

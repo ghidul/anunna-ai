@@ -3,7 +3,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import type { LanguageModel } from 'ai';
 import { RUNS_DIR } from '../store';
-import { captureSite } from './capture';
+import { captureSite, closeBrowser } from './capture';
 import { polishSpec } from './enrich';
 import { assertPublicTarget, checkRobots } from './policy';
 import { renderReplicaHtml } from './render';
@@ -234,6 +234,8 @@ async function execute(record: RunRecord, model: LanguageModel | null) {
     record.durationMs = Date.now() - started;
     await writeRun(record);
     inflight.delete(record.id);
+    // Chromium holds hundreds of MB; a small instance cannot keep it between runs.
+    await closeBrowser();
   }
 }
 

@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: anunna-ai
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /api/status
+    autoDeploy: true
+    envVars:
+      - key: ANUNNA_DATA_DIR
+        value: /data
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ANUNNA_LOW_MEM
+        value: "1"
+      - key: GITHUB_TOKEN
+        sync: false

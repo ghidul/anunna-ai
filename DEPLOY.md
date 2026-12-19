@@ -70,6 +70,26 @@ anunna.example.com {
 
 Caddy issues the certificate automatically.
 
+## Render
+
+`render.yaml` is a blueprint: Docker runtime, health check on `/api/status`,
+`ANUNNA_LOW_MEM=1` so Chromium stays inside a small instance, and empty slots
+for the model keys.
+
+1. Push this repository to GitHub (private is fine).
+2. Render dashboard → **New → Blueprint** → pick the repository → **Apply**.
+3. Paste a `GEMINI_API_KEY` when Render asks (free at aistudio.google.com).
+4. The service comes up at `https://<name>.onrender.com`.
+
+What the free plan means:
+
+- 512 MB RAM and 0.1 CPU. The crawler runs, but heavy pages may time out.
+- The instance sleeps after 15 minutes idle; the next request waits ~30 s.
+- No persistent disk on free, so conversations and runs are lost on every
+  deploy or restart. A 1 GB disk needs the Starter plan.
+- No Ollama here: chat needs a hosted model key. Reverse engineering works
+  without any key.
+
 ## Keep it private
 
 There is no login. Anyone who reaches the port can use the workspace and spend
