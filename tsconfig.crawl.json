@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "outDir": ".crawl",
+    "rootDir": "."
+  },
+  "include": ["lib/engine/**/*.ts", "lib/store.ts", "lib/durable.ts", "lib/providers.ts", "scripts/crawl-job.ts"]
+}

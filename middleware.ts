@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { AUTH_COOKIE, authToken, passwordFromEnv } from '@/lib/auth';
 
-const PUBLIC = ['/login', '/api/auth', '/api/apk', '/api/health'];
+const PUBLIC = ['/login', '/api/auth', '/api/apk', '/api/health', '/api/replicate/ingest'];
 
 export async function middleware(req: NextRequest) {
   const password = passwordFromEnv();

@@ -34,6 +34,7 @@ export type RunRecord = {
   spec: SiteSpec | null;
   report: TestReport | null;
   replicaHtml?: string;
+  remote?: boolean;
   capture: {
     title: string;
     finalUrl: string;
@@ -282,14 +283,14 @@ async function execute(record: RunRecord, model: LanguageModel | null) {
 
 export async function startReplication(
   url: string,
-  opts: { model?: LanguageModel | null } = {},
+  opts: { model?: LanguageModel | null; id?: string } = {},
 ): Promise<RunRecord> {
-  if (busy()) {
+  if (!opts.id && busy()) {
     throw new Error(
       `The crawler is busy with ${inflight.size} runs. Try again in a minute.`,
     );
   }
-  const id = `run_${randomUUID().slice(0, 8)}`;
+  const id = opts.id ?? `run_${randomUUID().slice(0, 8)}`;
   const record: RunRecord = {
     id,
     url,
@@ -312,7 +313,14 @@ export async function startReplication(
   return record;
 }
 
-export async function runReplicationSync(url: string, opts: { model?: LanguageModel | null } = {}) {
+export async function saveRun(record: RunRecord): Promise<void> {
+  await writeJson(`run/${record.id}`, record);
+}
+
+export async function runReplicationSync(
+  url: string,
+  opts: { model?: LanguageModel | null; id?: string; useLLM?: boolean } = {},
+) {
   const record = await startReplication(url, opts);
   await inflight.get(record.id);
   return (await getRun(record.id))!;

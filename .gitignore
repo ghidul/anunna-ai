@@ -17,3 +17,5 @@ android/build
 
 # Android signing key (needed for app updates)
 android/keystore
+.crawl/
+.tmp/

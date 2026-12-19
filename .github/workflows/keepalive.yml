@@ -10,4 +10,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Wake the Anunna AI instance
-        run: curl -fsS --max-time 90 https://anunna-ai.onrender.com/api/status
+        run: curl -fsS --max-time 90 https://anunna-ai.onrender.com/api/health

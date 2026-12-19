@@ -1,0 +1,46 @@
+name: crawl
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: Page to replicate
+        required: true
+      run_id:
+        description: Run id created by the app
+        required: true
+      key:
+        description: One-time ingest key
+        required: true
+      callback:
+        description: App base URL that receives the result
+        required: true
+      model:
+        description: Use the LLM copy pass (1/0)
+        required: false
+        default: '0'
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CHROME_PATH: /usr/bin/google-chrome
+      INPUT_URL: ${{ inputs.url }}
+      INPUT_RUN_ID: ${{ inputs.run_id }}
+      INPUT_KEY: ${{ inputs.key }}
+      INPUT_CALLBACK: ${{ inputs.callback }}
+      INPUT_MODEL: ${{ inputs.model }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Compile the engine for Node
+        run: |
+          npx tsc -p tsconfig.crawl.json
+          node -e "require('fs').writeFileSync('.crawl/package.json', JSON.stringify({type:'commonjs'}))"
+      - name: Crawl and report back
+        run: node .crawl/scripts/crawl-job.js
