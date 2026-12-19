@@ -87,8 +87,22 @@ async function writeRun(record: RunRecord) {
   await writeJson(`run/${record.id}`, record);
 }
 
+const STALE_MS = 10 * 60_000;
+
 export async function getRun(id: string): Promise<RunRecord | null> {
-  return readJson<RunRecord>(`run/${id}`);
+  const record = await readJson<RunRecord>(`run/${id}`);
+  if (!record) return null;
+  const stale = Date.now() - Date.parse(record.updatedAt) > STALE_MS;
+  if (record.status === 'running' && stale && !inflight.has(id)) {
+    record.status = 'failed';
+    record.error = 'The run stopped reporting back — the instance probably restarted. Start it again.';
+    for (const stage of record.stages) {
+      if (stage.status === 'running') stage.status = 'failed';
+      else if (stage.status === 'pending') stage.status = 'skipped';
+    }
+    await writeRun(record);
+  }
+  return record;
 }
 
 export async function listRuns(): Promise<
@@ -118,6 +132,11 @@ export function assetPath(id: string, name: string) {
 
 async function execute(record: RunRecord, model: LanguageModel | null) {
   const started = Date.now();
+  // A crawler that wedges must not hold the instance: drop the browser and let the error path run.
+  const watchdog = setTimeout(
+    () => void closeBrowser(),
+    Number(process.env.ANUNNA_RUN_LIMIT_MS || 240_000),
+  );
   const dir = runDir(record.id);
   const stage = (id: string) => record.stages.find((s) => s.id === id)!;
 
@@ -252,6 +271,7 @@ async function execute(record: RunRecord, model: LanguageModel | null) {
     const running = record.stages.find((s) => s.status === 'running');
     if (running) fail(running.id, err);
   } finally {
+    clearTimeout(watchdog);
     record.durationMs = Date.now() - started;
     await writeRun(record);
     inflight.delete(record.id);

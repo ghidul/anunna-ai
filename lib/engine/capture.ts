@@ -460,7 +460,9 @@ export async function captureSite(target: string, outDir: string): Promise<Captu
     ? await probeInteraction(page, outDir).catch(() => emptyProbe('probe crashed'))
     : emptyProbe('deep crawl disabled');
 
-  const budget = Number(process.env.ANUNNA_MAX_PAGES || (looksLikeChat ? 2 : 3));
+  const lowMem = process.env.ANUNNA_LOW_MEM === '1';
+  const wanted = Number(process.env.ANUNNA_MAX_PAGES || (looksLikeChat ? 2 : 3));
+  const budget = lowMem ? Math.min(wanted, 1) : wanted;
   const seeds = pickLinks(raw.links, new URL(finalUrl).origin, budget);
   const pages = deep
     ? await crawlPages(context, new URL(finalUrl).origin, seeds, outDir, budget).catch(() => [])
