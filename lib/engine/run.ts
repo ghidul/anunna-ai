@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto';
 import type { LanguageModel } from 'ai';
 import { RUNS_DIR } from '../store';
 import { listKeys, readJson, writeJson } from '../durable';
+import { usedMb } from '../mem';
 import { captureSite, closeBrowser } from './capture';
 import { polishSpec } from './enrich';
 import { assertPublicTarget, checkRobots } from './policy';
@@ -81,9 +82,9 @@ export function busy(): boolean {
  * Chromium is the memory hog; if the process is already close to the instance
  * limit, fail the run instead of letting the kernel kill the whole service.
  */
-function memoryTight(): number | null {
-  const rssMb = Math.round(process.memoryUsage().rss / 1_048_576);
-  return rssMb > MEM_CEILING_MB ? rssMb : null;
+async function memoryTight(): Promise<number | null> {
+  const mb = await usedMb();
+  return mb > MEM_CEILING_MB ? mb : null;
 }
 
 function runDir(id: string) {
@@ -166,7 +167,7 @@ async function execute(record: RunRecord, model: LanguageModel | null) {
   const dir = runDir(record.id);
   const stage = (id: string) => record.stages.find((s) => s.id === id)!;
 
-  const tight = memoryTight();
+  const tight = await memoryTight();
   if (tight) {
     record.status = 'failed';
     record.error = `Instance is using ${tight} MB already; a browser crawl would push it over the limit. Try again in a minute or run it on the GitHub runner.`;
