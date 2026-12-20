@@ -71,10 +71,12 @@ export async function GET(_req: Request, { params }: Params) {
   for (const page of record.capture?.pages ?? []) {
     if (!page.file) continue;
     const file = assetPath(id, page.file);
-    const buf = file ? await fs.readFile(file).catch(() => null) : null;
-    if (buf && buf.byteLength <= 3_000_000) {
-      entries.push({ name: page.file, data: new Uint8Array(buf) });
+    let buf: Uint8Array | null = file ? await fs.readFile(file).catch(() => null) : null;
+    if (!buf) {
+      const stored = await readJson<{ base64: string }>(`asset/${id}/${page.file}`);
+      if (stored?.base64) buf = new Uint8Array(Buffer.from(stored.base64, 'base64'));
     }
+    if (buf && buf.byteLength <= 3_000_000) entries.push({ name: page.file, data: buf });
   }
 
   const zip = createZip(entries);

@@ -2,6 +2,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { RUNS_DIR } from '@/lib/store';
 import { getRun } from '@/lib/engine/run';
+import { readJson } from '@/lib/durable';
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -15,6 +16,10 @@ export async function GET(req: Request, { params }: Params) {
     html = await fs.readFile(file, 'utf8');
   } catch {
     html = name === 'replica.html' ? ((await getRun(id))?.replicaHtml ?? null) : null;
+    if (!html) {
+      const stored = await readJson<{ base64: string }>(`asset/${path.basename(id)}/${name}`);
+      if (stored?.base64) html = Buffer.from(stored.base64, 'base64').toString('utf8');
+    }
   }
   if (html) {
     // The stored links are file names for the zip; in the preview they resolve through this route.

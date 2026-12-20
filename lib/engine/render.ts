@@ -191,7 +191,7 @@ export function renderReplicaHtml(spec: SiteSpec, pages: PageLink[] = []): strin
         <span>${esc(spec.brand.name)}</span>
       </a>
       <nav class="site-nav">
-        ${spec.nav.map((l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join('')}
+        ${spec.nav.map((l) => `<a href="${esc(resolve(l.href))}">${esc(l.label)}</a>`).join('')}
       </nav>
     </div>
   </header>

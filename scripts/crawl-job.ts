@@ -12,8 +12,8 @@ const key = process.env.INPUT_KEY ?? '';
 const callback = (process.env.INPUT_CALLBACK ?? '').replace(/\/$/, '');
 const useModel = process.env.INPUT_MODEL === '1';
 
-const ASSETS = ['shot-viewport.png', 'shot-full.png'];
 const MAX_ASSET_BYTES = 700_000;
+const MAX_TOTAL_BYTES = 3_000_000;
 
 async function main() {
   if (!url || !runId || !key || !callback) {
@@ -28,10 +28,18 @@ async function main() {
   }
 
   const dir = path.join(process.env.ANUNNA_DATA_DIR || 'data', 'runs', record.id);
+  const names = [
+    'shot-viewport.png',
+    'shot-full.png',
+    ...(record.capture?.pages ?? []).map((p) => p.file).filter((f): f is string => Boolean(f)),
+  ];
   const assets: Record<string, string> = {};
-  for (const name of ASSETS) {
+  let total = 0;
+  for (const name of names) {
     const buf = await fs.readFile(path.join(dir, name)).catch(() => null);
-    if (buf && buf.byteLength <= MAX_ASSET_BYTES) assets[name] = buf.toString('base64');
+    if (!buf || buf.byteLength > MAX_ASSET_BYTES || total + buf.byteLength > MAX_TOTAL_BYTES) continue;
+    assets[name] = buf.toString('base64');
+    total += buf.byteLength;
   }
 
   const res = await fetch(`${callback}/api/replicate/ingest`, {
