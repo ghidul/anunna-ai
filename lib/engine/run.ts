@@ -131,6 +131,20 @@ export function assetPath(id: string, name: string) {
   return path.join(runDir(id), safe);
 }
 
+const DURABLE_ASSETS = ['shot-viewport.png', 'shot-full.png', 'replica.html', 'spec.json'];
+const DURABLE_ASSET_MAX = 900_000;
+
+/** Render's disk is wiped on every deploy; keep the screenshots and the replica in the store too. */
+async function persistAssets(id: string) {
+  for (const name of DURABLE_ASSETS) {
+    const file = assetPath(id, name);
+    if (!file) continue;
+    const buf = await fs.readFile(file).catch(() => null);
+    if (!buf || buf.byteLength > DURABLE_ASSET_MAX) continue;
+    await writeJson(`asset/${id}/${name}`, { base64: buf.toString('base64') }).catch(() => undefined);
+  }
+}
+
 async function execute(record: RunRecord, model: LanguageModel | null) {
   const started = Date.now();
   // A crawler that wedges must not hold the instance: drop the browser and let the error path run.
@@ -265,6 +279,7 @@ async function execute(record: RunRecord, model: LanguageModel | null) {
     );
     stage('test').ms = Date.now() - testStart;
 
+    await persistAssets(record.id);
     record.status = 'done';
   } catch (err) {
     record.status = 'failed';
