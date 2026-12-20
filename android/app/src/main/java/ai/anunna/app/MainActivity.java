@@ -33,6 +33,7 @@ public class MainActivity extends Activity {
     private static final int FILE_REQUEST = 41;
 
     private WebView web;
+    private Button reset;
     private ProgressBar bar;
     private TextView status;
     private ValueCallback<Uri[]> pendingFiles;
@@ -52,7 +53,7 @@ public class MainActivity extends Activity {
         header.setPadding(dp(12), dp(4), dp(4), dp(4));
 
         TextView title = new TextView(this);
-        title.setText("Anunna AI  ·  1.2");
+        title.setText("Anunna AI  ·  1.3");
         title.setTextColor(Color.parseColor("#f2f2f7"));
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         title.setTypeface(Typeface.DEFAULT_BOLD);
@@ -66,6 +67,16 @@ public class MainActivity extends Activity {
 
         bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         bar.setMax(100);
+
+        reset = new Button(this);
+        reset.setText("Server implicit");
+        reset.setAllCaps(false);
+        reset.setVisibility(View.GONE);
+        reset.setOnClickListener(v -> {
+            prefs().edit().remove(KEY_URL).apply();
+            reset.setVisibility(View.GONE);
+            open(DEFAULT_URL);
+        });
 
         status = new TextView(this);
         status.setTextColor(Color.parseColor("#9aa0b4"));
@@ -86,6 +97,8 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         root.addView(bar, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(3)));
+        root.addView(reset, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         root.addView(status, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         root.addView(web, new LinearLayout.LayoutParams(
@@ -100,7 +113,7 @@ public class MainActivity extends Activity {
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
         s.setMediaPlaybackRequiresUserGesture(false);
-        s.setUserAgentString(s.getUserAgentString() + " AnunnaApp/1.2");
+        s.setUserAgentString(s.getUserAgentString() + " AnunnaApp/1.3");
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -115,6 +128,7 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 bar.setVisibility(View.GONE);
+                reset.setVisibility(View.GONE);
                 status.setVisibility(View.GONE);
                 web.setVisibility(View.VISIBLE);
             }
@@ -201,9 +215,11 @@ public class MainActivity extends Activity {
         bar.setVisibility(View.GONE);
         web.setVisibility(View.GONE);
         status.setVisibility(View.VISIBLE);
+        reset.setVisibility(View.VISIBLE);
         status.setText("Pagina nu s-a încărcat.\n\n" + reason
                 + "\n\nServer: " + serverUrl()
-                + "\n\nAtinge aici pentru reîncercare, sau butonul Server pentru altă adresă.");
+                + "\n\nAtinge aici pentru reîncercare, butonul Server pentru altă adresă,"
+                + " sau «Server implicit» ca să revii la adresa standard.");
     }
 
     private void askServer() {
