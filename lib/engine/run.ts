@@ -69,10 +69,21 @@ const STAGE_LABELS: [string, string][] = [
 ];
 
 const inflight = new Map<string, Promise<void>>();
-const MAX_CONCURRENT = Number(process.env.ANUNNA_MAX_RUNS || 2);
+const LOW_MEM = process.env.ANUNNA_LOW_MEM === '1';
+const MAX_CONCURRENT = Number(process.env.ANUNNA_MAX_RUNS || (LOW_MEM ? 1 : 2));
+const MEM_CEILING_MB = Number(process.env.ANUNNA_MEM_CEILING_MB || 330);
 
 export function busy(): boolean {
   return inflight.size >= MAX_CONCURRENT;
+}
+
+/**
+ * Chromium is the memory hog; if the process is already close to the instance
+ * limit, fail the run instead of letting the kernel kill the whole service.
+ */
+function memoryTight(): number | null {
+  const rssMb = Math.round(process.memoryUsage().rss / 1_048_576);
+  return rssMb > MEM_CEILING_MB ? rssMb : null;
 }
 
 function runDir(id: string) {
@@ -154,6 +165,15 @@ async function execute(record: RunRecord, model: LanguageModel | null) {
   );
   const dir = runDir(record.id);
   const stage = (id: string) => record.stages.find((s) => s.id === id)!;
+
+  const tight = memoryTight();
+  if (tight) {
+    record.status = 'failed';
+    record.error = `Instance is using ${tight} MB already; a browser crawl would push it over the limit. Try again in a minute or run it on the GitHub runner.`;
+    await writeRun(record);
+    clearTimeout(watchdog);
+    return;
+  }
 
   const begin = (id: string) => {
     const s = stage(id);
