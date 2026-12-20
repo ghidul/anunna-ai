@@ -8,6 +8,8 @@ import android.graphics.Color;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -37,6 +39,9 @@ public class MainActivity extends Activity {
     private ProgressBar bar;
     private TextView status;
     private ValueCallback<Uri[]> pendingFiles;
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private boolean loaded;
+    private String webViewVersion = "?";
 
     @Override
     protected void onCreate(Bundle state) {
@@ -53,7 +58,7 @@ public class MainActivity extends Activity {
         header.setPadding(dp(12), dp(4), dp(4), dp(4));
 
         TextView title = new TextView(this);
-        title.setText("Anunna AI  ·  1.3");
+        title.setText("Anunna AI  ·  1.4");
         title.setTextColor(Color.parseColor("#f2f2f7"));
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         title.setTypeface(Typeface.DEFAULT_BOLD);
@@ -113,7 +118,11 @@ public class MainActivity extends Activity {
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
         s.setMediaPlaybackRequiresUserGesture(false);
-        s.setUserAgentString(s.getUserAgentString() + " AnunnaApp/1.3");
+        s.setUserAgentString(s.getUserAgentString() + " AnunnaApp/1.4");
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("Chrome/([0-9]+)").matcher(s.getUserAgentString());
+        if (m.find()) webViewVersion = m.group(1);
+        title.setText("Anunna AI  ·  1.4  ·  wv" + webViewVersion);
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -127,6 +136,7 @@ public class MainActivity extends Activity {
 
             @Override
             public void onPageFinished(WebView view, String url) {
+                loaded = true;
                 bar.setVisibility(View.GONE);
                 reset.setVisibility(View.GONE);
                 status.setVisibility(View.GONE);
@@ -205,10 +215,15 @@ public class MainActivity extends Activity {
     }
 
     private void open(String url) {
+        loaded = false;
         status.setVisibility(View.VISIBLE);
+        status.setText("Se conectează la " + url + " …");
         bar.setVisibility(View.VISIBLE);
         web.setVisibility(View.GONE);
         web.loadUrl(url);
+        handler.postDelayed(() -> {
+            if (!loaded) showFailure("Niciun răspuns după 15 secunde.");
+        }, 15_000);
     }
 
     private void showFailure(String reason) {
@@ -218,6 +233,7 @@ public class MainActivity extends Activity {
         reset.setVisibility(View.VISIBLE);
         status.setText("Pagina nu s-a încărcat.\n\n" + reason
                 + "\n\nServer: " + serverUrl()
+                + "\nWebView: Chrome " + webViewVersion
                 + "\n\nAtinge aici pentru reîncercare, butonul Server pentru altă adresă,"
                 + " sau «Server implicit» ca să revii la adresa standard.");
     }
