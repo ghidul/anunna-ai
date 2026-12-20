@@ -2,7 +2,7 @@ name: keepalive
 
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 jobs:
@@ -10,4 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Wake the Anunna AI instance
-        run: curl -fsS --max-time 90 https://anunna-ai.onrender.com/api/health
+        run: |
+          for i in 1 2 3; do
+            curl -fsS --max-time 90 https://anunna-ai.onrender.com/api/health && break
+            sleep 20
+          done

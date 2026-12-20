@@ -44,6 +44,10 @@ public class MainActivity extends Activity {
     private String webViewVersion = "?";
     private final java.util.ArrayList<String> log = new java.util.ArrayList<>();
     private String lastHttpError = "";
+    private int attempt;
+    private final Runnable watchdog = () -> {
+        if (!loaded) retry();
+    };
 
     @Override
     protected void onCreate(Bundle state) {
@@ -126,7 +130,7 @@ public class MainActivity extends Activity {
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
         s.setMediaPlaybackRequiresUserGesture(false);
-        s.setUserAgentString(s.getUserAgentString() + " AnunnaApp/1.5");
+        s.setUserAgentString(s.getUserAgentString() + " AnunnaApp/1.6");
         java.util.regex.Matcher m = java.util.regex.Pattern
                 .compile("Chrome/([0-9]+)").matcher(s.getUserAgentString());
         if (m.find()) webViewVersion = m.group(1);
@@ -153,6 +157,7 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 loaded = true;
+                handler.removeCallbacks(watchdog);
                 bar.setVisibility(View.GONE);
                 reset.setVisibility(View.GONE);
                 status.setVisibility(View.GONE);
@@ -162,7 +167,8 @@ public class MainActivity extends Activity {
             @Override
             public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
                 if (request != null && !request.isForMainFrame()) return;
-                showFailure(error != null ? String.valueOf(error.getDescription()) : "eroare de rețea");
+                lastHttpError = error != null ? String.valueOf(error.getDescription()) : "eroare de rețea";
+                retry();
             }
         });
 
@@ -241,15 +247,32 @@ public class MainActivity extends Activity {
     }
 
     private void open(String url) {
+        attempt = 0;
+        load(url);
+    }
+
+    /** A sleeping free instance takes up to a minute to wake, so a slow load is retried, not failed. */
+    private void load(String url) {
         loaded = false;
+        attempt++;
+        handler.removeCallbacks(watchdog);
         status.setVisibility(View.VISIBLE);
-        status.setText("Se conectează la " + url + " …");
+        status.setText(attempt == 1
+                ? "Se conectează la " + url + " … dacă serverul dormea, pornirea durează până la un minut."
+                : "Serverul pornește. Se reîncearcă (" + attempt + " din 3) …");
         bar.setVisibility(View.VISIBLE);
         web.setVisibility(View.GONE);
         web.loadUrl(url);
-        handler.postDelayed(() -> {
-            if (!loaded) showFailure("Niciun răspuns după 15 secunde.");
-        }, 15_000);
+        handler.postDelayed(watchdog, 40_000);
+    }
+
+    private void retry() {
+        handler.removeCallbacks(watchdog);
+        if (attempt < 3) {
+            load(serverUrl());
+            return;
+        }
+        showFailure("Serverul nu a răspuns după " + attempt + " încercări.");
     }
 
     private void showDiagnostics() {
