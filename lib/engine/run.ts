@@ -156,7 +156,14 @@ async function localizePageLinks(
   dir: string,
   pages: { url: string; file?: string }[],
 ): Promise<void> {
-  const saved = pages.filter((p) => p.file).map((p) => ({ url: p.url.replace(/\/$/, ''), file: p.file! }));
+  const saved = pages
+    .filter((p) => p.file)
+    .map((p) => {
+      const url = p.url.replace(/\/$/, '');
+      const pathname = new URL(url).pathname.replace(/\/$/, '');
+      return { forms: [url, `${url}/`, pathname, `${pathname}/`], file: p.file! };
+    })
+    .filter((entry) => entry.forms[2] !== '');
   if (!saved.length) return;
   for (const page of pages) {
     if (!page.file) continue;
@@ -166,8 +173,9 @@ async function localizePageLinks(
     let html = await fs.readFile(target, 'utf8').catch(() => null);
     if (!html) continue;
     for (const link of saved) {
-      html = html.split(`href="${link.url}"`).join(`href="${link.file}"`);
-      html = html.split(`href="${link.url}/"`).join(`href="${link.file}"`);
+      for (const form of link.forms) {
+        html = html.split(`href="${form}"`).join(`href="${link.file}"`);
+      }
     }
     await fs.writeFile(target, html, 'utf8');
   }
