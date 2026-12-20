@@ -32,6 +32,7 @@ public class MainActivity extends Activity {
     private static final String PREFS = "anunna";
     private static final String KEY_URL = "server_url";
     private static final String DEFAULT_URL = "https://anunna-ai.onrender.com";
+    private static final String APP_VERSION = "1.6";
     private static final int FILE_REQUEST = 41;
 
     private WebView web;
@@ -278,6 +279,7 @@ public class MainActivity extends Activity {
     private void showDiagnostics() {
         StringBuilder sb = new StringBuilder();
         sb.append("Adresă: ").append(web.getUrl() != null ? web.getUrl() : serverUrl()).append('\n');
+        sb.append("Aplicație: ").append(APP_VERSION).append('\n');
         sb.append("WebView: Chrome ").append(webViewVersion).append('\n');
         sb.append("Server salvat: ").append(serverUrl()).append('\n');
         sb.append("Încărcat: ").append(loaded ? "da" : "nu").append('\n');
