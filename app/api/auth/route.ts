@@ -18,15 +18,18 @@ export async function POST(req: Request) {
   const html = !type.includes('application/json');
   const given = await readPassword(req);
 
+  // Behind Render's proxy req.url carries the internal host, so keep the redirect relative.
+  const seeOther = (location: string) => new NextResponse(null, { status: 303, headers: { location } });
+
   if (!password) {
-    return html ? NextResponse.redirect(new URL('/', req.url), 303) : NextResponse.json({ ok: true, gate: false });
+    return html ? seeOther('/') : NextResponse.json({ ok: true, gate: false });
   }
   if (!given || given !== password) {
-    if (html) return NextResponse.redirect(new URL('/login?e=1', req.url), 303);
+    if (html) return seeOther('/login?e=1');
     return NextResponse.json({ error: 'wrong password' }, { status: 401 });
   }
 
-  const target = html ? NextResponse.redirect(new URL('/', req.url), 303) : NextResponse.json({ ok: true, gate: true });
+  const target = html ? seeOther('/') : NextResponse.json({ ok: true, gate: true });
   target.cookies.set(AUTH_COOKIE, await authToken(password), {
     httpOnly: true,
     sameSite: 'lax',
