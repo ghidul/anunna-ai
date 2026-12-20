@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 import type { LanguageModel } from 'ai';
 import { RUNS_DIR } from '../store';
 import { listKeys, readJson, writeJson } from '../durable';
-import { usedMb } from '../mem';
+import { limitMb, usedMb } from '../mem';
 import { captureSite, closeBrowser } from './capture';
 import { polishSpec } from './enrich';
 import { assertPublicTarget, checkRobots } from './policy';
@@ -83,6 +83,8 @@ export function busy(): boolean {
  * limit, fail the run instead of letting the kernel kill the whole service.
  */
 async function memoryTight(): Promise<number | null> {
+  // A GitHub runner has gigabytes to spare; the guard only makes sense on the small instance.
+  if ((await limitMb()) > 1_024) return null;
   const mb = await usedMb();
   return mb > MEM_CEILING_MB ? mb : null;
 }
