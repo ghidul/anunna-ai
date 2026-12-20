@@ -44,7 +44,7 @@ export type RunRecord = {
     fullScreenshot: string;
     consoleErrors: string[];
     aiSignals: string[];
-    pages: { url: string; title: string; headings: string[]; note: string }[];
+    pages: { url: string; title: string; headings: string[]; note: string; file?: string }[];
     interaction: {
       attempted: boolean;
       submitted: boolean;
@@ -149,8 +149,32 @@ const DURABLE_ASSETS = ['shot-viewport.png', 'shot-full.png', 'replica.html', 's
 const DURABLE_ASSET_MAX = 900_000;
 
 /** Render's disk is wiped on every deploy; keep the screenshots and the replica in the store too. */
-async function persistAssets(id: string) {
-  for (const name of DURABLE_ASSETS) {
+const PAGE_FILE_MAX = 3_000_000;
+
+/** Crawled pages keep absolute links to the original host; point the ones we saved at their local copy. */
+async function localizePageLinks(
+  dir: string,
+  pages: { url: string; file?: string }[],
+): Promise<void> {
+  const saved = pages.filter((p) => p.file).map((p) => ({ url: p.url.replace(/\/$/, ''), file: p.file! }));
+  if (!saved.length) return;
+  for (const page of pages) {
+    if (!page.file) continue;
+    const target = path.join(dir, page.file);
+    const stat = await fs.stat(target).catch(() => null);
+    if (!stat || stat.size > PAGE_FILE_MAX) continue;
+    let html = await fs.readFile(target, 'utf8').catch(() => null);
+    if (!html) continue;
+    for (const link of saved) {
+      html = html.split(`href="${link.url}"`).join(`href="${link.file}"`);
+      html = html.split(`href="${link.url}/"`).join(`href="${link.file}"`);
+    }
+    await fs.writeFile(target, html, 'utf8');
+  }
+}
+
+async function persistAssets(id: string, extra: string[] = []) {
+  for (const name of [...DURABLE_ASSETS, ...extra]) {
     const file = assetPath(id, name);
     if (!file) continue;
     const buf = await fs.readFile(file).catch(() => null);
@@ -225,6 +249,7 @@ async function execute(record: RunRecord, model: LanguageModel | null) {
         title: p.title,
         headings: p.headings,
         note: p.note,
+        file: p.file,
       })),
       interaction: {
         attempted: capture.interaction.attempted,
@@ -285,7 +310,9 @@ async function execute(record: RunRecord, model: LanguageModel | null) {
 
     begin('render');
     const renderStart = Date.now();
-    const html = renderReplicaHtml(record.spec!);
+    const pages = record.capture?.pages ?? [];
+    await localizePageLinks(dir, pages);
+    const html = renderReplicaHtml(record.spec!, pages);
     const htmlPath = path.join(dir, 'replica.html');
     record.replicaHtml = html;
     await fs.writeFile(htmlPath, html, 'utf8');
@@ -304,7 +331,10 @@ async function execute(record: RunRecord, model: LanguageModel | null) {
     );
     stage('test').ms = Date.now() - testStart;
 
-    await persistAssets(record.id);
+    await persistAssets(
+      record.id,
+      (record.capture?.pages ?? []).map((p) => p.file).filter((f): f is string => Boolean(f)),
+    );
     record.status = 'done';
   } catch (err) {
     record.status = 'failed';

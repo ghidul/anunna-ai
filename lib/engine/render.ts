@@ -3,12 +3,14 @@ import type { ReplicaSection, SiteSpec } from './spec';
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-function actionLinks(section: ReplicaSection) {
+type PageLink = { url: string; file?: string };
+
+function actionLinks(section: ReplicaSection, resolve: (href: string) => string) {
   if (!section.actions.length) return '';
   return `<div class="actions">${section.actions
     .map(
       (a, i) =>
-        `<a class="btn ${i === 0 ? 'btn-primary' : 'btn-ghost'}" href="${esc(a.href || '#')}">${esc(a.label)}</a>`,
+        `<a class="btn ${i === 0 ? 'btn-primary' : 'btn-ghost'}" href="${esc(resolve(a.href || '#'))}">${esc(a.label)}</a>`,
     )
     .join('')}</div>`;
 }
@@ -26,13 +28,13 @@ function itemsGrid(section: ReplicaSection) {
     .join('')}</div>`;
 }
 
-function renderSection(section: ReplicaSection) {
+function renderSection(section: ReplicaSection, resolve: (href: string) => string) {
   if (section.kind === 'hero') {
     return `<section class="hero" id="${esc(section.id)}">
       <div class="container">
         <h1>${esc(section.heading)}</h1>
         <p class="lead">${esc(section.subheading)}</p>
-        ${actionLinks(section)}
+        ${actionLinks(section, resolve)}
       </div>
     </section>`;
   }
@@ -48,7 +50,7 @@ function renderSection(section: ReplicaSection) {
       ${section.subheading ? `<p class="sub">${esc(section.subheading)}</p>` : ''}
       ${itemsGrid(section)}
       ${!section.items.length && section.body ? `<p class="body">${esc(section.body)}</p>` : ''}
-      ${actionLinks(section)}
+      ${actionLinks(section, resolve)}
     </div>
   </section>`;
 }
@@ -74,10 +76,27 @@ function chatWidget(spec: SiteSpec) {
   </aside>`;
 }
 
-export function renderReplicaHtml(spec: SiteSpec): string {
+export function renderReplicaHtml(spec: SiteSpec, pages: PageLink[] = []): string {
+  const crawled = new Map<string, string>();
+  for (const page of pages) if (page.file) crawled.set(page.url.replace(/\/$/, ''), page.file);
+  // A link to a page we crawled stays inside the replica; anything else keeps its original target.
+  const resolve = (href: string) => {
+    if (!href || href.startsWith('#') || href.startsWith('mailto:')) return href || '#';
+    try {
+      return crawled.get(new URL(href, spec.sourceUrl).href.replace(/\/$/, '')) ?? href;
+    } catch {
+      return href;
+    }
+  };
   const t = spec.theme;
-  const body = spec.sections.filter((s) => s.kind !== 'footer').map(renderSection).join('\n');
-  const footer = spec.sections.filter((s) => s.kind === 'footer').map(renderSection).join('\n');
+  const body = spec.sections
+    .filter((s) => s.kind !== 'footer')
+    .map((section) => renderSection(section, resolve))
+    .join('\n');
+  const footer = spec.sections
+    .filter((s) => s.kind === 'footer')
+    .map((section) => renderSection(section, resolve))
+    .join('\n');
 
   return `<!doctype html>
 <html lang="${esc(spec.brand.lang || 'en')}">

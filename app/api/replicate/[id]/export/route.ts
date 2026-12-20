@@ -19,6 +19,7 @@ function readme(spec: NonNullable<Awaited<ReturnType<typeof getRun>>>['spec']) {
     '- `index.html` — self-contained page: markup, theme tokens, chat shell.',
     '- `spec.json` — the full spec the page was built from.',
     '- `source-shot.png` — screenshot of the original page, when available.',
+    '- `page-N.html` — pages crawled from the same site; `index.html` links to them locally.',
     '',
     '## Sections',
     '',
@@ -66,6 +67,15 @@ export async function GET(_req: Request, { params }: Params) {
     if (stored?.base64) png = new Uint8Array(Buffer.from(stored.base64, 'base64'));
   }
   if (png) entries.push({ name: 'source-shot.png', data: png });
+
+  for (const page of record.capture?.pages ?? []) {
+    if (!page.file) continue;
+    const file = assetPath(id, page.file);
+    const buf = file ? await fs.readFile(file).catch(() => null) : null;
+    if (buf && buf.byteLength <= 3_000_000) {
+      entries.push({ name: page.file, data: new Uint8Array(buf) });
+    }
+  }
 
   const zip = createZip(entries);
   return new Response(new Blob([zip as BlobPart]), {

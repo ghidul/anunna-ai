@@ -11,6 +11,7 @@ export type PageSummary = {
   textLength: number;
   ok: boolean;
   note: string;
+  file?: string;
 };
 
 export type InteractionProbe = {
@@ -104,7 +105,8 @@ export async function crawlPages(
   const summaries: PageSummary[] = [];
 
   const lowMem = process.env.ANUNNA_LOW_MEM === '1';
-  for (const target of targets) {
+  for (const [index, target] of targets.entries()) {
+    const fileName = `page-${index + 1}.html`;
     const page = await context.newPage();
     if (lowMem) {
       await page.route('**/*', (route) =>
@@ -119,14 +121,11 @@ export async function crawlPages(
         ...base,
         ok: !res || res.status() < 400,
         note: res ? `HTTP ${res.status()}` : 'no response object',
+        file: fileName,
       });
-      await fs
-        .writeFile(
-          path.join(outDir, `page-${summaries.length}.html`),
-          await page.content(),
-          'utf8',
-        )
-        .catch(() => undefined);
+      await fs.writeFile(path.join(outDir, fileName), await page.content(), 'utf8').catch(
+        () => undefined,
+      );
     } catch (err) {
       summaries.push({
         url: target,
