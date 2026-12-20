@@ -12,8 +12,8 @@ const key = process.env.INPUT_KEY ?? '';
 const callback = (process.env.INPUT_CALLBACK ?? '').replace(/\/$/, '');
 const useModel = process.env.INPUT_MODEL === '1';
 
-const MAX_ASSET_BYTES = 1_400_000;
-const MAX_TOTAL_BYTES = 4_000_000;
+const MAX_ASSET_BYTES = 2_800_000;
+const MAX_TOTAL_BYTES = 6_000_000;
 
 async function main() {
   if (!url || !runId || !key || !callback) {

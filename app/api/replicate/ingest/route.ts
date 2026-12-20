@@ -30,7 +30,7 @@ export async function POST(req: Request) {
 
   for (const [name, encoded] of Object.entries(body.assets ?? {})) {
     if (!/^[\w.-]+\.(png|jpg|json|html)$/.test(name)) continue;
-    if (encoded.length > 2_000_000) continue;
+    if (encoded.length > 4_000_000) continue;
     await writeJson(`asset/${body.run_id}/${name}`, { base64: encoded });
   }
 
