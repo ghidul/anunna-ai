@@ -103,8 +103,14 @@ export async function crawlPages(
   const targets = Array.from(new Set([...seeds, ...sitemap])).slice(0, max);
   const summaries: PageSummary[] = [];
 
+  const lowMem = process.env.ANUNNA_LOW_MEM === '1';
   for (const target of targets) {
     const page = await context.newPage();
+    if (lowMem) {
+      await page.route('**/*', (route) =>
+        route.request().resourceType() === 'image' ? route.abort() : route.continue(),
+      );
+    }
     try {
       const res = await page.goto(target, { waitUntil: 'domcontentloaded', timeout: 20_000 });
       await page.waitForTimeout(700);

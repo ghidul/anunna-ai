@@ -72,7 +72,7 @@ const STAGE_LABELS: [string, string][] = [
 const inflight = new Map<string, Promise<void>>();
 const LOW_MEM = process.env.ANUNNA_LOW_MEM === '1';
 const MAX_CONCURRENT = Number(process.env.ANUNNA_MAX_RUNS || (LOW_MEM ? 1 : 2));
-const MEM_CEILING_MB = Number(process.env.ANUNNA_MEM_CEILING_MB || 330);
+const MEM_CEILING_MB = Number(process.env.ANUNNA_MEM_CEILING_MB || 300);
 
 export function busy(): boolean {
   return inflight.size >= MAX_CONCURRENT;
@@ -241,6 +241,8 @@ async function execute(record: RunRecord, model: LanguageModel | null) {
     );
     stage('capture').ms = Date.now() - captureStart;
     await writeRun(record);
+    // The rest of the run is text and CPU work; keep the ~250 MB browser out of it.
+    await closeBrowser();
 
     begin('spec');
     const specStart = Date.now();
