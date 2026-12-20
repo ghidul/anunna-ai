@@ -42,6 +42,8 @@ public class MainActivity extends Activity {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private boolean loaded;
     private String webViewVersion = "?";
+    private final java.util.ArrayList<String> log = new java.util.ArrayList<>();
+    private String lastHttpError = "";
 
     @Override
     protected void onCreate(Bundle state) {
@@ -58,11 +60,17 @@ public class MainActivity extends Activity {
         header.setPadding(dp(12), dp(4), dp(4), dp(4));
 
         TextView title = new TextView(this);
-        title.setText("Anunna AI  ·  1.4");
+        title.setText("Anunna AI  ·  1.5");
         title.setTextColor(Color.parseColor("#f2f2f7"));
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         header.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        Button info = new Button(this);
+        info.setText("i");
+        info.setAllCaps(false);
+        info.setOnClickListener(v -> showDiagnostics());
+        header.addView(info);
 
         Button server = new Button(this);
         server.setText("Server");
@@ -118,11 +126,11 @@ public class MainActivity extends Activity {
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
         s.setMediaPlaybackRequiresUserGesture(false);
-        s.setUserAgentString(s.getUserAgentString() + " AnunnaApp/1.4");
+        s.setUserAgentString(s.getUserAgentString() + " AnunnaApp/1.5");
         java.util.regex.Matcher m = java.util.regex.Pattern
                 .compile("Chrome/([0-9]+)").matcher(s.getUserAgentString());
         if (m.find()) webViewVersion = m.group(1);
-        title.setText("Anunna AI  ·  1.4  ·  wv" + webViewVersion);
+        title.setText("Anunna AI  ·  wv" + webViewVersion);
 
         web.setWebViewClient(new WebViewClient() {
             @Override
@@ -132,6 +140,14 @@ public class MainActivity extends Activity {
                 if (target.getHost() != null && target.getHost().equals(appHost)) return false;
                 startActivity(new Intent(Intent.ACTION_VIEW, target));
                 return true;
+            }
+
+            @Override
+            public void onReceivedHttpError(WebView view, WebResourceRequest request,
+                                            android.webkit.WebResourceResponse response) {
+                if (request != null && request.isForMainFrame()) {
+                    lastHttpError = "HTTP " + response.getStatusCode() + " " + request.getUrl();
+                }
             }
 
             @Override
@@ -151,6 +167,16 @@ public class MainActivity extends Activity {
         });
 
         web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onConsoleMessage(android.webkit.ConsoleMessage message) {
+                if (message != null && message.messageLevel() != android.webkit.ConsoleMessage.MessageLevel.LOG) {
+                    log.add(message.messageLevel() + ": " + message.message().substring(
+                            0, Math.min(160, message.message().length())));
+                    while (log.size() > 8) log.remove(0);
+                }
+                return false;
+            }
+
             @Override
             public void onProgressChanged(WebView view, int progress) {
                 bar.setProgress(progress);
@@ -226,12 +252,30 @@ public class MainActivity extends Activity {
         }, 15_000);
     }
 
+    private void showDiagnostics() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Adresă: ").append(web.getUrl() != null ? web.getUrl() : serverUrl()).append('\n');
+        sb.append("WebView: Chrome ").append(webViewVersion).append('\n');
+        sb.append("Server salvat: ").append(serverUrl()).append('\n');
+        sb.append("Încărcat: ").append(loaded ? "da" : "nu").append('\n');
+        sb.append("Eroare HTTP: ").append(lastHttpError.isEmpty() ? "niciuna" : lastHttpError).append('\n');
+        sb.append("Consolă: ").append(log.isEmpty() ? "gol" : "\n· " + String.join("\n· ", log));
+        new AlertDialog.Builder(this)
+                .setTitle("Diagnostic")
+                .setMessage(sb.toString())
+                .setPositiveButton("Închide", null)
+                .setNeutralButton("Deschide în Chrome", (d, w) ->
+                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(serverUrl()))))
+                .show();
+    }
+
     private void showFailure(String reason) {
         bar.setVisibility(View.GONE);
         web.setVisibility(View.GONE);
         status.setVisibility(View.VISIBLE);
         reset.setVisibility(View.VISIBLE);
         status.setText("Pagina nu s-a încărcat.\n\n" + reason
+                + (lastHttpError.isEmpty() ? "" : "\n" + lastHttpError)
                 + "\n\nServer: " + serverUrl()
                 + "\nWebView: Chrome " + webViewVersion
                 + "\n\nAtinge aici pentru reîncercare, butonul Server pentru altă adresă,"
