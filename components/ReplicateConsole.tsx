@@ -33,6 +33,7 @@ type Run = {
     tech: string[];
     notes: string[];
   } | null;
+  remote?: boolean;
   report: {
     passed: number;
     failed: number;
@@ -170,6 +171,12 @@ export function ReplicateConsole({ initialRun }: { initialRun: Run | null }) {
               <div className="spacer" />
               <span className="dim small mono">{(run.durationMs / 1000).toFixed(1)}s</span>
               {run.llm && <span className="chip">llm pass</span>}
+              {run.remote && <span className="chip">github runner</span>}
+              {run.spec && (
+                <a className="btn small" href={`/api/replicate/${run.id}/export`}>
+                  Export zip
+                </a>
+              )}
             </div>
             <div className="stage-list">
               {run.stages.map((stage) => (
