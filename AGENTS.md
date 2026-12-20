@@ -101,3 +101,15 @@ uvicorn backend.main:app --port 12001        # runs on the work-2 host
 - The release variant is signed with the debug keystore, which is fine for sideloading but not for Play.
 - Published artifact: `public/anunna-ai-1.0.apk`, served by `app/api/apk/route.ts` (`next start` did not serve it from `public/`).
 - The app asks for a server URL on first launch (default: the current sandbox URL) and remembers it; menu has "Server URL" and "Reload".
+
+## Replica navigation
+
+- `crawlPages` saves each extra page as `page-N.html` and records `file` on the
+  page summary, so links can point at a local copy.
+- `renderReplicaHtml(spec, pages)` rewrites nav and action links that resolve to
+  a crawled page (absolute or root-relative) to that page's file. Links to pages
+  that were not crawled keep the original target.
+- `localizePageLinks` in `run.ts` does the same inside the saved page files.
+- Remote runs upload the page files as assets (cap 2.8 MB each, 6 MB total,
+  ingest accepts 4 MB of base64); preview serves them at `?p=N`, export ships
+  them as `page-N.html` and both fall back to the durable store.
