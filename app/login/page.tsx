@@ -1,33 +1,13 @@
-'use client';
+type Params = { searchParams: Promise<{ e?: string }> };
 
-import { useState } from 'react';
-
-export default function LoginPage() {
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
-  const [busy, setBusy] = useState(false);
-
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
-    setBusy(true);
-    setError('');
-    const res = await fetch('/api/auth', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ password }),
-    });
-    setBusy(false);
-    if (res.ok) {
-      window.location.href = '/';
-      return;
-    }
-    setError('Wrong password.');
-  }
+export default async function LoginPage({ searchParams }: Params) {
+  const { e } = await searchParams;
 
   return (
     <main style={{ display: 'grid', placeItems: 'center', minHeight: '100vh', padding: 24 }}>
       <form
-        onSubmit={submit}
+        method="post"
+        action="/api/auth"
         style={{
           width: '100%',
           maxWidth: 380,
@@ -45,10 +25,11 @@ export default function LoginPage() {
         </p>
         <input
           type="password"
+          name="password"
           autoFocus
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
+          required
           placeholder="Password"
+          autoComplete="current-password"
           style={{
             padding: '10px 12px',
             borderRadius: 10,
@@ -58,10 +39,9 @@ export default function LoginPage() {
             fontSize: 15,
           }}
         />
-        {error && <span style={{ color: '#f87171', fontSize: 13 }}>{error}</span>}
+        {e && <span style={{ color: '#f87171', fontSize: 13 }}>Wrong password.</span>}
         <button
           type="submit"
-          disabled={busy || !password}
           style={{
             padding: '10px 14px',
             borderRadius: 10,
@@ -69,11 +49,10 @@ export default function LoginPage() {
             background: '#8b7bf7',
             color: '#0b0b12',
             fontWeight: 600,
-            cursor: busy || !password ? 'default' : 'pointer',
-            opacity: busy || !password ? 0.6 : 1,
+            cursor: 'pointer',
           }}
         >
-          {busy ? 'Checking…' : 'Enter'}
+          Enter
         </button>
       </form>
     </main>
